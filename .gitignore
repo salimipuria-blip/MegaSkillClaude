@@ -13,3 +13,8 @@ node_modules/
 dist/
 build/
 .vite/
+
+# Master Agent transient runtime locks/scratch (persistent checkpoints live in master-agent/state/)
+.master-agent/runtime/
+master-agent/state/runtime/
+

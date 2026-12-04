@@ -1,6 +1,6 @@
 # graphic-design
 
-Skills: 230
+Skills: 240
 
 - `academy-brochure-reporter` → `references/skills/academy-brochure-reporter/INSTRUCTIONS.md`
 - `academy-grid-reporter` → `references/skills/academy-grid-reporter/INSTRUCTIONS.md`
@@ -55,6 +55,16 @@ Skills: 230
 - `developer-advocacy` → `references/skills/developer-advocacy/INSTRUCTIONS.md`
 - `developer-sandbox` → `references/skills/developer-sandbox/INSTRUCTIONS.md`
 - `dl-flyer-spec-kit` → `references/skills/dl-flyer-spec-kit/INSTRUCTIONS.md`
+- `ds-button-system` → `references/skills/ds-button-system/INSTRUCTIONS.md`
+- `ds-card-layout-system` → `references/skills/ds-card-layout-system/INSTRUCTIONS.md`
+- `ds-construction-directives` → `references/skills/ds-construction-directives/INSTRUCTIONS.md`
+- `ds-data-display-system` → `references/skills/ds-data-display-system/INSTRUCTIONS.md`
+- `ds-design-system-master` → `references/skills/ds-design-system-master/INSTRUCTIONS.md`
+- `ds-design-tokens` → `references/skills/ds-design-tokens/INSTRUCTIONS.md`
+- `ds-icon-system` → `references/skills/ds-icon-system/INSTRUCTIONS.md`
+- `ds-motion-animation` → `references/skills/ds-motion-animation/INSTRUCTIONS.md`
+- `ds-professional-references` → `references/skills/ds-professional-references/INSTRUCTIONS.md`
+- `ds-theme-dark-light` → `references/skills/ds-theme-dark-light/INSTRUCTIONS.md`
 - `dse-loop` → `references/skills/dse-loop/INSTRUCTIONS.md`
 - `duotone-retro-kit` → `references/skills/duotone-retro-kit/INSTRUCTIONS.md`
 - `ebook-layout-designer` → `references/skills/ebook-layout-designer/INSTRUCTIONS.md`

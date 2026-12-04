@@ -1,6 +1,6 @@
 # web-development
 
-Skills: 1800
+Skills: 1803
 
 - `1688-product-detail` → `references/skills/1688-product-detail/INSTRUCTIONS.md`
 - `2slides-ppt-generator` → `references/skills/2slides-ppt-generator/INSTRUCTIONS.md`
@@ -581,6 +581,9 @@ Skills: 1800
 - `drizzle-migration-conflict` → `references/skills/drizzle-migration-conflict/INSTRUCTIONS.md`
 - `drizzle-orm-expert` → `references/skills/drizzle-orm-expert/INSTRUCTIONS.md`
 - `dropthehassle-publish` → `references/skills/dropthehassle-publish/INSTRUCTIONS.md`
+- `ds-accessibility-a11y` → `references/skills/ds-accessibility-a11y/INSTRUCTIONS.md`
+- `ds-component-preview` → `references/skills/ds-component-preview/INSTRUCTIONS.md`
+- `ds-responsive-grid` → `references/skills/ds-responsive-grid/INSTRUCTIONS.md`
 - `dsh-deepread` → `references/skills/dsh-deepread/INSTRUCTIONS.md`
 - `dsl-vm-reverse` → `references/skills/dsl-vm-reverse/INSTRUCTIONS.md`
 - `dwarf-expert` → `references/skills/dwarf-expert/INSTRUCTIONS.md`

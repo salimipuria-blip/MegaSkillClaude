@@ -7,7 +7,7 @@ project:
   name: mega-mobile-console
   purpose: >
     PWA فارسی و آفلاین برای آیفون: بازکردن همین مخزن در vscode.dev/github.dev،
-    جست‌وجوی ۵٬۹۶۴ مهارت قابل‌مسیریابی روی دستگاه، کپی پرامپت آماده و دستور تست هر پروژه.
+    جست‌وجوی ۵٬۹۸۰ مهارت قابل‌مسیریابی روی دستگاه، کپی پرامپت آماده و دستور تست هر پروژه.
   stack: [HTML, CSS, "ES modules (no build step)", "Service Worker", "Python 3 generator"]
   backend: none            # هیچ API، کلید، کوکی یا دادهٔ کاربر به سرور نمی‌رود
   entrypoints:

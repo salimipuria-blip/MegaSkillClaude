@@ -1,0 +1,13 @@
+{
+  "taskId": "live-5-integration-summary",
+  "executedAt": "2026-12-04T03:09:00.469Z",
+  "command": [
+    "node",
+    "--input-type=module",
+    "-e",
+    "import fs from 'node:fs'; import { computeBatchTotal } from './master-agent/reports/acceptance-probe.mjs'; const inv = JSON.parse(fs.readFileSync('master-agent/reports/acceptance-inventory.json','utf8')); const sec = JSON.parse(fs.readFileSync('master-agent/reports/acceptance-secret-scan.json','utf8')); if (!inv.topLevelDirectories.includes('master-agent') || sec.exitCode !== 0 || computeBatchTotal(40, 2) !== 42) process.exit(1); console.log(JSON.stringify({ integrated: true, dirs: inv.directoryCount, secretExit: sec.exitCode, checksumProbe: computeBatchTotal(40, 2) }));"
+  ],
+  "exitCode": 0,
+  "durationMs": 33,
+  "stdoutPreview": "{\"integrated\":true,\"dirs\":22,\"secretExit\":0,\"checksumProbe\":42}\n"
+}
