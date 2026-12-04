@@ -1,6 +1,6 @@
 # product-design
 
-Skills: 145
+Skills: 148
 
 - `academy-checkout-pack` → `references/skills/academy-checkout-pack/INSTRUCTIONS.md`
 - `academy-empty-state-autopilot` → `references/skills/academy-empty-state-autopilot/INSTRUCTIONS.md`
@@ -41,6 +41,9 @@ Skills: 145
 - `design-qa-checklist` → `references/skills/design-qa-checklist/INSTRUCTIONS.md`
 - `design-system-builder` → `references/skills/design-system-builder/INSTRUCTIONS.md`
 - `design-tokens-system` → `references/skills/design-tokens-system/INSTRUCTIONS.md`
+- `ds-feedback-system` → `references/skills/ds-feedback-system/INSTRUCTIONS.md`
+- `ds-form-input-system` → `references/skills/ds-form-input-system/INSTRUCTIONS.md`
+- `ds-navigation-system` → `references/skills/ds-navigation-system/INSTRUCTIONS.md`
 - `ecolodge-form-optimizer` → `references/skills/ecolodge-form-optimizer/INSTRUCTIONS.md`
 - `ecolodge-stepper-optimizer` → `references/skills/ecolodge-stepper-optimizer/INSTRUCTIONS.md`
 - `empty-cart-ux` → `references/skills/empty-cart-ux/INSTRUCTIONS.md`

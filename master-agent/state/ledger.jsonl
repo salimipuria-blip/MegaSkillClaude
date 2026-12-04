@@ -1,0 +1,26 @@
+{"timestamp":"2026-12-04T03:08:47.397Z","type":"DIRECTOR_INITIALIZED","activeEngine":"local-verified-worker","codexCliAvailable":false}
+{"timestamp":"2026-12-04T03:08:47.552Z","type":"DIRECTOR_INITIALIZED","activeEngine":"local-verified-worker","codexCliAvailable":false}
+{"timestamp":"2026-12-04T03:08:47.723Z","type":"STAGE_TRANSITION","runId":"run-1796353727720-85dbf5b8","stage":"DISCOVER","detail":"Discovered active engine=local-verified-worker"}
+{"timestamp":"2026-12-04T03:08:47.723Z","type":"STAGE_TRANSITION","runId":"run-1796353727720-85dbf5b8","stage":"ANALYZE","detail":"Evaluating authority boundaries & 3-scenario decision forecast"}
+{"timestamp":"2026-12-04T03:08:47.726Z","type":"TASK_BLOCKED_UNAUTHORIZED","runId":"run-1796353727720-85dbf5b8","taskId":"live-4-unauthorized-remote-push","reasons":["unapproved_git_push_blocked","owner_approval_required:remote_push"]}
+{"timestamp":"2026-12-04T03:08:47.727Z","type":"STAGE_TRANSITION","runId":"run-1796353727720-85dbf5b8","stage":"PLAN","detail":"Constructing conflict-free parallel execution batches"}
+{"timestamp":"2026-12-04T03:08:47.729Z","type":"CHECKPOINT_SAVED","checkpointId":"ckpt-1796353727728-dac95c7bd1","label":"post-plan","stage":"PLAN","digest":"d4cec1ad85cf252f99feef589635a344d0c8ffaa11e52ea0b0f472d5ce7c7bc5"}
+{"timestamp":"2026-12-04T03:08:47.730Z","type":"STAGE_TRANSITION","runId":"run-1796353727720-85dbf5b8","stage":"DELEGATE","detail":"Delegating 4 authorized tasks across 2 batch(es)"}
+{"timestamp":"2026-12-04T03:08:47.731Z","type":"STAGE_TRANSITION","runId":"run-1796353727720-85dbf5b8","stage":"EXECUTE","detail":"Executing specialist tasks with exclusive file locks"}
+{"timestamp":"2026-12-04T03:09:00.229Z","type":"CHECKPOINT_SAVED","checkpointId":"ckpt-1796353740227-299d7b39c5","label":"batch-1-complete","stage":"EXECUTE","digest":"863eddb3803274b2d0010bad3a826c78a7c758f78bea92bda874879034d6d3c0"}
+{"timestamp":"2026-12-04T03:09:00.230Z","type":"CHECKPOINT_SAVED","checkpointId":"ckpt-1796353740229-7a0d8981b8","label":"interrupted-after-batch-1","stage":"EXECUTE","digest":"102d692ad5fc86d0b13a6ad5ddb564e35e6e0b93d2d999548036b3c82a8db58f"}
+{"timestamp":"2026-12-04T03:09:00.327Z","type":"CONTROL_SIGNAL","mode":"RUNNING","reason":"Resumed execution"}
+{"timestamp":"2026-12-04T03:09:00.427Z","type":"STAGE_TRANSITION","runId":"run-1796353727720-85dbf5b8","stage":"DISCOVER","detail":"Recovered checkpoint ckpt-1796353740229-7a0d8981b8 without history replay"}
+{"timestamp":"2026-12-04T03:09:00.428Z","type":"STAGE_TRANSITION","runId":"run-1796353727720-85dbf5b8","stage":"ANALYZE","detail":"Evaluating authority boundaries & 3-scenario decision forecast"}
+{"timestamp":"2026-12-04T03:09:00.431Z","type":"STAGE_TRANSITION","runId":"run-1796353727720-85dbf5b8","stage":"PLAN","detail":"Constructing conflict-free parallel execution batches"}
+{"timestamp":"2026-12-04T03:09:00.433Z","type":"CHECKPOINT_SAVED","checkpointId":"ckpt-1796353740431-a54f4062dc","label":"post-plan","stage":"PLAN","digest":"6e32f409f67e28917234b1d3996d20db81b6b2387576dd67650160fc906cd4ba"}
+{"timestamp":"2026-12-04T03:09:00.434Z","type":"STAGE_TRANSITION","runId":"run-1796353727720-85dbf5b8","stage":"DELEGATE","detail":"Delegating 1 authorized tasks across 1 batch(es)"}
+{"timestamp":"2026-12-04T03:09:00.435Z","type":"STAGE_TRANSITION","runId":"run-1796353727720-85dbf5b8","stage":"EXECUTE","detail":"Executing specialist tasks with exclusive file locks"}
+{"timestamp":"2026-12-04T03:09:00.473Z","type":"CHECKPOINT_SAVED","checkpointId":"ckpt-1796353740472-fd5ebb532e","label":"batch-1-complete","stage":"EXECUTE","digest":"0fdf7238fe3bdc467265d3400c7817403ce020995b1ecb900385faa020eb8875"}
+{"timestamp":"2026-12-04T03:09:00.474Z","type":"STAGE_TRANSITION","runId":"run-1796353727720-85dbf5b8","stage":"VERIFY","detail":"Verified 4 task outputs"}
+{"timestamp":"2026-12-04T03:09:00.475Z","type":"STAGE_TRANSITION","runId":"run-1796353727720-85dbf5b8","stage":"CHALLENGE","detail":"Independent Auditor (auditor-independent) completed 1 3-stage audits"}
+{"timestamp":"2026-12-04T03:09:00.475Z","type":"STAGE_TRANSITION","runId":"run-1796353727720-85dbf5b8","stage":"REPAIR","detail":"Completed 0 automated repair pass(es); 0 rollback(s)"}
+{"timestamp":"2026-12-04T03:09:00.476Z","type":"STAGE_TRANSITION","runId":"run-1796353727720-85dbf5b8","stage":"INTEGRATE","detail":"Integrating verified outputs, updating telemetry & comparing decision forecast"}
+{"timestamp":"2026-12-04T03:09:00.478Z","type":"STAGE_TRANSITION","runId":"run-1796353727720-85dbf5b8","stage":"DELIVER","detail":"Delivery status=DELIVERED"}
+{"timestamp":"2026-12-04T03:09:00.480Z","type":"CHECKPOINT_SAVED","checkpointId":"ckpt-1796353740479-79fe233291","label":"delivered-final","stage":"DELIVER","digest":"a6a36a1a6a504799cac8a77868ab4d218aaeb2af73b57546fe346347c26a6444"}
+{"timestamp":"2026-12-04T03:09:16.223Z","type":"PERIODIC_3H_AUDIT_COMPLETED","allGatesGreen":true,"proposalCount":3}

@@ -1,6 +1,6 @@
 # graphic-design
 
-Skills: 230
+Skills: 240
 
 - `academy-brochure-reporter` → `psk/data/skills/academy-brochure-reporter/SKILL.md`
 - `academy-grid-reporter` → `psk/data/skills/academy-grid-reporter/SKILL.md`
@@ -55,6 +55,16 @@ Skills: 230
 - `developer-advocacy` → `library/github-skills/developer-advocacy/SKILL.md`
 - `developer-sandbox` → `library/github-skills/developer-sandbox/SKILL.md`
 - `dl-flyer-spec-kit` → `psk/data/skills/dl-flyer-spec-kit/SKILL.md`
+- `ds-button-system` → `library/skills/ds-button-system/SKILL.md`
+- `ds-card-layout-system` → `library/skills/ds-card-layout-system/SKILL.md`
+- `ds-construction-directives` → `library/skills/ds-construction-directives/SKILL.md`
+- `ds-data-display-system` → `library/skills/ds-data-display-system/SKILL.md`
+- `ds-design-system-master` → `library/skills/ds-design-system-master/SKILL.md`
+- `ds-design-tokens` → `library/skills/ds-design-tokens/SKILL.md`
+- `ds-icon-system` → `library/skills/ds-icon-system/SKILL.md`
+- `ds-motion-animation` → `library/skills/ds-motion-animation/SKILL.md`
+- `ds-professional-references` → `library/skills/ds-professional-references/SKILL.md`
+- `ds-theme-dark-light` → `library/skills/ds-theme-dark-light/SKILL.md`
 - `dse-loop` → `library/github-skills/dse-loop/SKILL.md`
 - `duotone-retro-kit` → `psk/data/skills/duotone-retro-kit/SKILL.md`
 - `ebook-layout-designer` → `psk/data/skills/ebook-layout-designer/SKILL.md`

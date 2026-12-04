@@ -24,6 +24,17 @@ from could not see any commit history for `plugin.json` before `79f22db5` (2026-
 before 1.2.0 are therefore *not* reconstructed here — inventing entries would be worse than naming
 the gap. Each release below cites the document that evidences it.
 
+## [1.6.0] - 2026-12-04
+
+Indexes the 16 curated design-system skills (`library/skills/ds-*`), closes an unclosed markdown
+fence in `ds-design-system-master`, and syncs the portable copies (`prunes` stale references).
+
+### Added
+
+- 16 design-system skills (`ds-*`) indexed in `references/triggers.json` and propagated to the
+  portable plugin and `_licenses/` verification. Index: **5,980 skills, 5,980 routable, 0 incomplete,
+  29,958 triggers**, keeping the `--limit 5` token-lean workflow and `polis-protocol` exclusion intact.
+
 ## [1.5.0] - 2026-10-23
 
 Every indexed skill is now complete and routable, and the routing workflow is rewritten to spend the

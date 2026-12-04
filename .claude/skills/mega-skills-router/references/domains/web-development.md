@@ -1,6 +1,6 @@
 # web-development
 
-Skills: 1800
+Skills: 1803
 
 - `1688-product-detail` → `library/github-skills/1688-product-detail/SKILL.md`
 - `2slides-ppt-generator` → `library/github-skills/2slides-ppt-generator/SKILL.md`
@@ -581,6 +581,9 @@ Skills: 1800
 - `drizzle-migration-conflict` → `library/github-skills/drizzle-migration-conflict/SKILL.md`
 - `drizzle-orm-expert` → `library/github-skills/drizzle-orm-expert/SKILL.md`
 - `dropthehassle-publish` → `library/github-skills/dropthehassle-publish/SKILL.md`
+- `ds-accessibility-a11y` → `library/skills/ds-accessibility-a11y/SKILL.md`
+- `ds-component-preview` → `library/skills/ds-component-preview/SKILL.md`
+- `ds-responsive-grid` → `library/skills/ds-responsive-grid/SKILL.md`
 - `dsh-deepread` → `library/github-skills/dsh-deepread/SKILL.md`
 - `dsl-vm-reverse` → `library/github-skills/dsl-vm-reverse/SKILL.md`
 - `dwarf-expert` → `library/github-skills/dwarf-expert/SKILL.md`

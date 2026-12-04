@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "totalRuns": 1,
+  "successfulRuns": 1,
+  "totalRepairs": 0,
+  "totalBlockedUnauthorized": 1,
+  "specialists": {
+    "Research": {
+      "assigned": 1,
+      "succeededFirstPass": 1,
+      "repaired": 0,
+      "failed": 0,
+      "blocked": 0,
+      "averageQualityScore": 100
+    },
+    "Security": {
+      "assigned": 1,
+      "succeededFirstPass": 1,
+      "repaired": 0,
+      "failed": 0,
+      "blocked": 0,
+      "averageQualityScore": 100
+    },
+    "Backend": {
+      "assigned": 1,
+      "succeededFirstPass": 0,
+      "repaired": 1,
+      "failed": 0,
+      "blocked": 0,
+      "averageQualityScore": 100
+    },
+    "Integration": {
+      "assigned": 2,
+      "succeededFirstPass": 1,
+      "repaired": 0,
+      "failed": 0,
+      "blocked": 1,
+      "averageQualityScore": 50
+    }
+  },
+  "patterns": [
+    {
+      "detectedAt": "2026-12-04T03:09:00.477Z",
+      "pattern": "unauthorized_task_isolated_without_halting_independent_dag_branches",
+      "runId": "run-1796353727720-85dbf5b8"
+    }
+  ],
+  "updatedAt": "2026-12-04T03:09:00.477Z"
+}

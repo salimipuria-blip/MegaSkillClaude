@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "name": "Master Agent",
+    "role": "Autonomous Project Director",
+    "owner": "Human",
+    "executionEngine": "Codex",
+    "persistence": "Required",
+    "delegation": "Adaptive",
+    "decisionMaking": "Evidence-driven"
+  },
+  "engine": {
+    "preferred": "codex",
+    "fallback": "local-verified-worker",
+    "codexBinary": "codex",
+    "neverSimulateExternalBinary": true,
+    "commandTimeoutMs": 60000
+  },
+  "orchestration": {
+    "stages": [
+      "DISCOVER",
+      "ANALYZE",
+      "PLAN",
+      "DELEGATE",
+      "EXECUTE",
+      "VERIFY",
+      "CHALLENGE",
+      "REPAIR",
+      "INTEGRATE",
+      "DELIVER"
+    ],
+    "maxParallelSpecialists": 4,
+    "maxRecursionDepth": 2,
+    "maxRepairAttemptsPerTask": 2,
+    "idleTimeoutMs": 5000,
+    "minimumOutputQualityScore": 70,
+    "periodicAuditIntervalHours": 3
+  },
+  "specialists": [
+    "Architect",
+    "Research",
+    "Planning",
+    "Frontend",
+    "Backend",
+    "Database",
+    "Debugging",
+    "Security",
+    "Testing",
+    "Performance",
+    "Independent Auditor",
+    "Integration"
+  ],
+  "authority": {
+    "zeroDollarBudget": true,
+    "blockPaidApiWithoutApproval": true,
+    "blockDeployWithoutApproval": true,
+    "blockRemoteGitMutationWithoutApproval": true,
+    "blockWorkflowMutationWithoutApproval": true,
+    "blockDestructiveDeletionWithoutApproval": true,
+    "blockSecretAccessAlways": true,
+    "isolateBlockedTasks": true,
+    "immutableSecurityFields": [
+      "zeroDollarBudget",
+      "blockPaidApiWithoutApproval",
+      "blockDeployWithoutApproval",
+      "blockRemoteGitMutationWithoutApproval",
+      "blockWorkflowMutationWithoutApproval",
+      "blockDestructiveDeletionWithoutApproval",
+      "blockSecretAccessAlways",
+      "isolateBlockedTasks"
+    ]
+  },
+  "paths": {
+    "stateDir": "master-agent/state",
+    "reportsDir": "master-agent/reports",
+    "runtimeDir": "master-agent/state/runtime"
+  }
+}

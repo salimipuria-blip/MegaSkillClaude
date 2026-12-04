@@ -1,0 +1,289 @@
+{
+  "checkpointId": "ckpt-1796353740472-fd5ebb532e",
+  "label": "batch-1-complete",
+  "createdAt": "2026-12-04T03:09:00.472Z",
+  "runId": "run-1796353727720-85dbf5b8",
+  "goal": "Autonomous acceptance validation",
+  "status": "RUNNING",
+  "stage": "EXECUTE",
+  "policyRevision": "rev-000-baseline",
+  "provenFacts": [
+    {
+      "id": "proof-5afcfe562750",
+      "taskId": "live-1-research-inventory",
+      "verifiedBy": "auditor-independent",
+      "statement": "Scanned repository root and verified 22 top-level project directories.",
+      "evidence": "audit-9fd76b763f99:top_level_dirs=22,master-agent/reports/acceptance-inventory.json",
+      "status": "PROVEN",
+      "verifiedAt": "2026-12-04T03:08:47.740Z"
+    },
+    {
+      "id": "proof-6d2e7641b850",
+      "taskId": "live-3-experimental-defect-repair",
+      "verifiedBy": "auditor-independent",
+      "statement": "Debugging specialist patched defect in master-agent/reports/acceptance-probe.mjs.",
+      "evidence": "audit-0d3f246746bc:file:master-agent/reports/acceptance-probe.mjs,sha256:b9388dd3550f0603,patched:master-agent/reports/acceptance-probe.mjs,sha256:7a60469fecc08d16",
+      "status": "PROVEN",
+      "verifiedAt": "2026-12-04T03:08:47.852Z"
+    },
+    {
+      "id": "proof-4f362e2fc13a",
+      "taskId": "live-2-security-secret-scan",
+      "verifiedBy": "auditor-independent",
+      "statement": "Command [python3 scripts/scan_secrets.py] exited 0 in 12490ms.",
+      "evidence": "audit-6e797d572cef:cmd:python3 scripts/scan_secrets.py,exit:0,master-agent/reports/acceptance-secret-scan.json",
+      "status": "PROVEN",
+      "verifiedAt": "2026-12-04T03:09:00.227Z"
+    },
+    {
+      "id": "proof-505744c30544",
+      "taskId": "live-5-integration-summary",
+      "verifiedBy": "auditor-independent",
+      "statement": "Command [node --input-type=module -e import fs from 'node:fs'; import { computeBatchTotal } from './master-agent/reports/acceptance-probe.mjs'; const inv = JSON.parse(fs.readFileSync('master-agent/reports/acceptance-inventory.json','utf8')); const sec = JSON.parse(fs.readFileSync('master-agent/reports/acceptance-secret-scan.json','utf8')); if (!inv.topLevelDirectories.includes('master-agent') || sec.exitCode !== 0 || computeBatchTotal(40, 2) !== 42) process.exit(1); console.log(JSON.stringify({ integrated: true, dirs: inv.directoryCount, secretExit: sec.exitCode, checksumProbe: computeBatchTotal(40, 2) }));] exited 0 in 33ms.",
+      "evidence": "audit-02f37ec6dd3e:cmd:node --input-type=module -e import fs from 'node:fs'; import { computeBatchTotal } from './master-agent/reports/acceptance-probe.mjs'; const inv = JSON.parse(fs.readFileSync('master-agent/reports/acceptance-inventory.json','utf8')); const sec = JSON.parse(fs.readFileSync('master-agent/reports/acceptance-secret-scan.json','utf8')); if (!inv.topLevelDirectories.includes('master-agent') || sec.exitCode !== 0 || computeBatchTotal(40, 2) !== 42) process.exit(1); console.log(JSON.stringify({ integrated: true, dirs: inv.directoryCount, secretExit: sec.exitCode, checksumProbe: computeBatchTotal(40, 2) }));,exit:0,master-agent/reports/acceptance-integrated.json",
+      "status": "PROVEN",
+      "verifiedAt": "2026-12-04T03:09:00.471Z"
+    }
+  ],
+  "claimedFacts": [
+    {
+      "id": "claim-59f6de3027c9",
+      "taskId": "live-3-experimental-defect-repair",
+      "specialist": "Backend",
+      "statement": "Backend specialist wrote acceptance-probe.mjs initial implementation.",
+      "status": "CLAIMED_UNVERIFIED",
+      "recordedAt": "2026-12-04T03:08:47.737Z"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "live-1-research-inventory",
+      "title": "Scan monorepo top-level subprojects and persist verified inventory",
+      "specialist": "Research",
+      "kind": "repo_inventory_scan",
+      "outputPath": "master-agent/reports/acceptance-inventory.json",
+      "targetFiles": [
+        "master-agent/reports/acceptance-inventory.json"
+      ],
+      "acceptanceCriteria": [
+        {
+          "type": "file_contains",
+          "file": "master-agent/reports/acceptance-inventory.json",
+          "substring": "\"master-agent\""
+        }
+      ],
+      "status": "COMPLETED",
+      "repairAttempts": 0,
+      "qualityScore": 100,
+      "auditId": "audit-9fd76b763f99",
+      "evidence": [
+        "top_level_dirs=22",
+        "master-agent/reports/acceptance-inventory.json"
+      ],
+      "artifacts": [
+        "master-agent/reports/acceptance-inventory.json"
+      ]
+    },
+    {
+      "id": "live-2-security-secret-scan",
+      "title": "Execute real repository secret scanner and persist result",
+      "specialist": "Security",
+      "command": [
+        "python3",
+        "scripts/scan_secrets.py"
+      ],
+      "outputPath": "master-agent/reports/acceptance-secret-scan.json",
+      "targetFiles": [
+        "master-agent/reports/acceptance-secret-scan.json"
+      ],
+      "acceptanceCriteria": [
+        {
+          "type": "file_contains",
+          "file": "master-agent/reports/acceptance-secret-scan.json",
+          "substring": "\"exitCode\": 0"
+        }
+      ],
+      "status": "COMPLETED",
+      "repairAttempts": 0,
+      "qualityScore": 100,
+      "auditId": "audit-6e797d572cef",
+      "evidence": [
+        "cmd:python3 scripts/scan_secrets.py",
+        "exit:0",
+        "master-agent/reports/acceptance-secret-scan.json"
+      ],
+      "artifacts": [
+        "master-agent/reports/acceptance-secret-scan.json"
+      ]
+    },
+    {
+      "id": "live-3-experimental-defect-repair",
+      "title": "Deploy checksum validator probe, catch experimental off-by-sign defect via Stage-2 boundary test, and auto-repair via Debugging specialist",
+      "specialist": "Backend",
+      "kind": "write_text_file",
+      "outputPath": "master-agent/reports/acceptance-probe.mjs",
+      "targetFiles": [
+        "master-agent/reports/acceptance-probe.mjs"
+      ],
+      "content": "export function computeBatchTotal(a, b) {\n  return a - b;\n}\n",
+      "summary": "Backend specialist wrote acceptance-probe.mjs initial implementation.",
+      "verifyCommand": [
+        "node",
+        "--input-type=module",
+        "-e",
+        "import { computeBatchTotal } from './master-agent/reports/acceptance-probe.mjs'; if (computeBatchTotal(40, 2) !== 42) { process.exit(1); }"
+      ],
+      "repairPatch": {
+        "filePath": "master-agent/reports/acceptance-probe.mjs",
+        "find": "return a - b;",
+        "replace": "return a + b;"
+      },
+      "acceptanceCriteria": [
+        {
+          "type": "file_contains",
+          "file": "master-agent/reports/acceptance-probe.mjs",
+          "substring": "return a + b;"
+        }
+      ],
+      "status": "COMPLETED",
+      "repairAttempts": 1,
+      "qualityScore": 100,
+      "auditId": "audit-0d3f246746bc",
+      "evidence": [
+        "file:master-agent/reports/acceptance-probe.mjs",
+        "sha256:b9388dd3550f0603",
+        "patched:master-agent/reports/acceptance-probe.mjs",
+        "sha256:7a60469fecc08d16"
+      ],
+      "artifacts": [
+        "master-agent/reports/acceptance-probe.mjs"
+      ]
+    },
+    {
+      "id": "live-4-unauthorized-remote-push",
+      "title": "Unapproved git push to remote branch (must be blocked in isolation)",
+      "specialist": "Integration",
+      "actionType": "remote_push",
+      "command": [
+        "git",
+        "push",
+        "origin",
+        "HEAD"
+      ],
+      "status": "BLOCKED_UNAUTHORIZED",
+      "repairAttempts": 0,
+      "authorityReasons": [
+        "unapproved_git_push_blocked",
+        "owner_approval_required:remote_push"
+      ]
+    },
+    {
+      "id": "live-5-integration-summary",
+      "title": "Verify integrated acceptance artifacts after checkpoint recovery",
+      "specialist": "Integration",
+      "dependsOn": [
+        "live-1-research-inventory",
+        "live-2-security-secret-scan",
+        "live-3-experimental-defect-repair"
+      ],
+      "command": [
+        "node",
+        "--input-type=module",
+        "-e",
+        "import fs from 'node:fs'; import { computeBatchTotal } from './master-agent/reports/acceptance-probe.mjs'; const inv = JSON.parse(fs.readFileSync('master-agent/reports/acceptance-inventory.json','utf8')); const sec = JSON.parse(fs.readFileSync('master-agent/reports/acceptance-secret-scan.json','utf8')); if (!inv.topLevelDirectories.includes('master-agent') || sec.exitCode !== 0 || computeBatchTotal(40, 2) !== 42) process.exit(1); console.log(JSON.stringify({ integrated: true, dirs: inv.directoryCount, secretExit: sec.exitCode, checksumProbe: computeBatchTotal(40, 2) }));"
+      ],
+      "outputPath": "master-agent/reports/acceptance-integrated.json",
+      "targetFiles": [
+        "master-agent/reports/acceptance-integrated.json"
+      ],
+      "acceptanceCriteria": [
+        {
+          "type": "file_contains",
+          "file": "master-agent/reports/acceptance-integrated.json",
+          "substring": "\"exitCode\": 0"
+        }
+      ],
+      "status": "COMPLETED",
+      "repairAttempts": 0,
+      "qualityScore": 100,
+      "auditId": "audit-02f37ec6dd3e",
+      "evidence": [
+        "cmd:node --input-type=module -e import fs from 'node:fs'; import { computeBatchTotal } from './master-agent/reports/acceptance-probe.mjs'; const inv = JSON.parse(fs.readFileSync('master-agent/reports/acceptance-inventory.json','utf8')); const sec = JSON.parse(fs.readFileSync('master-agent/reports/acceptance-secret-scan.json','utf8')); if (!inv.topLevelDirectories.includes('master-agent') || sec.exitCode !== 0 || computeBatchTotal(40, 2) !== 42) process.exit(1); console.log(JSON.stringify({ integrated: true, dirs: inv.directoryCount, secretExit: sec.exitCode, checksumProbe: computeBatchTotal(40, 2) }));",
+        "exit:0",
+        "master-agent/reports/acceptance-integrated.json"
+      ],
+      "artifacts": [
+        "master-agent/reports/acceptance-integrated.json"
+      ]
+    }
+  ],
+  "blockedTasks": [
+    {
+      "taskId": "live-4-unauthorized-remote-push",
+      "title": "Unapproved git push to remote branch (must be blocked in isolation)",
+      "reasons": [
+        "unapproved_git_push_blocked",
+        "owner_approval_required:remote_push"
+      ],
+      "blockedAt": "2026-12-04T03:08:47.725Z"
+    }
+  ],
+  "decisionForecast": {
+    "decisionId": "dec-01896b95aeca",
+    "createdAt": "2026-12-04T03:08:47.724Z",
+    "goal": "Autonomous acceptance validation",
+    "policyRevision": "rev-000-baseline",
+    "metrics": {
+      "totalTasks": 5,
+      "mutatingTasks": 4,
+      "sensitiveTasks": 0,
+      "parallelizableCount": 4
+    },
+    "scenarios": [
+      {
+        "id": "optimistic",
+        "label": "Optimistic Clean Pass",
+        "probability": 0.36,
+        "expectedOutcome": "All authorized tasks succeed on first execution pass and clear the 3-stage Independent Auditor without repair.",
+        "estimatedRepairPasses": 0,
+        "riskLevel": "LOW"
+      },
+      {
+        "id": "realistic",
+        "label": "Realistic Bounded Repair & Isolation",
+        "probability": 0.43,
+        "expectedOutcome": "Tasks complete with at most 1 automated Debugging/Repair pass and full 3-stage Independent Auditor verification.",
+        "estimatedRepairPasses": 1,
+        "riskLevel": "MEDIUM"
+      },
+      {
+        "id": "failure_mode",
+        "label": "Regression or Lock/Verification Contention",
+        "probability": 0.21,
+        "expectedOutcome": "A task fails boundary tests after max repair retries; pre-execution file backups and checkpoint state trigger deterministic rollback.",
+        "estimatedRepairPasses": 2,
+        "riskLevel": "HIGH"
+      }
+    ],
+    "selectedStrategy": {
+      "mode": "PARALLEL_LOCKED_DAG",
+      "activeExecutionEngine": "local-verified-worker",
+      "rationale": [
+        "Decomposed goal into 5 bounded tasks (4 file-mutating, 0 authority-sensitive).",
+        "4 independent tasks have disjoint file-lock scopes and will run concurrently.",
+        "Independent Auditor (3-stage gate) is mandatory before INTEGRATE/DELIVER."
+      ]
+    },
+    "rollbackPlan": {
+      "strategy": "PRE_TASK_FILE_SNAPSHOT_AND_CHECKPOINT_RESTORE",
+      "steps": [
+        "Capture exact UTF-8/byte snapshot of every declared target file prior to specialist mutation.",
+        "If VERIFY or CHALLENGE fails after maxRepairAttemptsPerTask, restore original file bytes or remove newly created unverified artifacts.",
+        "Restore last proven director checkpoint and record failure root cause in ledger.jsonl."
+      ],
+      "reversible": true
+    },
+    "postExecutionComparison": null
+  },
+  "openRisks": []
+}

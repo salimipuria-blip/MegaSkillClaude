@@ -1,0 +1,21 @@
+{
+  "name": "@psk/master-agent",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Master Agent — Autonomous Project Director with adaptive multi-agent delegation, persistent state, 3-stage independent audit, and authority guardrails.",
+  "bin": {
+    "master-agent": "./bin/master-agent.mjs"
+  },
+  "scripts": {
+    "start": "node ./bin/master-agent.mjs",
+    "test": "node --test ./tests/*.test.mjs",
+    "check": "node --check ./bin/master-agent.mjs && node --check ./src/policy.mjs && node --check ./src/state.mjs && node --check ./src/decision.mjs && node --check ./src/specialists.mjs && node --check ./src/auditor.mjs && node --check ./src/improvement.mjs && node --check ./src/orchestrator.mjs",
+    "doctor": "node ./bin/master-agent.mjs doctor",
+    "status": "node ./bin/master-agent.mjs status",
+    "audit-3h": "node ./bin/master-agent.mjs audit-3h"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

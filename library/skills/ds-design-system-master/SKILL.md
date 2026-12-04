@@ -49,7 +49,7 @@ source_type: self
 
 ### نمونه فایل MASTER.md (بخش‌ها)
 
-```markdown
+````markdown
 # <SYSTEM-NAME> — Design System Master File
 
 > LOGIC: When building a specific page, first check `docs/pages/[page-name].md`.  
@@ -102,7 +102,7 @@ source_type: self
 
 ## Pre-Delivery Checklist
 - [ ] ...
-```
+````
 
 ---
 
