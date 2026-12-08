@@ -17,16 +17,16 @@ deleted or demoted: routing is untouched by this report.
 |---|---|
 | tree scanned | `library` |
 | index joined on `source_path` | `.claude/skills/mega-skills-router/references/triggers.json` |
-| SKILL.md files | 2,964 |
-| bytes | 31,831,022 |
-| words per skill (min / median / mean / max) | 6 / 856 / 1001 / 6,834 |
-| score (min / median / mean / max) | 0 / 77 / 71.8 / 100 |
+| SKILL.md files | 2,980 |
+| bytes | 31,913,263 |
+| words per skill (min / median / mean / max) | 6 / 848 / 997 / 6,834 |
+| score (min / median / mean / max) | 0 / 77 / 72.0 / 100 |
 | weakest listed | 50 (limit 50) |
 
 Word counts exclude fenced blocks and frontmatter, so a skill padded with a long code sample
 is not rewarded for it, and a word is a run of word characters, so heading hashes, list markers
 and table pipes do not pad the number either. The default scope is `library/`; `--target .`
-widens it to all 5,964 indexed skills (the `psk/` half is out of
+widens it to all 5,980 indexed skills (the `psk/` half is out of
 scope for task 93 and CI does not scan it).
 
 ## Criteria and points
@@ -63,17 +63,17 @@ every non-blank body line sits inside that one fence, so a genuine code sample i
 
 | signal | skills | share |
 |---|---|---|
-| frontmatter `name` | 2,964 | 100.0% |
-| frontmatter `description` | 2,964 | 100.0% |
-| workflow: ordered steps | 2,017 | 68.0% |
-| workflow: heading only | 480 | 16.2% |
-| workflow: bullets only | 447 | 15.1% |
-| checklist: `- [ ]` items | 302 | 10.2% |
+| frontmatter `name` | 2,980 | 100.0% |
+| frontmatter `description` | 2,980 | 100.0% |
+| workflow: ordered steps | 2,033 | 68.2% |
+| workflow: heading only | 480 | 16.1% |
+| workflow: bullets only | 447 | 15.0% |
+| checklist: `- [ ]` items | 318 | 10.7% |
 | checklist: heading only | 134 | 4.5% |
-| defined output: heading | 727 | 24.5% |
-| defined output: prose only | 1,594 | 53.8% |
-| at least one code example | 2,579 | 87.0% |
-| ≥ 2 headings | 2,956 | 99.7% |
+| defined output: heading | 743 | 24.9% |
+| defined output: prose only | 1,594 | 53.5% |
+| at least one code example | 2,594 | 87.0% |
+| ≥ 2 headings | 2,972 | 99.7% |
 | flagged `incomplete` (penalised) | 0 | 0.0% |
 | ends inside an open fence | 16 | 0.5% |
 | whole body inside one wrapper fence (peeled before measuring) | 3 | 0.1% |
@@ -87,9 +87,9 @@ available to any skill author, imported or curated.
 
 | band | score | skills | share |
 |---|---|---|---|
-| `strong` | 80–100 | 785 | 26.5% |
-| `usable` | 60–79 | 1,700 | 57.4% |
-| `thin` | 40–59 | 442 | 14.9% |
+| `strong` | 80–100 | 801 | 26.9% |
+| `usable` | 60–79 | 1,700 | 57.0% |
+| `thin` | 40–59 | 442 | 14.8% |
 | `weak` | 20–39 | 32 | 1.1% |
 | `stub` | 0–19 | 5 | 0.2% |
 
@@ -97,7 +97,7 @@ available to any skill author, imported or curated.
 
 | source | skills | mean | min | max |
 |---|---|---|---|---|
-| `curated` | 18 | 89.7 | 75 | 95 |
+| `curated` | 34 | 92.5 | 75 | 100 |
 | `imported` | 2,946 | 71.7 | 0 | 100 |
 
 ## By domain
@@ -112,7 +112,7 @@ available to any skill author, imported or curated.
 | `graphic-design` | 101 | 70.7 | 35 | 100 |
 | `image-ai` | 14 | 72.9 | 53 | 85 |
 | `knowledge-research` | 81 | 78.9 | 58 | 100 |
-| `product-design` | 37 | 70.4 | 41 | 100 |
+| `product-design` | 53 | 78.0 | 41 | 100 |
 | `prompt-requirements` | 9 | 72.6 | 65 | 80 |
 | `skill-development` | 20 | 74.3 | 53 | 100 |
 | `social-media` | 26 | 74.4 | 53 | 100 |
