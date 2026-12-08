@@ -1,7 +1,7 @@
 """Byte-level parity between the two maintained copies of the Mega Skills Router (backlog task 14).
 
 `scripts/sync_skill_library.py --check` already proves the *generated* half of the plugin is current
-(the index, 15 domain files, 5,964 instruction copies and 70 license notices — 4.8 s over 120 MB),
+(the index, 15 domain files, 5,980 instruction copies and 70 license notices — 4.8 s over 120 MB),
 and it runs as its own CI step. What nothing guarded until now is the *hand-maintained* half:
 `scripts/route.py` and `SKILL.md` exist twice and are edited by hand, and the older parity test in
 `tests/test_mega_skills_router.py` compares route.py only from `DEFAULT_MIN_SCORE` downwards — so the

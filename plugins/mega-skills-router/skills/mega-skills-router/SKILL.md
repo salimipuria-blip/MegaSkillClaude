@@ -1,6 +1,6 @@
 ---
 name: mega-skills-router
-description: Routes a substantive Persian, Finglish or English request to the few matching skills among the 5,964 in the Mega Skills library and loads only those.
+description: Routes a substantive Persian, Finglish or English request to the few matching skills among the 5,980 in the Mega Skills library and loads only those.
 ---
 
 # Mega Skills Router
