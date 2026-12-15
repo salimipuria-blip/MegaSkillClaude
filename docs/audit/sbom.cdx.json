@@ -1,7 +1,7 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:40e2e545-50fd-27a9-2bcd-599f1852600a",
+  "serialNumber": "urn:uuid:3d7edee1-ee2d-3cbb-3c11-384f29f0743b",
   "version": 1,
   "metadata": {
     "timestamp": "1970-01-01T00:00:00.000Z",
@@ -6931,10 +6931,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "hermes:pkg:npm/ws@8.21.0",
+      "bom-ref": "hermes:pkg:npm/ws@8.23.1",
       "name": "ws",
-      "version": "8.21.0",
-      "purl": "pkg:npm/ws@8.21.0",
+      "version": "8.23.1",
+      "purl": "pkg:npm/ws@8.23.1",
       "scope": "optional",
       "properties": [
         {
@@ -6947,7 +6947,7 @@
         },
         {
           "name": "sbom:integrity",
-          "value": "sha512-Vsp28b7DRcimFQvrqu2Wek3z1iYxDCWqHYB8Qsnk/S4RfaCQzPGPyBNuVjJV3cd6UiKtUtp6sNM77gWvzcCH+g=="
+          "value": "sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA=="
         }
       ]
     },
