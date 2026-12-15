@@ -1,0 +1,51 @@
+.......................................................................................................................................................................F.F.FF.F...............................
+======================================================================
+FAIL: test_a_stub_is_weaker_than_the_curated_skills_and_both_halves_are_measured (test_skill_quality_report.RealLibraryReportTests.test_a_stub_is_weaker_than_the_curated_skills_and_both_halves_are_measured)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/MegaSkillClaude/tests/test_skill_quality_report.py", line 387, in test_a_stub_is_weaker_than_the_curated_skills_and_both_halves_are_measured
+    self.assertEqual(self.result['by_source']['curated']['skills'], 18)
+AssertionError: 34 != 18
+
+======================================================================
+FAIL: test_every_reported_number_can_be_re_derived_from_the_tree (test_skill_quality_report.RealLibraryReportTests.test_every_reported_number_can_be_re_derived_from_the_tree)
+No table in the report may carry a number the tree does not produce.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/MegaSkillClaude/tests/test_skill_quality_report.py", line 288, in test_every_reported_number_can_be_re_derived_from_the_tree
+    self.assertEqual(scope['SKILL.md files'], f"{self.result['scanned']:,}")
+AssertionError: '2,964' != '2,980'
+- 2,964
++ 2,980
+
+
+======================================================================
+FAIL: test_the_committed_report_is_what_a_fresh_run_produces (test_skill_quality_report.RealLibraryReportTests.test_the_committed_report_is_what_a_fresh_run_produces)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/MegaSkillClaude/tests/test_skill_quality_report.py", line 280, in test_the_committed_report_is_what_a_fresh_run_produces
+    self.assertEqual(self.committed, quality.render_report(self.result))
+AssertionError: '# QU[1035 chars]| 2,964 |\n| bytes | 31,831,022 |\n| words per[13169 chars]e.\n' != '# QU[1035 chars]| 2,980 |\n| bytes | 31,913,261 |\n| words per[13210 chars]e.\n'
+Diff is 16913 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_the_fence_rule_is_imported_from_the_link_audit_and_agrees_with_it (test_skill_quality_report.RealLibraryReportTests.test_the_fence_rule_is_imported_from_the_link_audit_and_agrees_with_it)
+One definition, proven two ways: where it was loaded from, and how it behaves.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/MegaSkillClaude/tests/test_skill_quality_report.py", line 375, in test_the_fence_rule_is_imported_from_the_link_audit_and_agrees_with_it
+    self.assertEqual(self.result['coverage']['unclosed_fence'], 16)
+AssertionError: 17 != 16
+
+======================================================================
+FAIL: test_the_population_is_every_library_skill_and_all_of_it_is_indexed (test_skill_quality_report.RealLibraryReportTests.test_the_population_is_every_library_skill_and_all_of_it_is_indexed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/MegaSkillClaude/tests/test_skill_quality_report.py", line 273, in test_the_population_is_every_library_skill_and_all_of_it_is_indexed
+    self.assertEqual(self.result['scanned'], 2964, 'library/skills (18) + library/github-skills (2,946)')
+AssertionError: 2980 != 2964 : library/skills (18) + library/github-skills (2,946)
+
+----------------------------------------------------------------------
+Ran 206 tests in 37.397s
+
+FAILED (failures=5)

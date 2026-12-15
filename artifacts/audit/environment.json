@@ -1,0 +1,68 @@
+{
+  "task": "TASK_02",
+  "generated_at_utc": "2026-12-15T00:00:00Z",
+  "status": "PARTIAL",
+  "system": {
+    "os": "Linux 6.1.158+ x86_64 (e2b.local)",
+    "cpus": 2,
+    "ram_total": "3.8Gi",
+    "ram_available": "3.5Gi",
+    "disk_free": "19G of 21G (7% used)",
+    "note": "not a real GitHub Codespace; equivalent sandbox"
+  },
+  "toolchain": {
+    "git": "2.39.5",
+    "node": "v22.22.3",
+    "npm": "10.9.8",
+    "yarn": "1.22.22",
+    "python3": "3.11.2",
+    "pip": "23.0.1",
+    "gh": "2.23.0",
+    "jq": "1.6",
+    "curl": "7.88.1",
+    "pnpm": null,
+    "docker": null,
+    "deno": null
+  },
+  "package_manager_discovery": {
+    "method": "lockfiles + manifests at depth<=3",
+    "js": "npm (package-lock.json present in bison-brand-book, fjcod, hermes, infinity-mega-skill, lithos, viking-team/motion; psk has package.json only — post-create uses npm install)",
+    "python": "pytest via orchestrator/pytest.ini; no requirements.txt / pyproject.toml anywhere in repo",
+    "deno": "orchestrator/supabase/functions (deno.enablePaths in devcontainer)",
+    "wrangler": "hermes/wrangler.toml (Cloudflare Workers)"
+  },
+  "devcontainer": {
+    "present": true,
+    "file": ".devcontainer/devcontainer.json",
+    "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
+    "features": ["python:3.12", "github-cli", "claude-code"],
+    "post_create": ".devcontainer/post-create.sh (npm ci hermes/lithos/fjcod/bison-brand-book, npm install psk, pip --user pytest pyyaml, deno installer)",
+    "forwarded_ports": [5173, 4173, 8787, 3000],
+    "extra_ports_documented": {"8080": "infinity-mega-skill tools/serve.mjs default"}
+  },
+  "installs_performed_this_session": [
+    {"what": "npm ci --prefix infinity-mega-skill", "result": "OK (27M, jsdom devDependency)", "why": "required by infinity-mega-skill npm test"},
+    {"what": "python3 -m venv /home/user/ims-venv + pip install pytest pyyaml", "result": "OK (pytest 9.2.0, pyyaml)", "why": "system pip is PEP-668 locked; orchestrator tests import pytest; outside repo, not committed"}
+  ],
+  "installs_deliberately_skipped": [
+    {"what": "npm ci hermes/lithos/fjcod/bison-brand-book + npm install psk", "reason": "post-create.sh does this, but not needed for baseline tests; saves resources"},
+    {"what": "deno", "reason": "installer host deno.land not in allowed network; tests only assert 'deno check' text, do not execute deno", "status": "BLOCKED"},
+    {"what": "docker", "reason": "binary missing; no root-level install without owner approval", "status": "BLOCKED"}
+  ],
+  "secrets": {
+    "env_names_present": ["GH_TOKEN", "GITHUB_TOKEN"],
+    "service_env_names_absent": ["SUPABASE_URL", "SUPABASE_KEY", "OPENROUTER_API_KEY", "GROQ_API_KEY", "CLOUDFLARE_API_TOKEN", "VERCEL_TOKEN", "ENGINE_TOKEN", "TELEGRAM_BOT_TOKEN"],
+    "values_printed": false,
+    "consequence": "any runtime path needing Supabase/LLM/Cloudflare/Vercel credentials is BLOCKED; local-only paths remain testable"
+  },
+  "doctor_scripts": [
+    "scripts/ims-env-doctor.sh (added this session)",
+    "artifacts/audit/environment-doctor-before.txt",
+    "artifacts/audit/environment-doctor-after.txt",
+    "scripts/doctor.mjs --list (repo's own doctor; runs OK)"
+  ],
+  "warnings": [
+    "Environment PASS from doctor does NOT imply IMS health (per prompt rule).",
+    "Shallow clone was unshallowed during TASK 01 (git fetch --deepen=1000)."
+  ]
+}

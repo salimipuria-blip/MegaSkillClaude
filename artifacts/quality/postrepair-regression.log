@@ -1,0 +1,25 @@
+--- IMS ---
+# tests 109
+# pass 109
+# fail 0
+--- PSK ---
+# tests 66
+# pass 66
+# fail 0
+routing snapshot matches (108 cases)
+--- ORCHESTRATOR ---
+21 passed, 3 skipped in 0.19s
+--- INFINITY-LOOP ---
+# tests 12
+# pass 12
+# fail 0
+--- HERMES ---
+# tests 271
+# pass 271
+# fail 0
+--- MISSION DRIVER ---
+mission 12/12 PASS
+--- SELFCORRECTION DRIVER ---
+selfcorrection 8/8 PASS
+--- E2E ---
+e2e session1+2 PASS

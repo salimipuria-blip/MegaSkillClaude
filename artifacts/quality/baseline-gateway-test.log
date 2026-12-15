@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: missing or malformed owner configuration fails closed before any API call
+ok 1 - missing or malformed owner configuration fails closed before any API call
+  ---
+  duration_ms: 29.553778
+  type: 'test'
+  ...
+# Subtest: missing auth, anon JWTs and fabricated sessions cannot use the GitHub token
+ok 2 - missing auth, anon JWTs and fabricated sessions cannot use the GitHub token
+  ---
+  duration_ms: 3.704061
+  type: 'test'
+  ...
+# Subtest: an authenticated non-owner is rejected even if user metadata claims admin
+ok 3 - an authenticated non-owner is rejected even if user metadata claims admin
+  ---
+  duration_ms: 1.056505
+  type: 'test'
+  ...
+# Subtest: auth outages fail closed; no GitHub request is made
+ok 4 - auth outages fail closed; no GitHub request is made
+  ---
+  duration_ms: 1.068233
+  type: 'test'
+  ...
+# Subtest: only a server-verified allowlisted user can perform GitHub writes
+ok 5 - only a server-verified allowlisted user can perform GitHub writes
+  ---
+  duration_ms: 1.637854
+  type: 'test'
+  ...
+# Subtest: writes require POST; malformed and oversized payloads are rejected
+ok 6 - writes require POST; malformed and oversized payloads are rejected
+  ---
+  duration_ms: 2.995146
+  type: 'test'
+  ...
+# Subtest: authenticated UTF-8 file updates use the requested branch and safe encoding
+ok 7 - authenticated UTF-8 file updates use the requested branch and safe encoding
+  ---
+  duration_ms: 0.941377
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 109.291567

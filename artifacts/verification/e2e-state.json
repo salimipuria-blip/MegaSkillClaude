@@ -1,0 +1,145 @@
+{
+  "generated_at": "2026-12-15T22:29:08.383Z",
+  "session": 1,
+  "owner_goal": "یک تابع جمع بنویس که تست داشته باشد",
+  "task": {
+    "id": "sum",
+    "entry": [
+      "sum"
+    ],
+    "cases": [
+      {
+        "name": "empty list",
+        "fn": "sum",
+        "args": [
+          []
+        ],
+        "expect": 0
+      },
+      {
+        "name": "basic list",
+        "fn": "sum",
+        "args": [
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "expect": 6
+      },
+      {
+        "name": "negatives cancel",
+        "fn": "sum",
+        "args": [
+          [
+            5,
+            -2,
+            -3
+          ]
+        ],
+        "expect": 0
+      }
+    ],
+    "hidden": [
+      {
+        "name": "floats",
+        "fn": "sum",
+        "args": [
+          [
+            0.5,
+            0.25
+          ]
+        ],
+        "expect": 0.75
+      },
+      {
+        "name": "large ints",
+        "fn": "sum",
+        "args": [
+          [
+            1000000,
+            2000000
+          ]
+        ],
+        "expect": 3000000
+      }
+    ]
+  },
+  "ok": true,
+  "mode": "reflex",
+  "selection": {
+    "winner": "A",
+    "strategy": "minimal",
+    "score": 0.823,
+    "reason": "همهٔ تست‌ها سبز · بدون فرضیهٔ تأییدشده · دیفِ کوچک (3 خط) · امتیاز 0.823/۱"
+  },
+  "applied": {
+    "ok": true,
+    "path": "src/sum.js",
+    "rev": 1,
+    "verification_ok": true
+  },
+  "reflect": {
+    "at": 1797373748383,
+    "elapsed": 27,
+    "ok": true,
+    "score": 0.823,
+    "tokensIn": 0,
+    "tokensOut": 0,
+    "compression": null,
+    "goal": "یک تابع جمع بنویس که تست داشته باشد"
+  },
+  "event_types": [
+    "start",
+    "phase",
+    "generate",
+    "generate",
+    "generate",
+    "phase",
+    "candidate",
+    "candidate",
+    "candidate",
+    "selection",
+    "phase",
+    "verify",
+    "message",
+    "reflect",
+    "done"
+  ],
+  "journal": [
+    {
+      "at": 1797373748383,
+      "elapsed": 27,
+      "ok": true,
+      "score": 0.823,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "compression": null,
+      "goal": "یک تابع جمع بنویس که تست داشته باشد"
+    }
+  ],
+  "agent_journal": [
+    {
+      "at": 1797373748383,
+      "goal": "یک تابع جمع بنویس که تست داشته باشد",
+      "winner": "A",
+      "score": 0.823,
+      "ok": true
+    },
+    {
+      "at": 1797373748383,
+      "elapsed": 27,
+      "ok": true,
+      "score": 0.823,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "compression": null,
+      "goal": "یک تابع جمع بنویس که تست داشته باشد"
+    }
+  ],
+  "files": {
+    "src/sum.js": "export function sum(numbers) {\n  return numbers.reduce((a, b) => a + b, 0);\n}\n"
+  },
+  "file_count": 1
+}

@@ -1,0 +1,7 @@
+supervised evolution — limits: {"maxGenerations":3,"patience":2,"maxMs":25000}
+
+  · gen 1: reject · champion 0.908 · 471ms (هیچ نامزدِ جهش‌یافته‌ای بهتر نشد)
+  · gen 2: reject · champion 0.908 · 799ms (هیچ نامزدِ جهش‌یافته‌ای بهتر نشد)
+
+2 نسل · 0 پذیرش · امتیاز 0.908 · توقف: به فلات رسید (بهبودی نماند)
+ledger entries: 2

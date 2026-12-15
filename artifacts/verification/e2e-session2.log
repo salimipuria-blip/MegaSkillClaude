@@ -1,0 +1,88 @@
+{
+  "session": 2,
+  "restarted": true,
+  "state_file": "/home/user/MegaSkillClaude/artifacts/verification/e2e-state.json",
+  "checks_total": 8,
+  "checks_passed": 8,
+  "checks_failed": 0,
+  "final_state": "DONE_VERIFIED",
+  "verdict": "PASS",
+  "checks": [
+    {
+      "name": "R1: restart — persisted files reload",
+      "ok": true,
+      "detail": [
+        "src/sum.js"
+      ]
+    },
+    {
+      "name": "R2: restart — task record readable after restart",
+      "ok": true,
+      "detail": "sum"
+    },
+    {
+      "name": "R3: restart — journal/reflect readable after restart",
+      "ok": true,
+      "detail": {
+        "journal": 1,
+        "reflect_ok": true
+      }
+    },
+    {
+      "name": "R4: path traversal blocked in reloaded store",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "R5: persisted code present",
+      "ok": true,
+      "detail": {
+        "bytes": 78
+      }
+    },
+    {
+      "name": "R6: independent sandbox re-verification (public+hidden) all green",
+      "ok": true,
+      "detail": [
+        {
+          "name": "empty list",
+          "pass": true,
+          "got": "0"
+        },
+        {
+          "name": "basic list",
+          "pass": true,
+          "got": "6"
+        },
+        {
+          "name": "negatives cancel",
+          "pass": true,
+          "got": "0"
+        },
+        {
+          "name": "floats",
+          "pass": true,
+          "got": "0.75"
+        },
+        {
+          "name": "large ints",
+          "pass": true,
+          "got": "3000000"
+        }
+      ]
+    },
+    {
+      "name": "R7: verifier is independent (fresh process, fresh sandbox, fresh vfs)",
+      "ok": true,
+      "detail": {
+        "pid": 11593,
+        "runtime": "node"
+      }
+    },
+    {
+      "name": "R8: task reached final verified state",
+      "ok": true,
+      "detail": "DONE_VERIFIED"
+    }
+  ]
+}

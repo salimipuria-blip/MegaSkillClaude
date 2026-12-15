@@ -1,0 +1,328 @@
+{
+  "runs": [
+    {
+      "goal": "یک تابع جمع بنویس که تست داشته باشد",
+      "detected_task": {
+        "id": "sum",
+        "title": "جمعِ فهرست اعداد",
+        "entry": [
+          "sum"
+        ]
+      },
+      "preflight": {
+        "workspace": 0,
+        "goalTokens": 16,
+        "total": 16,
+        "budget": 24000,
+        "pressure": false
+      },
+      "mode": "reflex",
+      "ok": true,
+      "reason": null,
+      "scaffold": null,
+      "event_types": [
+        "start",
+        "phase",
+        "generate",
+        "generate",
+        "generate",
+        "phase",
+        "candidate",
+        "candidate",
+        "candidate",
+        "selection",
+        "phase",
+        "verify",
+        "message",
+        "reflect",
+        "done"
+      ],
+      "phases": [
+        "plan",
+        "codebreak",
+        "apply"
+      ],
+      "candidates_generated": 3,
+      "candidates_scored": [
+        {
+          "id": "A",
+          "strategy": "minimal",
+          "score": 0.823,
+          "hypotheses": [
+            {},
+            {},
+            {}
+          ],
+          "public_pass": true,
+          "hidden_pass": true
+        },
+        {
+          "id": "B",
+          "strategy": "defensive",
+          "score": 0.778,
+          "hypotheses": [
+            {},
+            {},
+            {}
+          ],
+          "public_pass": true,
+          "hidden_pass": true
+        },
+        {
+          "id": "C",
+          "strategy": "structural",
+          "score": 0.802,
+          "hypotheses": [
+            {},
+            {},
+            {}
+          ],
+          "public_pass": true,
+          "hidden_pass": true
+        }
+      ],
+      "selection": {
+        "winner": "A",
+        "strategy": "minimal",
+        "score": 0.823,
+        "reason": "همهٔ تست‌ها سبز · بدون فرضیهٔ تأییدشده · دیفِ کوچک (3 خط) · امتیاز 0.823/۱",
+        "explanation": null
+      },
+      "applied": {
+        "ok": true,
+        "path": "src/sum.js",
+        "revision": 1,
+        "verification_ok": true,
+        "verification_results": [
+          {
+            "name": "empty list",
+            "pass": true
+          },
+          {
+            "name": "basic list",
+            "pass": true
+          },
+          {
+            "name": "negatives cancel",
+            "pass": true
+          }
+        ]
+      },
+      "reflect": {
+        "at": 1797373748138,
+        "elapsed": 27,
+        "ok": true,
+        "score": 0.823,
+        "tokensIn": 0,
+        "tokensOut": 0,
+        "compression": null,
+        "goal": "یک تابع جمع بنویس که تست داشته باشد"
+      },
+      "journal": 1,
+      "agent_journal_entries": 2,
+      "vfs_files": [
+        {
+          "path": "src/sum.js",
+          "bytes": 78
+        }
+      ],
+      "vfs_revisions": [
+        {
+          "path": "src/sum.js",
+          "rev": 1
+        }
+      ],
+      "vfs_content_head": "export function sum(numbers) {\n  return numbers.reduce((a, b) => a + b, 0);\n}\n"
+    },
+    {
+      "goal": "یک نقاشی بکش",
+      "detected_task": null,
+      "preflight": {
+        "workspace": 0,
+        "goalTokens": 6,
+        "total": 6,
+        "budget": 24000,
+        "pressure": false
+      },
+      "mode": "reflex",
+      "ok": false,
+      "reason": "no-family",
+      "scaffold": "src/solve.js",
+      "event_types": [
+        "start",
+        "phase",
+        "message",
+        "reflect",
+        "done"
+      ],
+      "phases": [
+        "plan"
+      ],
+      "candidates_generated": 0,
+      "candidates_scored": [],
+      "selection": null,
+      "applied": null,
+      "reflect": {
+        "at": 1797373748139,
+        "elapsed": 0,
+        "ok": false,
+        "score": null,
+        "tokensIn": 0,
+        "tokensOut": 0,
+        "compression": null,
+        "goal": "یک نقاشی بکش"
+      },
+      "journal": 1,
+      "agent_journal_entries": 1,
+      "vfs_files": [
+        {
+          "path": "src/solve.js",
+          "bytes": 247
+        }
+      ],
+      "vfs_revisions": [
+        {
+          "path": "src/solve.js",
+          "rev": 1
+        }
+      ],
+      "vfs_content_head": "// ساخته‌شده در حالت بدون کلید (Reflex). این فایل اسکلت است، نه راه‌حل.\n// برای تولید واقعی، در «تنظیمات» یک ارائه‌دهنده و کلید اضافه کن.\n\n/** @param {unknown} input */\nexport function solve(input) {\n"
+    }
+  ],
+  "checks": [
+    {
+      "name": "M1: task family detected",
+      "ok": true,
+      "detail": {
+        "id": "sum",
+        "title": "جمعِ فهرست اعداد",
+        "entry": [
+          "sum"
+        ]
+      }
+    },
+    {
+      "name": "M1: run succeeded",
+      "ok": true,
+      "detail": "همهٔ تست‌ها سبز · بدون فرضیهٔ تأییدشده · دیفِ کوچک (3 خط) · امتیاز 0.823/۱"
+    },
+    {
+      "name": "M1: exactly 3 candidates generated",
+      "ok": true,
+      "detail": 3
+    },
+    {
+      "name": "M1: 3 candidates scored",
+      "ok": true,
+      "detail": 3
+    },
+    {
+      "name": "M1: selection has winner + score",
+      "ok": true,
+      "detail": {
+        "winner": "A",
+        "strategy": "minimal",
+        "score": 0.823,
+        "reason": "همهٔ تست‌ها سبز · بدون فرضیهٔ تأییدشده · دیفِ کوچک (3 خط) · امتیاز 0.823/۱",
+        "explanation": null
+      }
+    },
+    {
+      "name": "M1: winner applied with revision",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "path": "src/sum.js",
+        "revision": 1,
+        "verification_ok": true,
+        "verification_results": [
+          {
+            "name": "empty list",
+            "pass": true
+          },
+          {
+            "name": "basic list",
+            "pass": true
+          },
+          {
+            "name": "negatives cancel",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "M1: post-apply verification green",
+      "ok": true,
+      "detail": [
+        {
+          "name": "empty list",
+          "pass": true
+        },
+        {
+          "name": "basic list",
+          "pass": true
+        },
+        {
+          "name": "negatives cancel",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "M1: run journaled (traceability)",
+      "ok": true,
+      "detail": {
+        "memory": 1,
+        "agent": 2
+      }
+    },
+    {
+      "name": "M1: full event stream start→done",
+      "ok": true,
+      "detail": [
+        "start",
+        "phase",
+        "generate",
+        "generate",
+        "generate",
+        "phase",
+        "candidate",
+        "candidate",
+        "candidate",
+        "selection",
+        "phase",
+        "verify",
+        "message",
+        "reflect",
+        "done"
+      ]
+    },
+    {
+      "name": "M1: file written to workspace",
+      "ok": true,
+      "detail": [
+        {
+          "path": "src/sum.js",
+          "bytes": 78
+        }
+      ]
+    },
+    {
+      "name": "M2: unknown goal NOT reported as success",
+      "ok": true,
+      "detail": "no-family"
+    },
+    {
+      "name": "M2: honest scaffold or reason present",
+      "ok": true,
+      "detail": "src/solve.js"
+    }
+  ],
+  "summary": {
+    "checks_total": 12,
+    "checks_passed": 12,
+    "checks_failed": 0,
+    "verdict": "PASS"
+  }
+}

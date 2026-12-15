@@ -1,0 +1,5 @@
+
+> psk-algorithme-iphone-vercel@0.4.0 routing:golden
+> node scripts/routing-golden.mjs --check
+
+routing snapshot matches (108 cases)

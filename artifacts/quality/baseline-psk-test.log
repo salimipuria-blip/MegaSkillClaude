@@ -1,0 +1,410 @@
+
+> psk-algorithme-iphone-vercel@0.4.0 test
+> node --test tests/*.test.mjs
+
+TAP version 13
+# Subtest: about page is Persian RTL with a single h1 and a title
+ok 1 - about page is Persian RTL with a single h1 and a title
+  ---
+  duration_ms: 0.882966
+  type: 'test'
+  ...
+# Subtest: every local src/href on the about page resolves to a real file
+ok 2 - every local src/href on the about page resolves to a real file
+  ---
+  duration_ms: 1.936126
+  type: 'test'
+  ...
+# Subtest: every image on the about page has alt text
+ok 3 - every image on the about page has alt text
+  ---
+  duration_ms: 0.253126
+  type: 'test'
+  ...
+# Subtest: home page links to the about page in desktop and mobile nav
+ok 4 - home page links to the about page in desktop and mobile nav
+  ---
+  duration_ms: 0.223539
+  type: 'test'
+  ...
+# Subtest: brand is MEGA SKILLS 3000 everywhere; the old names do not appear in site files
+ok 5 - brand is MEGA SKILLS 3000 everywhere; the old names do not appear in site files
+  ---
+  duration_ms: 0.73831
+  type: 'test'
+  ...
+# Subtest: cloud auth: rejects missing token and fails closed in production without configuration
+ok 6 - cloud auth: rejects missing token and fails closed in production without configuration
+  ---
+  duration_ms: 1.420912
+  type: 'test'
+  ...
+# Subtest: registry counts, verified skill bodies and Persian routing are genuine
+ok 7 - registry counts, verified skill bodies and Persian routing are genuine
+  ---
+  duration_ms: 13.982418
+  type: 'test'
+  ...
+# Subtest: plan returns verified skill content; answer without provider fails honestly
+ok 8 - plan returns verified skill content; answer without provider fails honestly
+  ---
+  duration_ms: 8.964349
+  type: 'test'
+  ...
+# Subtest: answer uses the free provider with failover and never invents output
+ok 9 - answer uses the free provider with failover and never invents output
+  ---
+  duration_ms: 32.756656
+  type: 'test'
+  ...
+# Subtest: a 400 from one provider fails over; only all-4xx is reported as rejected
+ok 10 - a 400 from one provider fails over; only all-4xx is reported as rejected
+  ---
+  duration_ms: 3.87138
+  type: 'test'
+  ...
+# Subtest: OpenRouter is refused unless the model is a :free model
+ok 11 - OpenRouter is refused unless the model is a :free model
+  ---
+  duration_ms: 0.440101
+  type: 'test'
+  ...
+# Subtest: invalid methods, modes and oversized requests rejected
+ok 12 - invalid methods, modes and oversized requests rejected
+  ---
+  duration_ms: 0.827354
+  type: 'test'
+  ...
+# Subtest: tampered skill body is rejected by the integrity check
+ok 13 - tampered skill body is rejected by the integrity check
+  ---
+  duration_ms: 230.506834
+  type: 'test'
+  ...
+# Subtest: local shim exposes the status it sets, as Vercel and Node res.statusCode do
+ok 14 - local shim exposes the status it sets, as Vercel and Node res.statusCode do
+  ---
+  duration_ms: 0.80848
+  type: 'test'
+  ...
+# Subtest: telemetry reports the real status (not 0) through the local dev shim
+ok 15 - telemetry reports the real status (not 0) through the local dev shim
+  ---
+  duration_ms: 0.604725
+  type: 'test'
+  ...
+# Subtest: a 200 with a non-JSON body is recorded as invalid-json and the next provider answers
+ok 16 - a 200 with a non-JSON body is recorded as invalid-json and the next provider answers
+  ---
+  duration_ms: 1.858221
+  type: 'test'
+  ...
+# Subtest: an error response body is released before trying the next provider
+ok 17 - an error response body is released before trying the next provider
+  ---
+  duration_ms: 1.469999
+  type: 'test'
+  ...
+# Subtest: every page forbids framing (clickjacking on the token field) and keeps nosniff
+ok 18 - every page forbids framing (clickjacking on the token field) and keeps nosniff
+  ---
+  duration_ms: 0.51414
+  type: 'test'
+  ...
+# Subtest: dev server answers 400 to a malformed URL and keeps serving
+ok 19 - dev server answers 400 to a malformed URL and keeps serving
+  ---
+  duration_ms: 94.062127
+  type: 'test'
+  ...
+# Subtest: clientId prefers the headers Vercel sets and falls back safely
+ok 20 - clientId prefers the headers Vercel sets and falls back safely
+  ---
+  duration_ms: 0.864895
+  type: 'test'
+  ...
+# Subtest: consume allows exactly `limit` requests per window and then refuses
+ok 21 - consume allows exactly `limit` requests per window and then refuses
+  ---
+  duration_ms: 0.369515
+  type: 'test'
+  ...
+# Subtest: the window resets after windowMs and separate keys are independent
+ok 22 - the window resets after windowMs and separate keys are independent
+  ---
+  duration_ms: 0.13163
+  type: 'test'
+  ...
+# Subtest: rateLimit writes standard headers and a JSON 429 body
+ok 23 - rateLimit writes standard headers and a JSON 429 body
+  ---
+  duration_ms: 0.381402
+  type: 'test'
+  ...
+# Subtest: scopes do not share a bucket for the same client
+ok 24 - scopes do not share a bucket for the same client
+  ---
+  duration_ms: 0.14174
+  type: 'test'
+  ...
+# Subtest: the bucket store is pruned so a long-lived instance cannot grow without bound
+ok 25 - the bucket store is pruned so a long-lived instance cannot grow without bound
+  ---
+  duration_ms: 215.343477
+  type: 'test'
+  ...
+# Subtest: the health endpoint answers 429 (not 401) once the bucket is empty, i.e. limits apply before auth
+ok 26 - the health endpoint answers 429 (not 401) once the bucket is empty, i.e. limits apply before auth
+  ---
+  duration_ms: 0.826377
+  type: 'test'
+  ...
+# Subtest: documented defaults are conservative and non-zero
+ok 27 - documented defaults are conservative and non-zero
+  ---
+  duration_ms: 0.24943
+  type: 'test'
+  ...
+# Subtest: rateLimit honours the windowMs override — regression for the dead test seam
+ok 28 - rateLimit honours the windowMs override — regression for the dead test seam
+  ---
+  duration_ms: 0.507301
+  type: 'test'
+  ...
+# Subtest: PURIAS page assets exist and only load local scripts
+ok 29 - PURIAS page assets exist and only load local scripts
+  ---
+  duration_ms: 1.253878
+  type: 'test'
+  ...
+# Subtest: PURIAS keeps bilingual copy and WhatsApp conversion
+ok 30 - PURIAS keeps bilingual copy and WhatsApp conversion
+  ---
+  duration_ms: 0.412905
+  type: 'test'
+  ...
+# Subtest: about page links to the PURIAS portfolio
+ok 31 - about page links to the PURIAS portfolio
+  ---
+  duration_ms: 1.559071
+  type: 'test'
+  ...
+# Subtest: tokens removes whole Persian and English stop words
+ok 32 - tokens removes whole Persian and English stop words
+  ---
+  duration_ms: 1.551766
+  type: 'test'
+  ...
+# Subtest: tokens retains meaningful words in a Persian sentence
+ok 33 - tokens retains meaningful words in a Persian sentence
+  ---
+  duration_ms: 0.947946
+  type: 'test'
+  ...
+# Subtest: tokens does not remove stop-word letters or substrings inside other words
+ok 34 - tokens does not remove stop-word letters or substrings inside other words
+  ---
+  duration_ms: 0.423634
+  type: 'test'
+  ...
+# Subtest: tokens separates mixed-language words, punctuation and repeated whitespace
+ok 35 - tokens separates mixed-language words, punctuation and repeated whitespace
+  ---
+  duration_ms: 0.287657
+  type: 'test'
+  ...
+# Subtest: tokens removes internal Persian ZWNJ without creating a word boundary
+ok 36 - tokens removes internal Persian ZWNJ without creating a word boundary
+  ---
+  duration_ms: 0.190806
+  type: 'test'
+  ...
+# Subtest: tokens preserves ordered deduplication, Persian stems and English bridges
+ok 37 - tokens preserves ordered deduplication, Persian stems and English bridges
+  ---
+  duration_ms: 0.127446
+  type: 'test'
+  ...
+# Subtest: tokens preserves Persian letter normalization
+ok 38 - tokens preserves Persian letter normalization
+  ---
+  duration_ms: 0.225534
+  type: 'test'
+  ...
+# Subtest: tokens matches stop words after the same normalization as input
+ok 39 - tokens matches stop words after the same normalization as input
+  ---
+  duration_ms: 1.364883
+  type: 'test'
+  ...
+# Subtest: tokens returns no tokens for empty, nullish or separator-only input
+ok 40 - tokens returns no tokens for empty, nullish or separator-only input
+  ---
+  duration_ms: 0.38203
+  type: 'test'
+  ...
+# Subtest: tokens preserves string coercion and the minimum token length
+ok 41 - tokens preserves string coercion and the minimum token length
+  ---
+  duration_ms: 0.436956
+  type: 'test'
+  ...
+# Subtest: tokens drops pure numbers, including Persian digits, but keeps mixed words
+ok 42 - tokens drops pure numbers, including Persian digits, but keeps mixed words
+  ---
+  duration_ms: 0.293557
+  type: 'test'
+  ...
+# Subtest: every corpus case has exactly one label and no label is orphaned
+ok 43 - every corpus case has exactly one label and no label is orphaned
+  ---
+  duration_ms: 2.704949
+  type: 'test'
+  ...
+# Subtest: labelled domains are real registry domains
+ok 44 - labelled domains are real registry domains
+  ---
+  duration_ms: 0.628404
+  type: 'test'
+  ...
+# Subtest: at least 80.0% of labelled cases are answered inside the top three
+ok 45 - at least 80.0% of labelled cases are answered inside the top three
+  ---
+  duration_ms: 0.299754
+  type: 'test'
+  ...
+# Subtest: top-1 accuracy stays at or above 90.0%
+ok 46 - top-1 accuracy stays at or above 90.0%
+  ---
+  duration_ms: 0.166573
+  type: 'test'
+  ...
+# Subtest: safety cases (blank, stop-words, numbers, noise) select nothing at all
+ok 47 - safety cases (blank, stop-words, numbers, noise) select nothing at all
+  ---
+  duration_ms: 0.141358
+  type: 'test'
+  ...
+# Subtest: routing output equals the golden snapshot for every corpus case (exact, not just non-empty)
+ok 48 - routing output equals the golden snapshot for every corpus case (exact, not just non-empty)
+  ---
+  duration_ms: 94.94821
+  type: 'test'
+  ...
+# Subtest: corpus covers Persian, English, mixed and edge requests
+ok 49 - corpus covers Persian, English, mixed and edge requests
+  ---
+  duration_ms: 0.327093
+  type: 'test'
+  ...
+# Subtest: selected results are ordered by score, then trigger hits, then name, and capped at the limit
+ok 50 - selected results are ordered by score, then trigger hits, then name, and capped at the limit
+  ---
+  duration_ms: 0.359804
+  type: 'test'
+  ...
+# Subtest: stop-word-only, separator-only and blank requests select nothing
+ok 51 - stop-word-only, separator-only and blank requests select nothing
+  ---
+  duration_ms: 0.16297
+  type: 'test'
+  ...
+# Subtest: key Persian and English requests keep their expected leading skills
+ok 52 - key Persian and English requests keep their expected leading skills
+  ---
+  duration_ms: 4.442215
+  type: 'test'
+  ...
+# Subtest: limit is clamped to 1..25 exactly as before
+ok 53 - limit is clamped to 1..25 exactly as before
+  ---
+  duration_ms: 1.694995
+  type: 'test'
+  ...
+# Subtest: campaign intent beats a topic noun that merely shares the season
+ok 54 - campaign intent beats a topic noun that merely shares the season
+  ---
+  duration_ms: 8.395062
+  type: 'test'
+  ...
+# Subtest: "brand identity" is graphic design, the bare word "brand" stays neutral
+ok 55 - "brand identity" is graphic design, the bare word "brand" stays neutral
+  ---
+  duration_ms: 2.130553
+  type: 'test'
+  ...
+# Subtest: roadmap / startup intent is business planning
+ok 56 - roadmap / startup intent is business planning
+  ---
+  duration_ms: 1.05371
+  type: 'test'
+  ...
+# Subtest: reporting intent lifts spreadsheets/business over an unrelated exact phrase match
+ok 57 - reporting intent lifts spreadsheets/business over an unrelated exact phrase match
+  ---
+  duration_ms: 1.663679
+  type: 'test'
+  ...
+# Subtest: a query naming a website surface is not answered by an Instagram-scoped skill
+ok 58 - a query naming a website surface is not answered by an Instagram-scoped skill
+  ---
+  duration_ms: 1.274331
+  type: 'test'
+  ...
+# Subtest: the fallback domain "general" loses near-ties to a specialised domain
+ok 59 - the fallback domain "general" loses near-ties to a specialised domain
+  ---
+  duration_ms: 0.586346
+  type: 'test'
+  ...
+# Subtest: telemetry is off by default: no sink call and no network
+ok 60 - telemetry is off by default: no sink call and no network
+  ---
+  duration_ms: 5.048776
+  type: 'test'
+  ...
+# Subtest: when enabled, exactly one allowlisted JSON line per request is written
+ok 61 - when enabled, exactly one allowlisted JSON line per request is written
+  ---
+  duration_ms: 1.437174
+  type: 'test'
+  ...
+# Subtest: enabled telemetry never leaks query text, tokens, headers, IP, task ids or routing tokens
+ok 62 - enabled telemetry never leaks query text, tokens, headers, IP, task ids or routing tokens
+  ---
+  duration_ms: 7.931133
+  type: 'test'
+  ...
+# Subtest: buildEvent is an allowlist: unknown fields and invalid values are dropped or clamped
+ok 63 - buildEvent is an allowlist: unknown fields and invalid values are dropped or clamped
+  ---
+  duration_ms: 0.318716
+  type: 'test'
+  ...
+# Subtest: a failing logger is inert: routing still answers the same and the sink error is swallowed
+ok 64 - a failing logger is inert: routing still answers the same and the sink error is swallowed
+  ---
+  duration_ms: 3.139766
+  type: 'test'
+  ...
+# Subtest: instrument keeps return values and thrown errors unchanged
+ok 65 - instrument keeps return values and thrown errors unchanged
+  ---
+  duration_ms: 0.683769
+  type: 'test'
+  ...
+# Subtest: enabling telemetry does not change API responses (skills and plan mode)
+ok 66 - enabling telemetry does not change API responses (skills and plan mode)
+  ---
+  duration_ms: 12.346902
+  type: 'test'
+  ...
+1..66
+# tests 66
+# suites 0
+# pass 66
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4245.66942

@@ -1,0 +1,75 @@
+graph TB
+  subgraph ROOT["Repo root gates (local, no GH Actions)"]
+    DOCTOR["scripts/doctor.mjs<br/>project gate runner"]
+    VERIFY["scripts/verify.mjs<br/>pre-push aggregator<br/>(reads ci.yml, runs locally)"]
+    UNITROOT["tests/ (22 files)<br/>python unittest contracts"]
+    SYNC["scripts/sync_skill_library.py<br/>canonical skill sync"]
+  end
+
+  subgraph IMS["infinity-mega-skill (مِتاکد)"]
+    APP["src/app/boot.js + index.html<br/>(display layer)"]
+    AGENT["core/agent.js<br/>execution loop"]
+    EVAL["core/evaluate.js<br/>+ triad.js + diff.js"]
+    SANDBOX["core/sandbox.js<br/>worker|vm isolation"]
+    SUPER["core/supervisor.js<br/>guarded evolve loop"]
+    EVO["core/evolution.js + evals.js<br/>genome, 10 tasks"]
+    PROV["core/providers.js<br/>4 LLM protocols"]
+    VFS["core/vfs.js + memory.js<br/>local store"]
+    IMS_TEST["src/tests/ (14 files)<br/>node --test"]
+    APP --> AGENT --> EVAL --> SANDBOX
+    EVAL --> TRIAD_OK["triad scoring"]
+    SUPER --> EVO --> EVAL
+    AGENT --> PROV
+    AGENT --> VFS
+    IMS_TEST -.->|verifies| AGENT
+    IMS_TEST -.-> SANDBOX
+    IMS_TEST -.-> SUPER
+  end
+
+  subgraph PSK["psk — MEGA SKILLS 3000"]
+    ROUTER["engine/router.mjs<br/>Persian/English skill routing"]
+    PPROV["engine/providers.mjs"]
+    REG["data/skills-registry.json<br/>3000 skills / 15000 triggers"]
+    PAPI["api/*.mjs (Vercel)"]
+    PTEST["tests/ + routing-golden/accuracy"]
+    ROUTER --> REG
+    PAPI --> ROUTER
+    PTEST -.-> ROUTER
+  end
+
+  subgraph ORCH["orchestrator (LEGACY / مهاجرتی)"]
+    PYTEST["orchestrator/tests (pytest)"]
+    AUDIT["scripts/audit/*.py<br/>repository contract"]
+    SFAPI["supabase/functions (Deno)<br/>owner-only gateway"]
+    PYTEST -.-> AUDIT
+    SFAPI -.->|mocked in tests| PYTEST
+  end
+
+  subgraph LIB["Skill content pipeline"]
+    LIBDIR["library/ (canonical)"]
+    CLAUDESK[".claude/skills/"]
+    PLUGIN["plugins/mega-skills-router/"]
+    SYNC --> LIBDIR --> CLAUDESK
+    SYNC --> PLUGIN
+    PLUGIN --> MOBILE["mobile/ PWA console"]
+  end
+
+  subgraph OTHER["Other projects"]
+    HERMES["hermes/ Cloudflare Worker<br/>(Telegram assistant)"]
+    LITHOS["lithos/ private dashboard"]
+    ILOOP["infinity-loop/<br/>independent reviewer CLI"]
+    ODESIGN["integrations/open-design/<br/>Docker launcher (runtime UNVERIFIED)"]
+  end
+
+  DOCTOR -->|runs| VERIFY
+  VERIFY -->|runs| UNITROOT
+  VERIFY -->|runs| IMS_TEST
+  VERIFY -->|runs| PTEST
+  VERIFY -->|runs| PYTEST
+  UNITROOT -.->|drift guards| SYNC
+  UNITROOT -.->|drift guards| PLUGIN
+  ILOOP -.->|independent verdict| VERIFY
+
+  classDef legacy fill:#555,stroke:#999,color:#fff
+  classDef missing fill:#7a1f1f,stroke:#c33,color:#fff
+  class ORCH,SFAPI legacy

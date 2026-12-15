@@ -1,0 +1,79 @@
+verify vs main (43394a14) · 24 changed file(s)
+
+▶ repo-health  (repo-wide)
+  ✓ bash scripts/repo_health_check.sh 5.0s
+  ✓ python -m unittest discover -s tests -p "test_repo_normalization.py" -v 0.7s
+  ✓ python3 mobile/build-index.py --check 0.6s
+  ✓ python3 scripts/check_brand_assets.py 0.5s
+  ✗ node --test tests/doctor.test.mjs 45.1s · exit 1
+      │     Test.run (node:internal/test_runner/test:1047:25)
+      │     Test.start (node:internal/test_runner/test:944:17)
+      │     startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+      │   ...
+      │ # Subtest: strict doctor rejects missing required dependencies but keeps optional checks skipped
+      │ ok 2 - strict doctor rejects missing required dependencies but keeps optional checks skipped
+      │   ---
+      │   duration_ms: 68.875814
+      │   type: 'test'
+      │   ...
+      │ # Subtest: doctor rejects mixed known and unknown project ids before running checks
+      │ ok 3 - doctor rejects mixed known and unknown project ids before running checks
+      │   ---
+      │   duration_ms: 35.889585
+      │   type: 'test'
+      │   ...
+      │ 1..3
+      │ # tests 3
+      │ # suites 0
+      │ # pass 2
+      │ # fail 1
+      │ # cancelled 0
+      │ # skipped 0
+      │ # todo 0
+      │ # duration_ms 45111.819922
+      ↳ .github/workflows/ci.yml:47
+  ✓ node --check scripts/check-supabase.mjs 0.2s
+
+▶ router  (repo-wide)
+  ✓ python scripts/sync_skill_library.py --check 4.3s
+  ✓ python3 scripts/scan_third_party_skills.py --check 8.1s
+  ✓ python3 scripts/check_skill_links.py --check 0.8s
+  ✗ python3 scripts/report_skill_quality.py --check 2.2s · exit 1
+      │ DRIFT: library/QUALITY_REPORT.md is not what a fresh run produces (2,980 skills). Re-run: python3 scripts/report_skill_quality.py --report library/QUALITY_REPORT.md
+      ↳ .github/workflows/ci.yml:119
+  ✗ python -m unittest discover -s tests -p "test_*.py" -v 37.0s · exit 1
+      │     self.assertEqual(self.committed, quality.render_report(self.result))
+      │ AssertionError: '# QU[1035 chars]| 2,964 |\n| bytes | 31,831,022 |\n| words per[13169 chars]e.\n' != '# QU[1035 chars]| 2,980 |\n| bytes | 31,913,261 |\n| words per[13210 chars]e.\n'
+      │ Diff is 16913 characters long. Set self.maxDiff to None to see it.
+      │ 
+      │ ======================================================================
+      │ FAIL: test_the_fence_rule_is_imported_from_the_link_audit_and_agrees_with_it (test_skill_quality_report.RealLibraryReportTests.test_the_fence_rule_is_imported_from_the_link_audit_and_agrees_with_it)
+      │ One definition, proven two ways: where it was loaded from, and how it behaves.
+      │ ----------------------------------------------------------------------
+      │ Traceback (most recent call last):
+      │   File "/home/user/MegaSkillClaude/tests/test_skill_quality_report.py", line 375, in test_the_fence_rule_is_imported_from_the_link_audit_and_agrees_with_it
+      │     self.assertEqual(self.result['coverage']['unclosed_fence'], 16)
+      │ AssertionError: 17 != 16
+      │ 
+      │ ======================================================================
+      │ FAIL: test_the_population_is_every_library_skill_and_all_of_it_is_indexed (test_skill_quality_report.RealLibraryReportTests.test_the_population_is_every_library_skill_and_all_of_it_is_indexed)
+      │ ----------------------------------------------------------------------
+      │ Traceback (most recent call last):
+      │   File "/home/user/MegaSkillClaude/tests/test_skill_quality_report.py", line 273, in test_the_population_is_every_library_skill_and_all_of_it_is_indexed
+      │     self.assertEqual(self.result['scanned'], 2964, 'library/skills (18) + library/github-skills (2,946)')
+      │ AssertionError: 2980 != 2964 : library/skills (18) + library/github-skills (2,946)
+      │ 
+      │ ----------------------------------------------------------------------
+      │ Ran 206 tests in 36.613s
+      │ 
+      │ FAILED (failures=5)
+      ↳ .github/workflows/ci.yml:121
+
+▶ commit-identity  (repo-wide)
+  ✓ python3 scripts/check_commit_identity.py --range "origin/${BASE_REF}...HEAD" 0.0s
+  – printf '%s\n\n%s\n' "$PR_TITLE" "$PR_BODY" | python3 scripts/check_commit_identity.py --stdin "p · env PR_TITLE needs PR title
+  ✓ python3 -m unittest tests.test_commit_identity -v 0.1s
+
+✗ 10 passed · 3 failed · 1 skipped locally · 105s
+  skipped steps are not verified here; CI still runs them (use --strict to refuse them)
+  do not push: fix the failures above, commit, and run the gate again (same branch, same PR)

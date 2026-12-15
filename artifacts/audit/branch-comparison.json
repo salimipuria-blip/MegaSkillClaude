@@ -1,0 +1,92 @@
+{
+  "generated_at_utc": "2026-12-15T21:46:23Z",
+  "task": "TASK_01",
+  "repository": {
+    "audited_repo": "salimipuria-blip/MegaSkillClaude",
+    "prompt_named_repo": "salimipuria-blip/Puria-Salimi-INFINITY-MEGA-SKILL-",
+    "prompt_named_repo_access": "BLOCKED (403 / not accessible by integration)",
+    "default_branch": "main"
+  },
+  "working_branch": {
+    "name": "arena/2859f4a6-megaskillclaude",
+    "head_sha": "f0914f8f77a17397b4c48638caaea7f519972ccd",
+    "head_is_equal_to_remote_branch": "feat/ims-open-design-20261114",
+    "pushed_to_origin": false,
+    "working_tree": "clean",
+    "stash_count": 0
+  },
+  "clone": {
+    "was_shallow": true,
+    "unshallowed_during_audit": true,
+    "method": "git fetch --deepen=1000 (read-only)",
+    "head_history_commits": 286
+  },
+  "branches": {
+    "origin/main": {
+      "sha": "1deea0d9855ca07fee2128181bfa69619c2b7545",
+      "last_commit": "Merge pull request #180 from salimipuria-blip/fix/router-index-ds-skills",
+      "last_commit_date": "2026-12-08T20:15:58+03:30"
+    },
+    "claude/p0-core-slice": {
+      "exists": false,
+      "evidence": "absent from git ls-remote (108 branches) and gh pr search"
+    },
+    "feat/ims-open-design-20261114": {
+      "sha": "f0914f8f77a17397b4c48638caaea7f519972ccd",
+      "equals_working_head": true
+    }
+  },
+  "comparison_main_vs_working_branch": {
+    "merge_base": "43394a14c3a6e2ab49148da6d5b5bd9010ab6f6a",
+    "merge_base_date": "2026-11-14T01:54:24+01:00",
+    "main_only_commits": 3,
+    "working_only_commits": 3,
+    "main_only_commit_list": [
+      "1deea0d9 Merge pull request #180 from salimipuria-blip/fix/router-index-ds-skills",
+      "a4daf3a8 chore(sbom): regenerate against main lockfiles",
+      "bb2de156 fix(router): index 16 ds-* skills and sync every count"
+    ],
+    "working_only_commit_list": [
+      "f0914f8f fix(portfolio): replace guessed Pexels MP4 URLs with indexed media sources and graceful video error fallback",
+      "d5a163f7 feat(portfolio): build cinematic RTL 3D WebGL HTML proposal with scroll-synced video",
+      "5398316d feat(IMS): add pinned Open Design integration and secure Docker launcher"
+    ],
+    "files_changed_working_side": [
+      "brands/puria-salimi-portfolio/index.html",
+      "integrations/open-design/README.md",
+      "integrations/open-design/install.sh",
+      "integrations/open-design/integration.json"
+    ],
+    "files_changed_main_side_count": 65,
+    "overlap_files": [],
+    "conflict_probe": {
+      "tool": "git merge-tree --write-tree origin/main HEAD",
+      "exit_code": 0,
+      "conflicts": false,
+      "result_tree": "50006dccd6cbf0c990951ec742952f7f2b7d9d67"
+    }
+  },
+  "prs_of_interest": [
+    {
+      "number": 179,
+      "state": "OPEN",
+      "head": "arena/fa0d9b3d-megaskillclaude",
+      "base": "feat/ims-open-design-20261114",
+      "title": "feat(master-agent): Master Agent + 16 design skills",
+      "relation": "base == our HEAD"
+    },
+    {
+      "number": 146,
+      "state": "DRAFT",
+      "head": "claude/wonderful-cori-eplxtt",
+      "base": "main",
+      "title": "Infinity Mega Skill phase 0 (blueprint/registry)",
+      "relation": "IMS blueprint NOT merged; registry/ absent on main and our branch"
+    }
+  ],
+  "missing_inputs": [
+    "claude/p0-core-slice",
+    "salimipuria-blip/Puria-Salimi-INFINITY-MEGA-SKILL-",
+    "core/* and apps/ims-* module layout"
+  ]
+}
