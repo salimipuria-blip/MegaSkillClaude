@@ -1,0 +1,40 @@
+{
+  "task": "TASK_04",
+  "generated_at_utc": "2026-12-15T00:00:00Z",
+  "branch": "arena/2859f4a6-megaskillclaude",
+  "head_sha": "f0914f8f77a17397b4c48638caaea7f519972ccd",
+  "code_changed_before_baseline": false,
+  "suites": [
+    {"id": "root-unittest", "cmd": "python3 -m unittest discover -s tests -p 'test_*.py'", "exit": 1, "tests": 206, "pass": 201, "fail": 5, "skip": 0, "log": "artifacts/quality/baseline-root-unittest.log"},
+    {"id": "ims-check", "cmd": "npm run check (infinity-mega-skill)", "exit": 0, "log": "artifacts/quality/baseline-ims-check.log"},
+    {"id": "ims-test", "cmd": "npm test (infinity-mega-skill)", "exit": 0, "tests": 109, "pass": 109, "fail": 0, "log": "artifacts/quality/baseline-ims-test.log"},
+    {"id": "psk-check", "cmd": "npm run check (psk)", "exit": 0, "log": "artifacts/quality/baseline-psk-check.log"},
+    {"id": "psk-test", "cmd": "npm test (psk)", "exit": 0, "tests": 66, "pass": 66, "fail": 0, "log": "artifacts/quality/baseline-psk-test.log"},
+    {"id": "psk-golden", "cmd": "npm run routing:golden (psk)", "exit": 0, "cases": 108, "log": "artifacts/quality/baseline-psk-golden.log"},
+    {"id": "orchestrator-pytest", "cmd": "/home/user/ims-venv/bin/python -m pytest -q -ra (orchestrator)", "exit": 0, "tests": 24, "pass": 21, "skip": 3, "skip_reason": "historical materialization artifacts absent (by design)", "log": "artifacts/quality/baseline-orchestrator-pytest.log"},
+    {"id": "infinity-loop-test", "cmd": "node --test test/*.test.mjs (infinity-loop)", "exit": 0, "tests": 12, "pass": 12, "fail": 0, "log": "artifacts/quality/baseline-infinity-loop-test.log"},
+    {"id": "hermes-check", "cmd": "npm run check (hermes)", "exit": 0, "log": "artifacts/quality/baseline-hermes-check.log"},
+    {"id": "hermes-test", "cmd": "npm test (hermes)", "exit": 0, "tests": 271, "pass": 271, "fail": 0, "log": "artifacts/quality/baseline-hermes-test.log"},
+    {"id": "gateway-test-mocked", "cmd": "node --test orchestrator/supabase/functions/github-admin-gateway/*.test.mjs", "exit": 0, "tests": 7, "pass": 7, "fail": 0, "mocked": true, "log": "artifacts/quality/baseline-gateway-test.log"},
+    {"id": "viking-python", "cmd": "python3 -m unittest discover -s viking-team/tests", "exit": 0, "tests": 15, "pass": 15, "log": "artifacts/quality/baseline-viking-unittest.log"},
+    {"id": "lithos-syntax", "cmd": "node --check lithos/api/buffer-sync.js", "exit": 0},
+    {"id": "verify-gate", "cmd": "node scripts/verify.mjs", "exit": 1, "passed_steps": 10, "failed_steps": 3, "skipped_steps": 1, "duration_s": 105, "log": "artifacts/quality/baseline-verify-gate.log"},
+    {"id": "npm-audit-ims", "cmd": "npm audit --prefix infinity-mega-skill", "exit": 0, "vulnerabilities": {"critical": 0, "high": 0, "moderate": 0, "low": 0, "total": 0}},
+    {"id": "npm-audit-hermes", "cmd": "npm audit --prefix hermes", "exit": 0, "vulnerabilities": {"critical": 0, "high": 3, "moderate": 0, "low": 0, "total": 3}, "detail": "ws 8.0.0-8.22.2 GHSA-37g9-w4hg-h9qr via miniflare->wrangler<=4.170.0 (dev chain); fix tracked in open PR #181"}
+  ],
+  "failures": [
+    {"id": "B-1", "priority": "P1", "suites": ["root-unittest", "verify-gate"], "root_cause": "library tree drifted to 2980 skills (34 curated) while branch tests + library/QUALITY_REPORT.md still encode 2964/18/16; origin/main fixed in bb2de156+a4daf3a8 (PR #180)", "failed_assertions": ["scanned 2980 != 2964", "curated 34 != 18", "unclosed_fence 17 != 16", "committed report != fresh render", "stub/curated halves measurement"]},
+    {"id": "B-2", "priority": "P1", "suites": ["verify-gate"], "root_cause": "cascade of B-1: tests/doctor.test.mjs runs the failing root python suite", "failed_assertions": ["repo doctor executes the root Python suite instead of a zero-test false green"]},
+    {"id": "B-3", "priority": "P2", "suites": ["npm-audit-hermes"], "root_cause": "dev-dependency chain wrangler<=4.170.0 -> miniflare -> vulnerable ws", "fix_status": "open PR #181 on main (override ws 8.23.1)"},
+    {"id": "B-4", "priority": "P2", "suites": [], "root_cause": "Docker absent; integrations/open-design runtime self-declared unverified", "status": "BLOCKED"},
+    {"id": "B-5", "priority": "P2", "suites": [], "root_cause": "Supabase gateway live path needs secrets + Deno; tests are mocked by design", "status": "BLOCKED"},
+    {"id": "B-6", "priority": "P3", "suites": ["orchestrator-pytest"], "root_cause": "3 materialization tests skip without historical artifacts (documented, strict gate exists)", "status": "accepted"},
+    {"id": "B-7", "priority": "P3", "suites": [], "root_cause": "no typecheck in JS monorepo (node --check used)", "status": "accepted"},
+    {"id": "B-8", "priority": "P3", "suites": [], "root_cause": "lithos/fjcod/bison deps not installed (deliberate scope choice)", "status": "deferred"}
+  ],
+  "p0_findings": [],
+  "baseline_verdict": "PARTIAL",
+  "green_suites": 13,
+  "red_suites": 3,
+  "blocked_areas": ["open-design docker runtime", "supabase live gateway", "any live cloud path (no credentials)"]
+}

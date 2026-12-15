@@ -1,0 +1,113 @@
+{
+  "task": "TASK_08",
+  "generated_at_utc": "2026-12-15T00:00:00Z",
+  "rule": "every important decision carries reason + risk + exactly three predicted consequences",
+  "decisions": [
+    {
+      "id": "D1",
+      "decision": "Audit inside salimipuria-blip/MegaSkillClaude on arena/2859f4a6-megaskillclaude; treat prompt-named repo Puria-Salimi-INFINITY-MEGA-SKILL- and branch claude/p0-core-slice as unreachable inputs",
+      "reason": "only accessible repo; named repo returns 403 / Resource not accessible by integration; branch absent from all 108 remote refs here",
+      "risk": "medium — TASK 06/07 targets may live in the unreachable repo",
+      "predicted_consequences": [
+        "tasks 06 and 07 end BLOCKED with precise root cause instead of fabricated PASS",
+        "final verdict becomes PARTIALLY OPERATIONAL rather than OPERATIONAL for the cloud path",
+        "if access is later granted, a bounded delta-audit (checklist already written) closes the gap"
+      ]
+    },
+    {
+      "id": "D2",
+      "decision": "Unshallow the clone (git fetch --deepen=1000) to obtain a real merge-base",
+      "reason": "shallow roots made merge-base/ahead-behind uncomputable; needed for honest branch forensics",
+      "risk": "low — read-only fetch, no history rewrite, no push",
+      "predicted_consequences": [
+        "merge-base 43394a14 + 3/3 symmetric divergence became verifiable",
+        ".git grew but disk stayed >18 GB free",
+        "merge-tree conflict probe could prove the eventual main merge is clean"
+      ]
+    },
+    {
+      "id": "D3",
+      "decision": "No merge of main into the working branch during the audit (prompt forbids unauthorised merges)",
+      "reason": "rule 5 + rule 12: merge only with analysis and permission",
+      "risk": "medium — branch stays red on B-1 count drift",
+      "predicted_consequences": [
+        "verify gate keeps refusing push (correct fail-closed behaviour observed)",
+        "repair budget (≤3 attempts) is preserved for an explicit later step",
+        "zero file overlap + clean merge-tree means the eventual merge is low-risk"
+      ]
+    },
+    {
+      "id": "D4",
+      "decision": "Install only jsdom (npm ci infinity-mega-skill) and pytest+pyyaml (dedicated venv at /home/user/ims-venv); skip heavy project installs (hermes/lithos/fjcod/bison/psk) except hermes --ignore-scripts for baseline",
+      "reason": "resource rule: install only manifest-declared, actually-needed dependencies; system pip is PEP-668 locked",
+      "risk": "low — some suites (lithos/fjcod/bison) remain unrun",
+      "predicted_consequences": [
+        "13/16 baseline gates ran green with minimal footprint (~30 MB installs)",
+        "P3 finding B-8 records the deliberately unrun suites (visible, not hidden)",
+        "no postinstall secret-sync ran anywhere (--ignore-scripts for hermes)"
+      ]
+    },
+    {
+      "id": "D5",
+      "decision": "B-1 repair strategy deferred to TASK 10 with explicit choice: merge/cherry-pick main's count sync (preferred, zero overlap proven) vs regenerating QUALITY_REPORT.md locally",
+      "reason": "root cause verified: branch tests encode 2964/18/16 while tree is 2980/34/17; main already fixed exactly this in PR #180",
+      "risk": "medium — touching counts without main's context could re-break the committed-report test",
+      "predicted_consequences": [
+        "cherry-pick/merge path: all 3 verify failures clear at once (single root cause)",
+        "regeneration path: QUALITY_REPORT.md rewritten (20 lines) + 5 assertions updated — larger diff, still bounded",
+        "whichever path: doctor.test.mjs cascade clears automatically; gate re-run is the proof"
+      ]
+    },
+    {
+      "id": "D6",
+      "decision": "Build verification drivers (ims-mission-driver, ims-selfcorrection-driver) as NEW scripts instead of modifying any existing project file",
+      "reason": "rules 2-4: prove by execution without rewriting existing code; drivers are additive evidence tools",
+      "risk": "low — two new files under scripts/",
+      "predicted_consequences": [
+        "12/12 mission checks and 8/8 self-correction checks now reproducible with one command each",
+        "zero regression risk: baseline suites untouched and still green (109/109 re-confirmed after drivers)",
+        "drivers double as future smoke tests for TASK 10 regression"
+      ]
+    },
+    {
+      "id": "D7",
+      "decision": "No GitHub Actions triggered; verify.mjs used only as a LOCAL command runner (it reads ci.yml and executes commands in the sandbox)",
+      "reason": "prompt rule 7 forbids running Actions; CLAUDE.md design of verify.mjs is local execution",
+      "risk": "low — CI still unknown-green; local parity is high but not identical",
+      "predicted_consequences": [
+        "all gate evidence is locally reproducible without touching CI",
+        "1 skipped step is reported as skip (never as pass), matching the tool's own honesty rule",
+        "final report must state CI itself was NOT run (limitation, not a pass)"
+      ]
+    },
+    {
+      "id": "D8",
+      "decision": "TASK 06/07 declared BLOCKED rather than building a stand-in ledger/room",
+      "reason": "prompt rules 2/3/14: existence of a doc is not implementation; building a parallel architecture would be redundant fabrication",
+      "risk": "medium — user may have expected construction",
+      "predicted_consequences": [
+        "no fake Owner→Worker or room capability can leak into the verdict",
+        "the exact unblock path (grant repo access) is documented with a ready-made checklist",
+        "effort stays on proving what actually exists (IMS local loop fully proven)"
+      ]
+    }
+  ],
+  "supervisor_run_evidence": {
+    "command": "node tools/evolve.mjs --generations 3 --patience 2 --ms 25000",
+    "exit": 0,
+    "generations": 2,
+    "accepted": 0,
+    "champion_score": 0.908,
+    "stop_reason": "converged (plateau, patience 2)",
+    "ledger_entries": 2,
+    "log": "artifacts/quality/evolution-run.log"
+  },
+  "selfcorrection_run_evidence": {
+    "command": "node scripts/ims-selfcorrection-driver.mjs",
+    "exit": 0,
+    "checks": "8/8 PASS",
+    "scenario_a": "injected buggy triad → 3 red tests detected → diagnosis event with case names → bounded repair (1) → post-apply green → journaled",
+    "scenario_b": "never-fixed model → ok:false after 2 calls (≤1+retryOnFail) → honest red, no fake green",
+    "log": "artifacts/quality/selfcorrection-run.log"
+  }
+}

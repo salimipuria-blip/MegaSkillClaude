@@ -1,0 +1,86 @@
+
+> infinity-loop@0.1.0 test
+> node --test test/*.test.mjs
+
+TAP version 13
+# Subtest: parseVerdict reads the final VERDICT and the findings
+ok 1 - parseVerdict reads the final VERDICT and the findings
+  ---
+  duration_ms: 2.205691
+  type: 'test'
+  ...
+# Subtest: a missing or malformed verdict is unsafe-by-default, never silent approval
+ok 2 - a missing or malformed verdict is unsafe-by-default, never silent approval
+  ---
+  duration_ms: 0.368507
+  type: 'test'
+  ...
+# Subtest: an echoed "VERDICT: PASS / FAIL" line is not an approval (exact final line only)
+ok 3 - an echoed "VERDICT: PASS / FAIL" line is not an approval (exact final line only)
+  ---
+  duration_ms: 0.352557
+  type: 'test'
+  ...
+# Subtest: an earlier valid verdict never survives a malformed final line
+ok 4 - an earlier valid verdict never survives a malformed final line
+  ---
+  duration_ms: 0.332674
+  type: 'test'
+  ...
+# Subtest: APPROVED with a lingering blocking finding is not an approval
+ok 5 - APPROVED with a lingering blocking finding is not an approval
+  ---
+  duration_ms: 1.196315
+  type: 'test'
+  ...
+# Subtest: review approves a clean plan and binds approval to its sha256
+ok 6 - review approves a clean plan and binds approval to its sha256
+  ---
+  duration_ms: 0.38303
+  type: 'test'
+  ...
+# Subtest: REVISE then APPROVED across rounds; the hash follows the plan that earned approval
+ok 7 - REVISE then APPROVED across rounds; the hash follows the plan that earned approval
+  ---
+  duration_ms: 0.410119
+  type: 'test'
+  ...
+# Subtest: the round cap stops the review and does not approve
+ok 8 - the round cap stops the review and does not approve
+  ---
+  duration_ms: 0.522486
+  type: 'test'
+  ...
+# Subtest: a grader error never counts as approval
+ok 9 - a grader error never counts as approval
+  ---
+  duration_ms: 0.648144
+  type: 'test'
+  ...
+# Subtest: inspect passes a clean diff and fails one with a blocker
+ok 10 - inspect passes a clean diff and fails one with a blocker
+  ---
+  duration_ms: 2.07862
+  type: 'test'
+  ...
+# Subtest: inspect retries up to the cap when a rebuild is supplied
+ok 11 - inspect retries up to the cap when a rebuild is supplied
+  ---
+  duration_ms: 0.259212
+  type: 'test'
+  ...
+# Subtest: the ledger records every round with a timestamp
+ok 12 - the ledger records every round with a timestamp
+  ---
+  duration_ms: 0.192286
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 79.314549

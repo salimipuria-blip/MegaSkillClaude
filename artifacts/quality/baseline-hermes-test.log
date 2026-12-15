@@ -1,0 +1,1674 @@
+
+> test
+> node --test fitsystem.test.mjs worker.test.mjs webhook-setup.test.mjs rate-limit.test.mjs health.test.mjs photo-edit.test.mjs textlayer.test.mjs viking-style.test.mjs coverage.test.mjs resilience.test.mjs reminders.test.mjs diagnose.test.mjs workspaces.test.mjs accounts.test.mjs knowledge.test.mjs coding.test.mjs
+
+TAP version 13
+# Subtest: generatePassword: three groups of 4 unambiguous characters
+ok 1 - generatePassword: three groups of 4 unambiguous characters
+  ---
+  duration_ms: 3.028602
+  type: 'test'
+  ...
+# Subtest: created account can log in; listing never exposes hashes
+ok 2 - created account can log in; listing never exposes hashes
+  ---
+  duration_ms: 58.329059
+  type: 'test'
+  ...
+# Subtest: createAccount rejects bad usernames, missing names, bad roles and duplicates
+ok 3 - createAccount rejects bad usernames, missing names, bad roles and duplicates
+  ---
+  duration_ms: 17.524748
+  type: 'test'
+  ...
+# Subtest: disabling blocks login and ends open sessions; enabling restores login
+ok 4 - disabling blocks login and ends open sessions; enabling restores login
+  ---
+  duration_ms: 74.392965
+  type: 'test'
+  ...
+# Subtest: reset issues a new password, kills the old one and old sessions
+ok 5 - reset issues a new password, kills the old one and old sessions
+  ---
+  duration_ms: 94.102724
+  type: 'test'
+  ...
+# Subtest: built-in accounts can be disabled and reset too
+ok 6 - built-in accounts can be disabled and reset too
+  ---
+  duration_ms: 34.223852
+  type: 'test'
+  ...
+# Subtest: admin API is owner-only
+ok 7 - admin API is owner-only
+  ---
+  duration_ms: 37.111729
+  type: 'test'
+  ...
+# Subtest: Telegram commands: /users, /user_add, /user_off, /user_on, /user_reset
+ok 8 - Telegram commands: /users, /user_add, /user_off, /user_on, /user_reset
+  ---
+  duration_ms: 33.27265
+  type: 'test'
+  ...
+# Subtest: isCodeRequest: code, errors and programming words count; everyday Persian does not
+ok 9 - isCodeRequest: code, errors and programming words count; everyday Persian does not
+  ---
+  duration_ms: 4.321563
+  type: 'test'
+  ...
+# Subtest: codeSkillNames: most specific Pro skills first, at most two
+ok 10 - codeSkillNames: most specific Pro skills first, at most two
+  ---
+  duration_ms: 3.660337
+  type: 'test'
+  ...
+# Subtest: codeFiles: big blocks become files named from a path comment; small ones stay inline
+ok 11 - codeFiles: big blocks become files named from a path comment; small ones stay inline
+  ---
+  duration_ms: 0.499815
+  type: 'test'
+  ...
+# Subtest: coding mode: owner prompt gets the playbook and the matching Pro skill; normal chat does not
+ok 12 - coding mode: owner prompt gets the playbook and the matching Pro skill; normal chat does not
+  ---
+  duration_ms: 54.161329
+  type: 'test'
+  ...
+# Subtest: a long code answer is also sent as a file
+ok 13 - a long code answer is also sent as a file
+  ---
+  duration_ms: 4.714434
+  type: 'test'
+  ...
+# Subtest: providers: coding mode tries code models first, longer answers, separate model memory
+ok 14 - providers: coding mode tries code models first, longer answers, separate model memory
+  ---
+  duration_ms: 2.187225
+  type: 'test'
+  ...
+# Subtest: Workers AI: coding mode starts with the code models
+ok 15 - Workers AI: coding mode starts with the code models
+  ---
+  duration_ms: 0.367449
+  type: 'test'
+  ...
+# Subtest: github: safe paths only
+ok 16 - github: safe paths only
+  ---
+  duration_ms: 0.621108
+  type: 'test'
+  ...
+# Subtest: github: CI, PRs and files through the API with the token; help without it
+ok 17 - github: CI, PRs and files through the API with the token; help without it
+  ---
+  duration_ms: 2.586663
+  type: 'test'
+  ...
+# Subtest: github: review prompt is cut to FILE_CHARS and carries the language
+ok 18 - github: review prompt is cut to FILE_CHARS and carries the language
+  ---
+  duration_ms: 0.557751
+  type: 'test'
+  ...
+# Subtest: Telegram: /ci, /file as a document, /review through coding mode; not a command → null
+ok 19 - Telegram: /ci, /file as a document, /review through coding mode; not a command → null
+  ---
+  duration_ms: 23.466396
+  type: 'test'
+  ...
+# Subtest: github: a file over 1 MB is reported, never sent as an empty file
+ok 20 - github: a file over 1 MB is reported, never sent as an empty file
+  ---
+  duration_ms: 0.549523
+  type: 'test'
+  ...
+# Subtest: github: repo status keeps its parts when one fails; tools only with a token; joined sets route calls
+ok 21 - github: repo status keeps its parts when one fails; tools only with a token; joined sets route calls
+  ---
+  duration_ms: 1.896579
+  type: 'test'
+  ...
+# Subtest: free providers: OpenAI-style tool calls are run and answered; a model that refuses tools is asked without
+ok 22 - free providers: OpenAI-style tool calls are run and answered; a model that refuses tools is asked without
+  ---
+  duration_ms: 1.621081
+  type: 'test'
+  ...
+# Subtest: npm run check parses every runtime module
+ok 23 - npm run check parses every runtime module
+  ---
+  duration_ms: 1.82081
+  type: 'test'
+  ...
+# Subtest: every committed test file runs in either the unit or the integration script
+ok 24 - every committed test file runs in either the unit or the integration script
+  ---
+  duration_ms: 0.424095
+  type: 'test'
+  ...
+# Subtest: npm run lint:shell parses every committed shell script
+ok 25 - npm run lint:shell parses every committed shell script
+  ---
+  duration_ms: 0.381919
+  type: 'test'
+  ...
+# Subtest: postinstall builds skills but never force-pushes secrets
+ok 26 - postinstall builds skills but never force-pushes secrets
+  ---
+  duration_ms: 1.361542
+  type: 'test'
+  ...
+# Subtest: diagnose names each source and why it fails, and never echoes a key
+ok 27 - diagnose names each source and why it fails, and never echoes a key
+  ---
+  duration_ms: 26.971337
+  type: 'test'
+  ...
+# Subtest: Workers AI text requires content and cannot mark image generation healthy
+ok 28 - Workers AI text requires content and cannot mark image generation healthy
+  ---
+  duration_ms: 0.439785
+  type: 'test'
+  ...
+# Subtest: without any working image source the verdict says so in Persian
+ok 29 - without any working image source the verdict says so in Persian
+  ---
+  duration_ms: 2.872936
+  type: 'test'
+  ...
+# Subtest: keys that are not set are skipped, not reported as failures
+ok 30 - keys that are not set are skipped, not reported as failures
+  ---
+  duration_ms: 0.85339
+  type: 'test'
+  ...
+# Subtest: /health/deep is hidden without HEALTH_KEY and needs the bearer key
+ok 31 - /health/deep is hidden without HEALTH_KEY and needs the bearer key
+  ---
+  duration_ms: 3.760711
+  type: 'test'
+  ...
+# Subtest: each skill is clipped in the prompt so free tiers are not overrun
+ok 32 - each skill is clipped in the prompt so free tiers are not overrun
+  ---
+  duration_ms: 0.466884
+  type: 'test'
+  ...
+# Subtest: task 19: a token that authenticates but sees zero models is reported as a missing Models: Read scope
+ok 33 - task 19: a token that authenticates but sees zero models is reported as a missing Models: Read scope
+  ---
+  duration_ms: 2.792193
+  type: 'test'
+  ...
+# Subtest: task 19: explainFailure translates only the failures it knows and never invents a cause
+ok 34 - task 19: explainFailure translates only the failures it knows and never invents a cause
+  ---
+  duration_ms: 0.298063
+  type: 'test'
+  ...
+# Subtest: fitSystem keeps persona and the per-turn tail; the skill pack gives way first
+ok 35 - fitSystem keeps persona and the per-turn tail; the skill pack gives way first
+  ---
+  duration_ms: 1.315965
+  type: 'test'
+  ...
+# Subtest: fitSystem leaves short prompts untouched and still bounds prompts without the skill pack
+ok 36 - fitSystem leaves short prompts untouched and still bounds prompts without the skill pack
+  ---
+  duration_ms: 0.293397
+  type: 'test'
+  ...
+# Subtest: fitContext no longer drops memory notes on the GitHub Models budget
+ok 37 - fitContext no longer drops memory notes on the GitHub Models budget
+  ---
+  duration_ms: 0.251268
+  type: 'test'
+  ...
+# Subtest: task 21: every provider budget keeps the owner memory and the project knowledge
+ok 38 - task 21: every provider budget keeps the owner memory and the project knowledge
+  ---
+  duration_ms: 24.043059
+  type: 'test'
+  ...
+# Subtest: liveness never depends on config
+ok 39 - liveness never depends on config
+  ---
+  duration_ms: 2.160102
+  type: 'test'
+  ...
+# Subtest: readiness requires token + owner, and conversations when required
+ok 40 - readiness requires token + owner, and conversations when required
+  ---
+  duration_ms: 0.210849
+  type: 'test'
+  ...
+# Subtest: retry: transient failures are retried with capped backoff, auth errors are not
+ok 41 - retry: transient failures are retried with capped backoff, auth errors are not
+  ---
+  duration_ms: 1.065223
+  type: 'test'
+  ...
+# Subtest: circuit breaker opens after threshold and recovers after cooldown
+ok 42 - circuit breaker opens after threshold and recovers after cooldown
+  ---
+  duration_ms: 0.531072
+  type: 'test'
+  ...
+# Subtest: metrics render as Prometheus text and JSON snapshot
+ok 43 - metrics render as Prometheus text and JSON snapshot
+  ---
+  duration_ms: 0.304422
+  type: 'test'
+  ...
+# Subtest: guard: all transitive local .mjs imports from entry/worker are bundled in conversation.test.mjs
+ok 44 - guard: all transitive local .mjs imports from entry/worker are bundled in conversation.test.mjs
+  ---
+  duration_ms: 4.223473
+  type: 'test'
+  ...
+# Subtest: pulse: abilities light up from wired bindings, values never leak
+ok 45 - pulse: abilities light up from wired bindings, values never leak
+  ---
+  duration_ms: 0.39949
+  type: 'test'
+  ...
+# Subtest: mentionedProjects: Persian and English names, word boundaries, capped
+ok 46 - mentionedProjects: Persian and English names, word boundaries, capped
+  ---
+  duration_ms: 2.104947
+  type: 'test'
+  ...
+# Subtest: clip keeps short text and cuts long text at a line
+ok 47 - clip keeps short text and cuts long text at a line
+  ---
+  duration_ms: 0.352037
+  type: 'test'
+  ...
+# Subtest: projectKnowledge: portfolio + named projects; nothing for unrelated chat or without assets
+ok 48 - projectKnowledge: portfolio + named projects; nothing for unrelated chat or without assets
+  ---
+  duration_ms: 23.175974
+  type: 'test'
+  ...
+# Subtest: owner Telegram prompt carries the knowledge; /projects returns the portfolio
+ok 49 - owner Telegram prompt carries the knowledge; /projects returns the portfolio
+  ---
+  duration_ms: 29.268207
+  type: 'test'
+  ...
+# Subtest: app: owner gets the knowledge, a team member never does
+ok 50 - app: owner gets the knowledge, a team member never does
+  ---
+  duration_ms: 49.245287
+  type: 'test'
+  ...
+# Subtest: knowledge files are never served over HTTP, even with ASSETS bound
+ok 51 - knowledge files are never served over HTTP, even with ASSETS bound
+  ---
+  duration_ms: 1.071208
+  type: 'test'
+  ...
+# Subtest: focusDoc: a CLAUDE.md brief keeps its yaml spec and work queue; a roadmap starts at its queue
+ok 52 - focusDoc: a CLAUDE.md brief keeps its yaml spec and work queue; a roadmap starts at its queue
+  ---
+  duration_ms: 0.98584
+  type: 'test'
+  ...
+# Subtest: the mega skill plugin is a project of its own, read from plugins/
+ok 53 - the mega skill plugin is a project of its own, read from plugins/
+  ---
+  duration_ms: 0.26257
+  type: 'test'
+  ...
+# [Hermes] photo brief failed: quota
+# [Hermes] Gemini edit failed: هیچ مدل تصویر جمینی برای ویرایش جواب نداد (gemini-2.5-flash-image: 500).
+# [Hermes] Gemini edit failed: هیچ مدل تصویر جمینی برای ویرایش جواب نداد (gemini-2.5-flash-image: no image (probably refused the edit)).
+# [Hermes] photo review failed: down
+# [Hermes] upscale skipped: fast: no resolution gain | conservative: no resolution gain
+# [Hermes] upscale skipped: Stability fast: 401 (["bad key"]) | Stability conservative: 401 (["bad key"])
+# [Hermes] upscale skipped: Stability fast: unusable pixels | Stability conservative: unusable pixels
+# [Hermes] upscale skipped: Stability fast: 429 (["quota"]) | Stability conservative: 429 (["quota"])
+# Subtest: edit requests are recognised in Persian and English, generation is not
+ok 54 - edit requests are recognised in Persian and English, generation is not
+  ---
+  duration_ms: 10.062981
+  type: 'test'
+  ...
+# Subtest: the request carries region, aspect, variations and iteration deltas
+ok 55 - the request carries region, aspect, variations and iteration deltas
+  ---
+  duration_ms: 1.822808
+  type: 'test'
+  ...
+# Subtest: Viking post/story edits carry the right aspect and the reference-specific guardrails
+ok 56 - Viking post/story edits carry the right aspect and the reference-specific guardrails
+  ---
+  duration_ms: 2.079356
+  type: 'test'
+  ...
+# Subtest: a compound request keeps the retouch as the headline and carries the other recipes
+ok 57 - a compound request keeps the retouch as the headline and carries the other recipes
+  ---
+  duration_ms: 1.196153
+  type: 'test'
+  ...
+# Subtest: a follow-up tweak is recognised without the photo being resent
+ok 58 - a follow-up tweak is recognised without the photo being resent
+  ---
+  duration_ms: 0.58784
+  type: 'test'
+  ...
+# Subtest: the instruction carries the request, the brief, the region lock and the text ban
+ok 59 - the instruction carries the request, the brief, the region lock and the text ban
+  ---
+  duration_ms: 0.286641
+  type: 'test'
+  ...
+# Subtest: the img2img dialect describes the RESULT image and spells out the negatives
+ok 60 - the img2img dialect describes the RESULT image and spells out the negatives
+  ---
+  duration_ms: 0.172215
+  type: 'test'
+  ...
+# Subtest: a text-only request does no image edit at all: the caller sets the font layer
+ok 61 - a text-only request does no image edit at all: the caller sets the font layer
+  ---
+  duration_ms: 0.857295
+  type: 'test'
+  ...
+# Subtest: a mixed request edits the photo and hands the words to the font layer
+ok 62 - a mixed request edits the photo and hands the words to the font layer
+  ---
+  duration_ms: 25.072782
+  type: 'test'
+  ...
+# Subtest: image dimensions are decoded from JPEG, PNG and WebP without any dependency
+ok 63 - image dimensions are decoded from JPEG, PNG and WebP without any dependency
+  ---
+  duration_ms: 0.689716
+  type: 'test'
+  ...
+# Subtest: frame drift is measured, and digits are printed in Persian
+ok 64 - frame drift is measured, and digits are printed in Persian
+  ---
+  duration_ms: 0.805484
+  type: 'test'
+  ...
+# Subtest: the retoucher brief is parsed from a fenced JSON answer
+ok 65 - the retoucher brief is parsed from a fenced JSON answer
+  ---
+  duration_ms: 0.477106
+  type: 'test'
+  ...
+# Subtest: a broken or unavailable vision model degrades to the recipe, never to an exception
+ok 66 - a broken or unavailable vision model degrades to the recipe, never to an exception
+  ---
+  duration_ms: 1.107683
+  type: 'test'
+  ...
+# Subtest: strength follows the operation, the photo and the iteration delta
+ok 67 - strength follows the operation, the photo and the iteration delta
+  ---
+  duration_ms: 0.157217
+  type: 'test'
+  ...
+# Subtest: image-capable Gemini models are listed newest-first, cached, with the last good one first
+ok 68 - image-capable Gemini models are listed newest-first, cached, with the last good one first
+  ---
+  duration_ms: 0.782078
+  type: 'test'
+  ...
+# Subtest: a Gemini edit returns verified pixels and remembers the model that worked
+ok 69 - a Gemini edit returns verified pixels and remembers the model that worked
+  ---
+  duration_ms: 1.050322
+  type: 'test'
+  ...
+# Subtest: garbage or tiny "images" are refused as unusable, not delivered
+ok 70 - garbage or tiny "images" are refused as unusable, not delivered
+  ---
+  duration_ms: 3.210895
+  type: 'test'
+  ...
+# Subtest: a refusing Gemini model hands over to the next one
+ok 71 - a refusing Gemini model hands over to the next one
+  ---
+  duration_ms: 1.024568
+  type: 'test'
+  ...
+# Subtest: Workers AI img2img accepts base64, streams and raw bytes, and reports which model answered
+ok 72 - Workers AI img2img accepts base64, streams and raw bytes, and reports which model answered
+  ---
+  duration_ms: 3.958791
+  type: 'test'
+  ...
+# Subtest: unsupported advanced parameters degrade instead of failing the edit
+ok 73 - unsupported advanced parameters degrade instead of failing the edit
+  ---
+  duration_ms: 0.405294
+  type: 'test'
+  ...
+# Subtest: Workers AI walks the model list and an unusable answer is an error, not a claim
+ok 74 - Workers AI walks the model list and an unusable answer is an error, not a claim
+  ---
+  duration_ms: 0.246263
+  type: 'test'
+  ...
+# Subtest: runEdit prefers Gemini, falls back to Workers AI, and never lies about the provider
+ok 75 - runEdit prefers Gemini, falls back to Workers AI, and never lies about the provider
+  ---
+  duration_ms: 2.194619
+  type: 'test'
+  ...
+# Subtest: the rubric renormalises: identity is only counted when a person is in the frame
+ok 76 - the rubric renormalises: identity is only counted when a person is in the frame
+  ---
+  duration_ms: 0.336172
+  type: 'test'
+  ...
+# Subtest: reviewEdit scores both images, gates identity, and never throws
+ok 77 - reviewEdit scores both images, gates identity, and never throws
+  ---
+  duration_ms: 0.648156
+  type: 'test'
+  ...
+# Subtest: one good version is enough: the studio stops as soon as the bar is cleared
+ok 78 - one good version is enough: the studio stops as soon as the bar is cleared
+  ---
+  duration_ms: 1.37788
+  type: 'test'
+  ...
+# Subtest: a rejected first version is replaced by a better one and reported as repaired
+ok 79 - a rejected first version is replaced by a better one and reported as repaired
+  ---
+  duration_ms: 1.408261
+  type: 'test'
+  ...
+# Subtest: when no version clears the bar the best one is delivered with an honest warning
+ok 80 - when no version clears the bar the best one is delivered with an honest warning
+  ---
+  duration_ms: 0.865431
+  type: 'test'
+  ...
+# Subtest: variations produce a studio set ranked by score, with a recommendation
+ok 81 - variations produce a studio set ranked by score, with a recommendation
+  ---
+  duration_ms: 1.83332
+  type: 'test'
+  ...
+# Subtest: the candidate ladder changes strength: safer first, bolder later
+ok 82 - the candidate ladder changes strength: safer first, bolder later
+  ---
+  duration_ms: 1.99146
+  type: 'test'
+  ...
+# Subtest: polishPhoto refuses an oversized photo and never fabricates a result
+ok 83 - polishPhoto refuses an oversized photo and never fabricates a result
+  ---
+  duration_ms: 0.464787
+  type: 'test'
+  ...
+# Subtest: handlePhotoEdit returns null for non-edit text and a full delivery for an edit
+ok 84 - handlePhotoEdit returns null for non-edit text and a full delivery for an edit
+  ---
+  duration_ms: 0.94556
+  type: 'test'
+  ...
+# Subtest: a wide frame drift is reported honestly in the caption
+ok 85 - a wide frame drift is reported honestly in the caption
+  ---
+  duration_ms: 0.997439
+  type: 'test'
+  ...
+# Subtest: the original is remembered for an hour and a follow-up reuses it
+ok 86 - the original is remembered for an hour and a follow-up reuses it
+  ---
+  duration_ms: 0.528873
+  type: 'test'
+  ...
+# Subtest: continueEdit applies the delta to the remembered plan
+ok 87 - continueEdit applies the delta to the remembered plan
+  ---
+  duration_ms: 1.072226
+  type: 'test'
+  ...
+# Subtest: a pick can be written in Persian or English, with digits or ordinals
+ok 88 - a pick can be written in Persian or English, with digits or ordinals
+  ---
+  duration_ms: 0.745197
+  type: 'test'
+  ...
+# Subtest: the variations set is remembered with its plan, within a size budget
+ok 89 - the variations set is remembered with its plan, within a size budget
+  ---
+  duration_ms: 58.733425
+  type: 'test'
+  ...
+# Subtest: refineTake continues the picked version at that version's own strength
+ok 90 - refineTake continues the picked version at that version's own strength
+  ---
+  duration_ms: 1.868365
+  type: 'test'
+  ...
+# Subtest: the upscaler sends the picture to Stability and returns verified, bigger pixels
+ok 91 - the upscaler sends the picture to Stability and returns verified, bigger pixels
+  ---
+  duration_ms: 4.062235
+  type: 'test'
+  ...
+# Subtest: the upscaler follows the documented endpoint when asked for the conservative mode
+ok 92 - the upscaler follows the documented endpoint when asked for the conservative mode
+  ---
+  duration_ms: 0.93021
+  type: 'test'
+  ...
+# Subtest: the upscaler is skipped honestly without a key, and never claims an upgrade
+ok 93 - the upscaler is skipped honestly without a key, and never claims an upgrade
+  ---
+  duration_ms: 280.302722
+  type: 'test'
+  ...
+# Subtest: worthUpscaling: only small deliveries that lost resolution go through the pass
+ok 94 - worthUpscaling: only small deliveries that lost resolution go through the pass
+  ---
+  duration_ms: 0.223556
+  type: 'test'
+  ...
+# Subtest: the pipeline uses the final pass on the winning take and says so in the caption
+ok 95 - the pipeline uses the final pass on the winning take and says so in the caption
+  ---
+  duration_ms: 1.733368
+  type: 'test'
+  ...
+# Subtest: a failed final pass never costs the user their picture
+ok 96 - a failed final pass never costs the user their picture
+  ---
+  duration_ms: 1.274614
+  type: 'test'
+  ...
+# Subtest: a variations turn is delivered as-is (no single-quality pass on a set)
+ok 97 - a variations turn is delivered as-is (no single-quality pass on a set)
+  ---
+  duration_ms: 1.694016
+  type: 'test'
+  ...
+# Subtest: Telegram: an edited photo comes back as a before/after album with a Persian retoucher note
+ok 98 - Telegram: an edited photo comes back as a before/after album with a Persian retoucher note
+  ---
+  duration_ms: 34.843258
+  type: 'test'
+  ...
+# Subtest: Telegram: «ملایم‌تر» after an edit reuses the remembered photo
+ok 99 - Telegram: «ملایم‌تر» after an edit reuses the remembered photo
+  ---
+  duration_ms: 8.914773
+  type: 'test'
+  ...
+# Subtest: Telegram: a text wish without the words asks for them; with words the layer is set
+ok 100 - Telegram: a text wish without the words asks for them; with words the layer is set
+  ---
+  duration_ms: 10.366552
+  type: 'test'
+  ...
+# Subtest: Telegram: a photo with no edit instruction still goes to the vision brain unchanged
+ok 101 - Telegram: a photo with no edit instruction still goes to the vision brain unchanged
+  ---
+  duration_ms: 7.702841
+  type: 'test'
+  ...
+# Subtest: Telegram: «چند نسخه» delivers the whole studio set as one album
+ok 102 - Telegram: «چند نسخه» delivers the whole studio set as one album
+  ---
+  duration_ms: 5.03872
+  type: 'test'
+  ...
+# Subtest: web app: POST /api/chat with a photo and an edit instruction answers with image + caption + score
+ok 103 - web app: POST /api/chat with a photo and an edit instruction answers with image + caption + score
+  ---
+  duration_ms: 4.676079
+  type: 'test'
+  ...
+# Subtest: Telegram: after a variations set, «نسخهٔ ۲» refines exactly that version
+ok 104 - Telegram: after a variations set, «نسخهٔ ۲» refines exactly that version
+  ---
+  duration_ms: 8.051376
+  type: 'test'
+  ...
+# Subtest: web app: /api/pick refines the chosen take and 404s when nothing was remembered
+ok 105 - web app: /api/pick refines the chosen take and 404s when nothing was remembered
+  ---
+  duration_ms: 6.015103
+  type: 'test'
+  ...
+# Subtest: the app page ships the Photo Lab ability and the photo-edit hint
+ok 106 - the app page ships the Photo Lab ability and the photo-edit hint
+  ---
+  duration_ms: 1.078808
+  type: 'test'
+  ...
+# Subtest: fixed-window limiter allows up to the limit, then returns retry timing
+ok 107 - fixed-window limiter allows up to the limit, then returns retry timing
+  ---
+  duration_ms: 8.859993
+  type: 'test'
+  ...
+# Subtest: counter is isolated by identity, namespace, and fixed-window boundary
+ok 108 - counter is isolated by identity, namespace, and fixed-window boundary
+  ---
+  duration_ms: 2.618999
+  type: 'test'
+  ...
+# Subtest: missing storage and KV failures fail closed
+ok 109 - missing storage and KV failures fail closed
+  ---
+  duration_ms: 1.116171
+  type: 'test'
+  ...
+# Subtest: malformed counters fail closed instead of resetting the quota
+ok 110 - malformed counters fail closed instead of resetting the quota
+  ---
+  duration_ms: 0.860233
+  type: 'test'
+  ...
+# Subtest: invalid limiter configuration is rejected
+ok 111 - invalid limiter configuration is rejected
+  ---
+  duration_ms: 0.752091
+  type: 'test'
+  ...
+# Subtest: parses "ساعت 9" with Persian text
+ok 112 - parses "ساعت 9" with Persian text
+  ---
+  duration_ms: 15.209059
+  type: 'test'
+  ...
+# Subtest: parses "in 30 minutes"
+ok 113 - parses "in 30 minutes"
+  ---
+  duration_ms: 0.402046
+  type: 'test'
+  ...
+# Subtest: parses explicit date and time
+ok 114 - parses explicit date and time
+  ---
+  duration_ms: 0.505758
+  type: 'test'
+  ...
+# Subtest: parses tomorrow keyword
+ok 115 - parses tomorrow keyword
+  ---
+  duration_ms: 0.510917
+  type: 'test'
+  ...
+# Subtest: parses pm without "at"
+ok 116 - parses pm without "at"
+  ---
+  duration_ms: 0.595182
+  type: 'test'
+  ...
+# Subtest: past time today rolls to tomorrow
+ok 117 - past time today rolls to tomorrow
+  ---
+  duration_ms: 0.538532
+  type: 'test'
+  ...
+# Subtest: returns null for non-reminder input
+ok 118 - returns null for non-reminder input
+  ---
+  duration_ms: 0.246575
+  type: 'test'
+  ...
+# Subtest: morningSummary only lists today unsent reminders
+ok 119 - morningSummary only lists today unsent reminders
+  ---
+  duration_ms: 2.198659
+  type: 'test'
+  ...
+# Subtest: runReminders delivers due reminders once and marks them sent
+ok 120 - runReminders delivers due reminders once and marks them sent
+  ---
+  duration_ms: 45.183591
+  type: 'test'
+  ...
+# Subtest: runReminders sends the morning digest at 08:00 Tehran
+ok 121 - runReminders sends the morning digest at 08:00 Tehran
+  ---
+  duration_ms: 2.704145
+  type: 'test'
+  ...
+# Subtest: parses a bare time after a day word («فردا 10: متن»)
+ok 122 - parses a bare time after a day word («فردا 10: متن»)
+  ---
+  duration_ms: 0.681666
+  type: 'test'
+  ...
+# Subtest: parses a bare 24h time («ساعت» omitted)
+ok 123 - parses a bare 24h time («ساعت» omitted)
+  ---
+  duration_ms: 0.711456
+  type: 'test'
+  ...
+# Subtest: does not treat a shopping list as a time
+ok 124 - does not treat a shopping list as a time
+  ---
+  duration_ms: 0.317017
+  type: 'test'
+  ...
+# [Hermes][reminder] telegram refused a
+# Subtest: wrangler.toml enables the cron trigger that fires reminders
+ok 125 - wrangler.toml enables the cron trigger that fires reminders
+  ---
+  duration_ms: 14.733868
+  type: 'test'
+  ...
+# Subtest: the morning digest fires once per day although the 8am hour has 12 cron runs
+ok 126 - the morning digest fires once per day although the 8am hour has 12 cron runs
+  ---
+  duration_ms: 2.080253
+  type: 'test'
+  ...
+# Subtest: team-member (app:) reminders are not sent to Telegram nor marked delivered
+ok 127 - team-member (app:) reminders are not sent to Telegram nor marked delivered
+  ---
+  duration_ms: 0.844819
+  type: 'test'
+  ...
+# Subtest: a reminder Telegram refuses is counted as failed, not delivered, and not retried
+ok 128 - a reminder Telegram refuses is counted as failed, not delivered, and not retried
+  ---
+  duration_ms: 2.600133
+  type: 'test'
+  ...
+# Subtest: fetchWithTimeout returns the response on success
+ok 129 - fetchWithTimeout returns the response on success
+  ---
+  duration_ms: 21.535213
+  type: 'test'
+  ...
+# Subtest: fetchWithTimeout aborts when the upstream hangs
+ok 130 - fetchWithTimeout aborts when the upstream hangs
+  ---
+  duration_ms: 21.697302
+  type: 'test'
+  ...
+# Subtest: fetchWithTimeout passes through an already-aborted signal
+ok 131 - fetchWithTimeout passes through an already-aborted signal
+  ---
+  duration_ms: 0.435214
+  type: 'test'
+  ...
+# Subtest: fetchWithTimeout with non-positive timeout disables the timer
+ok 132 - fetchWithTimeout with non-positive timeout disables the timer
+  ---
+  duration_ms: 0.350601
+  type: 'test'
+  ...
+# Subtest: task 20: three consecutive auth failures park a service in KV for one hour
+ok 133 - task 20: three consecutive auth failures park a service in KV for one hour
+  ---
+  duration_ms: 0.877339
+  type: 'test'
+  ...
+# Subtest: task 20: a success clears the counter, so only consecutive failures park a service
+ok 134 - task 20: a success clears the counter, so only consecutive failures park a service
+  ---
+  duration_ms: 0.472944
+  type: 'test'
+  ...
+# Subtest: task 20: ServicePark refuses to run without a KV binding and survives a broken one
+ok 135 - task 20: ServicePark refuses to run without a KV binding and survives a broken one
+  ---
+  duration_ms: 0.660012
+  type: 'test'
+  ...
+# Subtest: task 20: askProviders stops calling a provider whose key was rejected three times
+ok 136 - task 20: askProviders stops calling a provider whose key was rejected three times
+  ---
+  duration_ms: 3.473396
+  type: 'test'
+  ...
+# Subtest: task 20: a parked provider is tried again after the hour, and one good answer clears it
+ok 137 - task 20: a parked provider is tried again after the hour, and one good answer clears it
+  ---
+  duration_ms: 1.516993
+  type: 'test'
+  ...
+# Subtest: the words, place and style are read from Persian and English requests
+ok 138 - the words, place and style are read from Persian and English requests
+  ---
+  duration_ms: 5.709767
+  type: 'test'
+  ...
+# Subtest: a text request without usable words is not a text layer
+ok 139 - a text request without usable words is not a text layer
+  ---
+  duration_ms: 0.49911
+  type: 'test'
+  ...
+# Subtest: the design scales with the frame and keeps a single line when it stays readable
+ok 140 - the design scales with the frame and keeps a single line when it stays readable
+  ---
+  duration_ms: 1.011508
+  type: 'test'
+  ...
+# Subtest: long copy wraps inside the safe area and never spills past four lines
+ok 141 - long copy wraps inside the safe area and never spills past four lines
+  ---
+  duration_ms: 0.586091
+  type: 'test'
+  ...
+# Subtest: the palette guarantees legibility and follows the tone when the style is auto
+ok 142 - the palette guarantees legibility and follows the tone when the style is auto
+  ---
+  duration_ms: 0.469115
+  type: 'test'
+  ...
+# Subtest: the block sits inside the frame at every position and moves with the position
+ok 143 - the block sits inside the frame at every position and moves with the position
+  ---
+  duration_ms: 0.517781
+  type: 'test'
+  ...
+# Subtest: the drawing plan is portable data the app can execute as-is
+ok 144 - the drawing plan is portable data the app can execute as-is
+  ---
+  duration_ms: 1.026377
+  type: 'test'
+  ...
+# Subtest: the SVG export is a real overlay document
+ok 145 - the SVG export is a real overlay document
+  ---
+  duration_ms: 0.565791
+  type: 'test'
+  ...
+# Subtest: the HTML for server-side rendering carries the image, the font and the layer
+ok 146 - the HTML for server-side rendering carries the image, the font and the layer
+  ---
+  duration_ms: 0.679155
+  type: 'test'
+  ...
+# Subtest: the server-side render is optional and honest about it
+ok 147 - the server-side render is optional and honest about it
+  ---
+  duration_ms: 2.021118
+  type: 'test'
+  ...
+# Subtest: the caption tells the user the words, the place and how to move them
+ok 148 - the caption tells the user the words, the place and how to move them
+  ---
+  duration_ms: 0.474873
+  type: 'test'
+  ...
+# Subtest: Telegram: a pure text request is not refused any more; the photo comes back with the words
+ok 149 - Telegram: a pure text request is not refused any more; the photo comes back with the words
+  ---
+  duration_ms: 49.495644
+  type: 'test'
+  ...
+# Subtest: Telegram: with Browser Rendering the composed picture is what gets sent
+ok 150 - Telegram: with Browser Rendering the composed picture is what gets sent
+  ---
+  duration_ms: 9.144282
+  type: 'test'
+  ...
+# Subtest: Telegram: a mixed request edits the photo first and then sets the text layer
+ok 151 - Telegram: a mixed request edits the photo first and then sets the text layer
+  ---
+  duration_ms: 9.12669
+  type: 'test'
+  ...
+# Subtest: Telegram: a text wish without the words asks for them instead of guessing
+ok 152 - Telegram: a text wish without the words asks for them instead of guessing
+  ---
+  duration_ms: 3.6925
+  type: 'test'
+  ...
+# Subtest: web app: the response carries the layer so the canvas can set the text
+ok 153 - web app: the response carries the layer so the canvas can set the text
+  ---
+  duration_ms: 4.221984
+  type: 'test'
+  ...
+# Subtest: web app: an edit plus words returns the edited picture AND the layer
+ok 154 - web app: an edit plus words returns the edited picture AND the layer
+  ---
+  duration_ms: 4.481919
+  type: 'test'
+  ...
+# Subtest: the app page ships the text-layer canvas tools
+ok 155 - the app page ships the text-layer canvas tools
+  ---
+  duration_ms: 1.281183
+  type: 'test'
+  ...
+# Subtest: the tune request reads a move, a nudge and a place
+ok 156 - the tune request reads a move, a nudge and a place
+  ---
+  duration_ms: 1.446106
+  type: 'test'
+  ...
+# Subtest: the tune request reads a colour, a size, a bar and new words
+ok 157 - the tune request reads a colour, a size, a bar and new words
+  ---
+  duration_ms: 0.440846
+  type: 'test'
+  ...
+# Subtest: a quality, crop or photo request is not a tune request
+ok 158 - a quality, crop or photo request is not a tune request
+  ---
+  duration_ms: 0.134871
+  type: 'test'
+  ...
+# Subtest: a hop walks the block up and down and stops at the frame edge
+ok 159 - a hop walks the block up and down and stops at the frame edge
+  ---
+  duration_ms: 0.644311
+  type: 'test'
+  ...
+# Subtest: a nudge moves the block a little and never leaves the safe area
+ok 160 - a nudge moves the block a little and never leaves the safe area
+  ---
+  duration_ms: 0.303057
+  type: 'test'
+  ...
+# Subtest: a colour, size or bar tune replays the same design with one change
+ok 161 - a colour, size or bar tune replays the same design with one change
+  ---
+  duration_ms: 0.343406
+  type: 'test'
+  ...
+# Subtest: new words keep the place, the colour and the size of the layer already on the photo
+ok 162 - new words keep the place, the colour and the size of the layer already on the photo
+  ---
+  duration_ms: 0.22201
+  type: 'test'
+  ...
+# Subtest: the tune caption says what changed and what the layer is now
+ok 163 - the tune caption says what changed and what the layer is now
+  ---
+  duration_ms: 0.353053
+  type: 'test'
+  ...
+# Subtest: the layer and the picture under it are remembered for an hour
+ok 164 - the layer and the picture under it are remembered for an hour
+  ---
+  duration_ms: 0.550034
+  type: 'test'
+  ...
+# Subtest: Telegram: «بالاتر ببر» moves the words without the photo being sent again
+ok 165 - Telegram: «بالاتر ببر» moves the words without the photo being sent again
+  ---
+  duration_ms: 18.668826
+  type: 'test'
+  ...
+# Subtest: Telegram: without a compositor the tune reports the change and points at the app
+ok 166 - Telegram: without a compositor the tune reports the change and points at the app
+  ---
+  duration_ms: 4.870815
+  type: 'test'
+  ...
+# Subtest: Telegram: «متن رو بردار» puts the picture without words back
+ok 167 - Telegram: «متن رو بردار» puts the picture without words back
+  ---
+  duration_ms: 12.059803
+  type: 'test'
+  ...
+# Subtest: Telegram: a tune never lands on a picture that was edited again
+ok 168 - Telegram: a tune never lands on a picture that was edited again
+  ---
+  duration_ms: 6.286783
+  type: 'test'
+  ...
+# Subtest: web app: a photo-less tune moves the words and hands back the clean picture
+ok 169 - web app: a photo-less tune moves the words and hands back the clean picture
+  ---
+  duration_ms: 4.573516
+  type: 'test'
+  ...
+# Subtest: web app: a tune without a remembered layer says so instead of guessing
+ok 170 - web app: a tune without a remembered layer says so instead of guessing
+  ---
+  duration_ms: 4.671325
+  type: 'test'
+  ...
+# Subtest: web app: the canvas is handed the clean picture, never one with the words already drawn
+ok 171 - web app: the canvas is handed the clean picture, never one with the words already drawn
+  ---
+  duration_ms: 4.366261
+  type: 'test'
+  ...
+# Subtest: the app page says the layer can be moved by a message too
+ok 172 - the app page says the layer can be moved by a message too
+  ---
+  duration_ms: 1.168716
+  type: 'test'
+  ...
+# Subtest: Viking social format recognition is Persian/English and story takes precedence
+ok 173 - Viking social format recognition is Persian/English and story takes precedence
+  ---
+  duration_ms: 1.963208
+  type: 'test'
+  ...
+# Subtest: brand treatment is limited to Viking/outdoor requests and social creatives
+ok 174 - brand treatment is limited to Viking/outdoor requests and social creatives
+  ---
+  duration_ms: 0.876121
+  type: 'test'
+  ...
+# Subtest: generation direction is exact about format, mood, negative space and type separation
+ok 175 - generation direction is exact about format, mood, negative space and type separation
+  ---
+  duration_ms: 0.40281
+  type: 'test'
+  ...
+# Subtest: brand edit direction locks the real source subject and forbids generated poster graphics
+ok 176 - brand edit direction locks the real source subject and forbids generated poster graphics
+  ---
+  duration_ms: 0.350078
+  type: 'test'
+  ...
+# Subtest: owner CLI uses POST with a separate authorization key, never secrets in the URL
+ok 177 - owner CLI uses POST with a separate authorization key, never secrets in the URL
+  ---
+  duration_ms: 32.927688
+  type: 'test'
+  ...
+# Subtest: owner CLI rejects insecure/decorated origins without calling fetch
+ok 178 - owner CLI rejects insecure/decorated origins without calling fetch
+  ---
+  duration_ms: 1.112735
+  type: 'test'
+  ...
+# Subtest: missing owner configuration is named without printing secret values
+ok 179 - missing owner configuration is named without printing secret values
+  ---
+  duration_ms: 0.384658
+  type: 'test'
+  ...
+# Subtest: transport and HTTP errors do not echo headers or upstream bodies
+ok 180 - transport and HTTP errors do not echo headers or upstream bodies
+  ---
+  duration_ms: 3.432872
+  type: 'test'
+  ...
+# Subtest: rejects webhook calls without the secret header
+ok 181 - rejects webhook calls without the secret header
+  ---
+  duration_ms: 25.523466
+  type: 'test'
+  ...
+# Subtest: strangers get a refusal and Gemini is never called
+ok 182 - strangers get a refusal and Gemini is never called
+  ---
+  duration_ms: 4.872308
+  type: 'test'
+  ...
+# Subtest: owner message is answered and stored in memory
+ok 183 - owner message is answered and stored in memory
+  ---
+  duration_ms: 17.142356
+  type: 'test'
+  ...
+# Subtest: falls back to the next model on 404 and remembers it
+ok 184 - falls back to the next model on 404 and remembers it
+  ---
+  duration_ms: 15.25455
+  type: 'test'
+  ...
+# [Hermes] Gemini failed: سهمیهٔ رایگان همهٔ مدل‌های جمینی فعلاً پر است؛ چند دقیقه بعد دوباره بپرس.
+# Subtest: quota errors are reported to the owner, not thrown
+ok 185 - quota errors are reported to the owner, not thrown
+  ---
+  duration_ms: 3.531054
+  type: 'test'
+  ...
+# Subtest: a model whose free quota is full hands over to the next Gemini model, not to Workers AI
+ok 186 - a model whose free quota is full hands over to the next Gemini model, not to Workers AI
+  ---
+  duration_ms: 4.031271
+  type: 'test'
+  ...
+# Subtest: /reset clears history
+ok 187 - /reset clears history
+  ---
+  duration_ms: 1.973248
+  type: 'test'
+  ...
+# Subtest: works without a MEMORY binding
+ok 188 - works without a MEMORY binding
+  ---
+  duration_ms: 2.157283
+  type: 'test'
+  ...
+# Subtest: setup registers the webhook with the derived secret
+ok 189 - setup registers the webhook with the derived secret
+  ---
+  duration_ms: 2.825358
+  type: 'test'
+  ...
+# Subtest: public home is read-only and makes no Telegram calls
+ok 190 - public home is read-only and makes no Telegram calls
+  ---
+  duration_ms: 1.096746
+  type: 'test'
+  ...
+# Subtest: authorized setup lists missing model configuration by name only
+ok 191 - authorized setup lists missing model configuration by name only
+  ---
+  duration_ms: 4.534037
+  type: 'test'
+  ...
+# Subtest: without a Gemini key the bot answers with Workers AI
+ok 192 - without a Gemini key the bot answers with Workers AI
+  ---
+  duration_ms: 4.656568
+  type: 'test'
+  ...
+# [Hermes] Gemini failed: جمینی جواب نداد (403).
+# Subtest: a rejected Gemini key falls back to Workers AI
+ok 193 - a rejected Gemini key falls back to Workers AI
+  ---
+  duration_ms: 3.233142
+  type: 'test'
+  ...
+# Subtest: Workers AI falls through to the next model when the first one fails
+ok 194 - Workers AI falls through to the next model when the first one fails
+  ---
+  duration_ms: 2.291326
+  type: 'test'
+  ...
+# Subtest: setup accepts the AI binding instead of a Gemini key
+ok 195 - setup accepts the AI binding instead of a Gemini key
+  ---
+  duration_ms: 1.428734
+  type: 'test'
+  ...
+# Subtest: web app page and assets are served
+ok 196 - web app page and assets are served
+  ---
+  duration_ms: 0.798116
+  type: 'test'
+  ...
+# Subtest: api rejects a wrong key
+ok 197 - api rejects a wrong key
+  ---
+  duration_ms: 3.940992
+  type: 'test'
+  ...
+# Subtest: web chat replies and shares memory with the owner Telegram chat
+ok 198 - web chat replies and shares memory with the owner Telegram chat
+  ---
+  duration_ms: 4.386378
+  type: 'test'
+  ...
+# Subtest: weather endpoint needs the key and falls back to Tehran
+ok 199 - weather endpoint needs the key and falls back to Tehran
+  ---
+  duration_ms: 1.522255
+  type: 'test'
+  ...
+# Subtest: app: /repo answers straight from GitHub, no model involved
+ok 200 - app: /repo answers straight from GitHub, no model involved
+  ---
+  duration_ms: 4.421042
+  type: 'test'
+  ...
+# Subtest: app: any wording about the repo reaches GitHub through the brain's own tool call
+ok 201 - app: any wording about the repo reaches GitHub through the brain's own tool call
+  ---
+  duration_ms: 5.228304
+  type: 'test'
+  ...
+# Subtest: pulse endpoint needs the key and reports presence only
+ok 202 - pulse endpoint needs the key and reports presence only
+  ---
+  duration_ms: 2.069482
+  type: 'test'
+  ...
+# Subtest: /app in Telegram sends the private link with the derived key
+ok 203 - /app in Telegram sends the private link with the derived key
+  ---
+  duration_ms: 1.442657
+  type: 'test'
+  ...
+# Subtest: long replies are split under the Telegram limit
+ok 204 - long replies are split under the Telegram limit
+  ---
+  duration_ms: 0.27499
+  type: 'test'
+  ...
+# Subtest: long replies never split an emoji in half
+ok 205 - long replies never split an emoji in half
+  ---
+  duration_ms: 0.310276
+  type: 'test'
+  ...
+# Subtest: team login: wrong password is refused, then too many tries are throttled
+ok 206 - team login: wrong password is refused, then too many tries are throttled
+  ---
+  duration_ms: 133.648692
+  type: 'test'
+  ...
+# Subtest: team member chats with private memory and a personal system prompt
+ok 207 - team member chats with private memory and a personal system prompt
+  ---
+  duration_ms: 21.497407
+  type: 'test'
+  ...
+# Subtest: tampered or foreign session tokens are rejected
+ok 208 - tampered or foreign session tokens are rejected
+  ---
+  duration_ms: 21.054811
+  type: 'test'
+  ...
+# Subtest: admin sees the team; members can change their password
+ok 209 - admin sees the team; members can change their password
+  ---
+  duration_ms: 117.158318
+  type: 'test'
+  ...
+# Subtest: locked abilities are refused before the AI is called; the owner has no locks
+ok 210 - locked abilities are refused before the AI is called; the owner has no locks
+  ---
+  duration_ms: 72.913331
+  type: 'test'
+  ...
+# Subtest: memory keeps every message; the AI sees only recent ones, without extra fields
+ok 211 - memory keeps every message; the AI sees only recent ones, without extra fields
+  ---
+  duration_ms: 1.762753
+  type: 'test'
+  ...
+# Subtest: /reset archives the conversation instead of deleting it
+ok 212 - /reset archives the conversation instead of deleting it
+  ---
+  duration_ms: 1.017572
+  type: 'test'
+  ...
+# Subtest: "یادت باشه" saves a long-term note that reaches later prompts; /notes and /forget manage it
+ok 213 - "یادت باشه" saves a long-term note that reaches later prompts; /notes and /forget manage it
+  ---
+  duration_ms: 6.018969
+  type: 'test'
+  ...
+# Subtest: web notes endpoints and archived reset work for team members too
+ok 214 - web notes endpoints and archived reset work for team members too
+  ---
+  duration_ms: 24.055063
+  type: 'test'
+  ...
+# Subtest: skill router: Persian aliases, no prototype collisions, stable shards
+ok 215 - skill router: Persian aliases, no prototype collisions, stable shards
+  ---
+  duration_ms: 2.487324
+  type: 'test'
+  ...
+# Subtest: relevant skills are injected into the prompt; chit-chat gets none
+ok 216 - relevant skills are injected into the prompt; chit-chat gets none
+  ---
+  duration_ms: 6.633339
+  type: 'test'
+  ...
+# [Hermes] skill routing failed: boom
+# Subtest: skill routing failures never break chat
+ok 217 - skill routing failures never break chat
+  ---
+  duration_ms: 2.57559
+  type: 'test'
+  ...
+# Subtest: group/channel messages, including /app and /notes, are ignored without outbound calls
+ok 218 - group/channel messages, including /app and /notes, are ignored without outbound calls
+  ---
+  duration_ms: 4.532258
+  type: 'test'
+  ...
+# Subtest: a private chat id that does not belong to the verified sender is ignored
+ok 219 - a private chat id that does not belong to the verified sender is ignored
+  ---
+  duration_ms: 0.863166
+  type: 'test'
+  ...
+# Subtest: previous owner links are revoked by the v2 key derivation
+ok 220 - previous owner links are revoked by the v2 key derivation
+  ---
+  duration_ms: 1.750141
+  type: 'test'
+  ...
+# Subtest: two concurrent legacy/local turns do not overwrite each other
+ok 221 - two concurrent legacy/local turns do not overwrite each other
+  ---
+  duration_ms: 1.942899
+  type: 'test'
+  ...
+# Subtest: configured deployments fail closed for every memory operation if the binding is absent
+ok 222 - configured deployments fail closed for every memory operation if the binding is absent
+  ---
+  duration_ms: 5.343499
+  type: 'test'
+  ...
+# Subtest: incomplete skills are packaged but never appear in runtime token postings
+ok 223 - incomplete skills are packaged but never appear in runtime token postings
+  ---
+  duration_ms: 0.399547
+  type: 'test'
+  ...
+# Subtest: setup rejects unauthenticated, app and webhook credentials before any upstream call
+ok 224 - setup rejects unauthenticated, app and webhook credentials before any upstream call
+  ---
+  duration_ms: 3.49692
+  type: 'test'
+  ...
+# Subtest: setup is POST-only even for an authorized owner
+ok 225 - setup is POST-only even for an authorized owner
+  ---
+  duration_ms: 0.945602
+  type: 'test'
+  ...
+# Subtest: setup fails closed when owner configuration is absent
+ok 226 - setup fails closed when owner configuration is absent
+  ---
+  duration_ms: 0.653509
+  type: 'test'
+  ...
+# Subtest: image requests are recognised in Persian and with /img
+ok 227 - image requests are recognised in Persian and with /img
+  ---
+  duration_ms: 1.129751
+  type: 'test'
+  ...
+# Subtest: Telegram: «عکس بساز» sends a generated photo and keeps the prompt in memory
+ok 228 - Telegram: «عکس بساز» sends a generated photo and keeps the prompt in memory
+  ---
+  duration_ms: 4.273303
+  type: 'test'
+  ...
+# Subtest: web app: image request returns a data URL; empty request asks for a description
+ok 229 - web app: image request returns a data URL; empty request asks for a description
+  ---
+  duration_ms: 2.70596
+  type: 'test'
+  ...
+# Subtest: without Gemini, the AI binding and the free image service, image requests fail with a clear message
+ok 230 - without Gemini, the AI binding and the free image service, image requests fail with a clear message
+  ---
+  duration_ms: 1.211255
+  type: 'test'
+  ...
+# Subtest: without Cloudflare image models, Gemini image models are used, newest version first
+ok 231 - without Cloudflare image models, Gemini image models are used, newest version first
+  ---
+  duration_ms: 2.363573
+  type: 'test'
+  ...
+# [Hermes] flux-2-dev failed: daily free allocation exceeded
+# [Hermes] lucid-origin failed: daily free allocation exceeded
+# Subtest: best free Cloudflare model first (FLUX.2 dev, multipart, 4:5 for a post); cheaper ones when it fails
+ok 232 - best free Cloudflare model first (FLUX.2 dev, multipart, 4:5 for a post); cheaper ones when it fails
+  ---
+  duration_ms: 4.772792
+  type: 'test'
+  ...
+# Subtest: when the better models are out, FLUX.1 schnell still makes the image
+ok 233 - when the better models are out, FLUX.1 schnell still makes the image
+  ---
+  duration_ms: 1.537333
+  type: 'test'
+  ...
+# Subtest: Telegram voice is transcribed and answered, transcript shown first
+ok 234 - Telegram voice is transcribed and answered, transcript shown first
+  ---
+  duration_ms: 2.831377
+  type: 'test'
+  ...
+# Subtest: voice falls back to Whisper on Workers AI without Gemini
+ok 235 - voice falls back to Whisper on Workers AI without Gemini
+  ---
+  duration_ms: 1.944213
+  type: 'test'
+  ...
+# Subtest: Telegram photo is shown to Gemini with its caption and kept in memory as text
+ok 236 - Telegram photo is shown to Gemini with its caption and kept in memory as text
+  ---
+  duration_ms: 3.534687
+  type: 'test'
+  ...
+# Subtest: photo without Gemini: Workers AI describes it, then the text brain answers
+ok 237 - photo without Gemini: Workers AI describes it, then the text brain answers
+  ---
+  duration_ms: 2.214625
+  type: 'test'
+  ...
+# Subtest: vision failure gives an honest response and the next text turn still succeeds
+ok 238 - vision failure gives an honest response and the next text turn still succeeds
+  ---
+  duration_ms: 2.884559
+  type: 'test'
+  ...
+# Subtest: Gemini answers with Google Search and lists sources
+ok 239 - Gemini answers with Google Search and lists sources
+  ---
+  duration_ms: 1.835719
+  type: 'test'
+  ...
+# Subtest: a model that rejects the search tool is retried without it
+ok 240 - a model that rejects the search tool is retried without it
+  ---
+  duration_ms: 3.791745
+  type: 'test'
+  ...
+# Subtest: web app: transcribe endpoint and photo chat
+ok 241 - web app: transcribe endpoint and photo chat
+  ---
+  duration_ms: 3.512916
+  type: 'test'
+  ...
+# Subtest: Google connect: one-time link from /google, state-checked callback stores the refresh token
+ok 242 - Google connect: one-time link from /google, state-checked callback stores the refresh token
+  ---
+  duration_ms: 3.715027
+  type: 'test'
+  ...
+# Subtest: /google without client secrets explains what to set
+ok 243 - /google without client secrets explains what to set
+  ---
+  duration_ms: 1.368099
+  type: 'test'
+  ...
+# Subtest: owner asks about email: Gemini calls gmail_search, gets the result, then answers
+ok 244 - owner asks about email: Gemini calls gmail_search, gets the result, then answers
+  ---
+  duration_ms: 2.728506
+  type: 'test'
+  ...
+# Subtest: gmail_draft only drafts (UTF-8 subject), and team members never get Google tools
+ok 245 - gmail_draft only drafts (UTF-8 subject), and team members never get Google tools
+  ---
+  duration_ms: 37.202476
+  type: 'test'
+  ...
+# Subtest: natural image requests anywhere in the sentence are recognised; questions about photos are not
+ok 246 - natural image requests anywhere in the sentence are recognised; questions about photos are not
+  ---
+  duration_ms: 0.290656
+  type: 'test'
+  ...
+# Subtest: trip page is public and has the booking form
+ok 247 - trip page is public and has the booking form
+  ---
+  duration_ms: 0.927055
+  type: 'test'
+  ...
+# Subtest: booking is sent privately only to the owner (not other admins), with no payment info; bad input is refused
+ok 248 - booking is sent privately only to the owner (not other admins), with no payment info; bad input is refused
+  ---
+  duration_ms: 5.226718
+  type: 'test'
+  ...
+# Subtest: booking rate limit: 5 per hour per IP, with retry timing and hashed KV keys
+ok 249 - booking rate limit: 5 per hour per IP, with retry timing and hashed KV keys
+  ---
+  duration_ms: 5.843488
+  type: 'test'
+  ...
+# Subtest: owner /trip command returns the public page link
+ok 250 - owner /trip command returns the public page link
+  ---
+  duration_ms: 1.034969
+  type: 'test'
+  ...
+# Subtest: Viking image prompts preserve post/story formats and keep exact text out of the image model
+ok 251 - Viking image prompts preserve post/story formats and keep exact text out of the image model
+  ---
+  duration_ms: 1.043781
+  type: 'test'
+  ...
+# Subtest: story/post command prefixes keep the format after the verb is removed
+ok 252 - story/post command prefixes keep the format after the verb is removed
+  ---
+  duration_ms: 0.143837
+  type: 'test'
+  ...
+# [Hermes] Gemini failed: سهمیهٔ رایگان همهٔ مدل‌های جمینی فعلاً پر است؛ چند دقیقه بعد دوباره بپرس.
+# Subtest: when every Gemini model is out of quota, the next free provider answers (bad keys are skipped)
+ok 253 - when every Gemini model is out of quota, the next free provider answers (bad keys are skipped)
+  ---
+  duration_ms: 6.943899
+  type: 'test'
+  ...
+# Subtest: stale provider model names: the provider catalog is read and a live model is used and remembered
+ok 254 - stale provider model names: the provider catalog is read and a live model is used and remembered
+  ---
+  duration_ms: 3.231883
+  type: 'test'
+  ...
+# [Hermes] Gemini failed: جمینی جواب نداد (400: User location is not supported for the API use.).
+# [Hermes] free providers failed: GitHub Models: کلید پذیرفته نشد (401) | Groq: llama-3.3-70b-versatile: 429، openai/gpt-oss-120b: 429، qwen/qwen3-32b: 429
+# Subtest: Gemini 400 shows Google's own reason and every free provider's reason is reported
+ok 255 - Gemini 400 shows Google's own reason and every free provider's reason is reported
+  ---
+  duration_ms: 3.705445
+  type: 'test'
+  ...
+# Subtest: a too-large prompt is trimmed and retried shorter; every failing model is listed
+ok 256 - a too-large prompt is trimmed and retried shorter; every failing model is listed
+  ---
+  duration_ms: 8.838324
+  type: 'test'
+  ...
+# Subtest: GitHub Models: busy models hand over to the next one, then to more models from the catalog
+ok 257 - GitHub Models: busy models hand over to the next one, then to more models from the catalog
+  ---
+  duration_ms: 3.406024
+  type: 'test'
+  ...
+# [Hermes] flux-2-dev failed: 4006: daily free allocation used up
+# [Hermes] lucid-origin failed: 4006: daily free allocation used up
+# [Hermes] phoenix-1.0 failed: 4006: daily free allocation used up
+# [Hermes] flux-2-klein-9b failed: 4006: daily free allocation used up
+# [Hermes] flux-1-schnell failed: 4006: daily free allocation used up
+# [Hermes] flux-2-dev failed: 4006: daily free allocation used up
+# [Hermes] lucid-origin failed: 4006: daily free allocation used up
+# [Hermes] phoenix-1.0 failed: 4006: daily free allocation used up
+# [Hermes] flux-2-klein-9b failed: 4006: daily free allocation used up
+# [Hermes] flux-1-schnell failed: 4006: daily free allocation used up
+# Subtest: booking manager registers by sharing their own matching phone; then bookings go only to them
+ok 258 - booking manager registers by sharing their own matching phone; then bookings go only to them
+  ---
+  duration_ms: 15.98828
+  type: 'test'
+  ...
+# Subtest: images: when Workers AI quota and Gemini both fail, the free no-key image service is used
+ok 259 - images: when Workers AI quota and Gemini both fail, the free no-key image service is used
+  ---
+  duration_ms: 2.993631
+  type: 'test'
+  ...
+# [Hermes] flux-2-dev failed: 4006: daily free allocation used up
+# [Hermes] lucid-origin failed: 4006: daily free allocation used up
+# [Hermes] phoenix-1.0 failed: 4006: daily free allocation used up
+# [Hermes] flux-2-klein-9b failed: 4006: daily free allocation used up
+# [Hermes] flux-1-schnell failed: 4006: daily free allocation used up
+# [Hermes] Hugging Face image failed: Hugging Face: FLUX.1-schnell 404، FLUX.1-dev 404، together 404، nebius 404
+# [Hermes] free image failed: Pollinations: 402 (رایگانِ بی‌کلید بسته است؛ POLLINATIONS_TOKEN لازم)
+# Subtest: no-key Pollinations text brain answers when nothing else is configured; Hugging Face images come before it
+ok 260 - no-key Pollinations text brain answers when nothing else is configured; Hugging Face images come before it
+  ---
+  duration_ms: 3.561489
+  type: 'test'
+  ...
+# Subtest: images: Hugging Face falls back to routed providers, and a total failure lists every source
+ok 261 - images: Hugging Face falls back to routed providers, and a total failure lists every source
+  ---
+  duration_ms: 2.310148
+  type: 'test'
+  ...
+# Subtest: private-chat safeguards also cover the new voice, photo and contact handlers
+ok 262 - private-chat safeguards also cover the new voice, photo and contact handlers
+  ---
+  duration_ms: 7.281466
+  type: 'test'
+  ...
+# Subtest: generated-image turns fail closed before any model call when the required actor is absent
+ok 263 - generated-image turns fail closed before any model call when the required actor is absent
+  ---
+  duration_ms: 0.350257
+  type: 'test'
+  ...
+# Subtest: owner creates a workspace and the client joins with a one-use code
+ok 264 - owner creates a workspace and the client joins with a one-use code
+  ---
+  duration_ms: 45.742197
+  type: 'test'
+  ...
+# Subtest: a member talks to a business-aware Hermes with its own memory, never the owner's
+ok 265 - a member talks to a business-aware Hermes with its own memory, never the owner's
+  ---
+  duration_ms: 19.482041
+  type: 'test'
+  ...
+# Subtest: only admins change the profile and knowledge; admins can invite colleagues
+ok 266 - only admins change the profile and knowledge; admins can invite colleagues
+  ---
+  duration_ms: 13.19751
+  type: 'test'
+  ...
+# Subtest: daily quota stops a workspace and 0 means unlimited
+ok 267 - daily quota stops a workspace and 0 means unlimited
+  ---
+  duration_ms: 7.431276
+  type: 'test'
+  ...
+# Subtest: a paused workspace gets no answers until it is turned back on
+ok 268 - a paused workspace gets no answers until it is turned back on
+  ---
+  duration_ms: 5.023995
+  type: 'test'
+  ...
+# Subtest: strangers still get the private-bot message with a /join hint
+ok 269 - strangers still get the private-bot message with a /join hint
+  ---
+  duration_ms: 5.048886
+  type: 'test'
+  ...
+# Subtest: owner /clients lists workspaces with usage
+ok 270 - owner /clients lists workspaces with usage
+  ---
+  duration_ms: 6.222182
+  type: 'test'
+  ...
+# Subtest: the business prompt treats client text as data and keeps other workspaces private
+ok 271 - the business prompt treats client text as data and keeps other workspaces private
+  ---
+  duration_ms: 0.283755
+  type: 'test'
+  ...
+1..271
+# tests 271
+# suites 0
+# pass 271
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3400.479432
