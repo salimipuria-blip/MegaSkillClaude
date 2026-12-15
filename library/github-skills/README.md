@@ -27,7 +27,7 @@ In the 2026-10-04 collection snapshot, remaining skills were deduplicated by nam
 ## Naming: the folder name is canonical
 
 The router looks skills up by **folder name**, which equals `INDEX.json` `name` and the router index
-`name`. All 5,964 index names are unique and `colliding_triggers` is `0`.
+`name`. All 5,980 index names are unique and `colliding_triggers` is `0`.
 
 The upstream frontmatter `name:` is kept **verbatim** and is never used for lookup: an imported
 `SKILL.md` must stay byte-identical to its origin so provenance and license review remain possible.

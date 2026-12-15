@@ -6,8 +6,8 @@
     {
       "name": "mega-skills-router",
       "source": "./plugins/mega-skills-router",
-      "description": "Mega Skills Router: one skill that routes requests to the relevant skills among 5,964.",
-      "version": "1.5.0",
+      "description": "Mega Skills Router: one skill that routes requests to the relevant skills among 5,980.",
+      "version": "1.6.0",
       "category": "productivity"
     }
   ]

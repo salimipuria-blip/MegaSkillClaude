@@ -24,6 +24,27 @@ from could not see any commit history for `plugin.json` before `79f22db5` (2026-
 before 1.2.0 are therefore *not* reconstructed here — inventing entries would be worse than naming
 the gap. Each release below cites the document that evidences it.
 
+## [1.6.0] - 2026-12-08
+
+Sixteen curated design-system skills are now indexed and routable. Every query and flag from 1.5.0
+keeps working; the index simply carries more skills.
+
+### Added
+
+- Sixteen `ds-*` design-system skills (tokens, theme, forms, layout, motion, accessibility and the
+  master checklist) under `library/skills/`, joined to `references/triggers.json`: **5,980 skills,
+  5,980 routable, 0 incomplete, 29,974 triggers** across 15 domains, alongside 2,946 GitHub skills.
+- A four-backtick fence in `ds-design-system-master/SKILL.md` so its checklist and output sections
+  are no longer read as an open code block.
+
+### Changed
+
+- `scripts/report_skill_quality.py` regenerated for the 2,980-skill library (mean 72.0).
+- `mobile/build-index.py` regenerated to 5,980 routable skills and a new service-worker fingerprint.
+- The token-lean `--limit 5` routing workflow is unchanged; `scripts/sync_skill_library.py` still
+  prunes stale portable copies, and the 1.5.0 removal of `polis-protocol` and its `_licenses/`
+  notice stays in effect.
+
 ## [1.5.0] - 2026-10-23
 
 Every indexed skill is now complete and routable, and the routing workflow is rewritten to spend the

@@ -1,6 +1,6 @@
 # product-design
 
-Skills: 145
+Skills: 161
 
 - `academy-checkout-pack` → `psk/data/skills/academy-checkout-pack/SKILL.md`
 - `academy-empty-state-autopilot` → `psk/data/skills/academy-empty-state-autopilot/SKILL.md`
@@ -41,6 +41,22 @@ Skills: 145
 - `design-qa-checklist` → `psk/data/skills/design-qa-checklist/SKILL.md`
 - `design-system-builder` → `psk/data/skills/design-system-builder/SKILL.md`
 - `design-tokens-system` → `psk/data/skills/design-tokens-system/SKILL.md`
+- `ds-accessibility-a11y` → `library/skills/ds-accessibility-a11y/SKILL.md`
+- `ds-button-system` → `library/skills/ds-button-system/SKILL.md`
+- `ds-card-layout-system` → `library/skills/ds-card-layout-system/SKILL.md`
+- `ds-component-preview` → `library/skills/ds-component-preview/SKILL.md`
+- `ds-construction-directives` → `library/skills/ds-construction-directives/SKILL.md`
+- `ds-data-display-system` → `library/skills/ds-data-display-system/SKILL.md`
+- `ds-design-system-master` → `library/skills/ds-design-system-master/SKILL.md`
+- `ds-design-tokens` → `library/skills/ds-design-tokens/SKILL.md`
+- `ds-feedback-system` → `library/skills/ds-feedback-system/SKILL.md`
+- `ds-form-input-system` → `library/skills/ds-form-input-system/SKILL.md`
+- `ds-icon-system` → `library/skills/ds-icon-system/SKILL.md`
+- `ds-motion-animation` → `library/skills/ds-motion-animation/SKILL.md`
+- `ds-navigation-system` → `library/skills/ds-navigation-system/SKILL.md`
+- `ds-professional-references` → `library/skills/ds-professional-references/SKILL.md`
+- `ds-responsive-grid` → `library/skills/ds-responsive-grid/SKILL.md`
+- `ds-theme-dark-light` → `library/skills/ds-theme-dark-light/SKILL.md`
 - `ecolodge-form-optimizer` → `psk/data/skills/ecolodge-form-optimizer/SKILL.md`
 - `ecolodge-stepper-optimizer` → `psk/data/skills/ecolodge-stepper-optimizer/SKILL.md`
 - `empty-cart-ux` → `psk/data/skills/empty-cart-ux/SKILL.md`

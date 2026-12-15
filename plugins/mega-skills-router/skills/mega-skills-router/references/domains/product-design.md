@@ -1,6 +1,6 @@
 # product-design
 
-Skills: 145
+Skills: 161
 
 - `academy-checkout-pack` → `references/skills/academy-checkout-pack/INSTRUCTIONS.md`
 - `academy-empty-state-autopilot` → `references/skills/academy-empty-state-autopilot/INSTRUCTIONS.md`
@@ -41,6 +41,22 @@ Skills: 145
 - `design-qa-checklist` → `references/skills/design-qa-checklist/INSTRUCTIONS.md`
 - `design-system-builder` → `references/skills/design-system-builder/INSTRUCTIONS.md`
 - `design-tokens-system` → `references/skills/design-tokens-system/INSTRUCTIONS.md`
+- `ds-accessibility-a11y` → `references/skills/ds-accessibility-a11y/INSTRUCTIONS.md`
+- `ds-button-system` → `references/skills/ds-button-system/INSTRUCTIONS.md`
+- `ds-card-layout-system` → `references/skills/ds-card-layout-system/INSTRUCTIONS.md`
+- `ds-component-preview` → `references/skills/ds-component-preview/INSTRUCTIONS.md`
+- `ds-construction-directives` → `references/skills/ds-construction-directives/INSTRUCTIONS.md`
+- `ds-data-display-system` → `references/skills/ds-data-display-system/INSTRUCTIONS.md`
+- `ds-design-system-master` → `references/skills/ds-design-system-master/INSTRUCTIONS.md`
+- `ds-design-tokens` → `references/skills/ds-design-tokens/INSTRUCTIONS.md`
+- `ds-feedback-system` → `references/skills/ds-feedback-system/INSTRUCTIONS.md`
+- `ds-form-input-system` → `references/skills/ds-form-input-system/INSTRUCTIONS.md`
+- `ds-icon-system` → `references/skills/ds-icon-system/INSTRUCTIONS.md`
+- `ds-motion-animation` → `references/skills/ds-motion-animation/INSTRUCTIONS.md`
+- `ds-navigation-system` → `references/skills/ds-navigation-system/INSTRUCTIONS.md`
+- `ds-professional-references` → `references/skills/ds-professional-references/INSTRUCTIONS.md`
+- `ds-responsive-grid` → `references/skills/ds-responsive-grid/INSTRUCTIONS.md`
+- `ds-theme-dark-light` → `references/skills/ds-theme-dark-light/INSTRUCTIONS.md`
 - `ecolodge-form-optimizer` → `references/skills/ecolodge-form-optimizer/INSTRUCTIONS.md`
 - `ecolodge-stepper-optimizer` → `references/skills/ecolodge-stepper-optimizer/INSTRUCTIONS.md`
 - `empty-cart-ux` → `references/skills/empty-cart-ux/INSTRUCTIONS.md`
