@@ -1,0 +1,30 @@
+verify vs main (befe8d90) · 7 changed file(s)
+
+▶ repo-health  (repo-wide)
+  ✓ bash scripts/repo_health_check.sh 5.3s
+  ✓ python -m unittest discover -s tests -p "test_repo_normalization.py" -v 0.7s
+  ✓ python3 mobile/build-index.py --check 0.6s
+  ✓ python3 scripts/check_brand_assets.py 0.5s
+  ✓ node --test tests/doctor.test.mjs 48.6s
+  ✓ node --check scripts/check-supabase.mjs 0.2s
+
+▶ router  (repo-wide)
+  ✓ python scripts/sync_skill_library.py --check 4.3s
+  ✓ python3 scripts/scan_third_party_skills.py --check 8.1s
+  ✓ python3 scripts/check_skill_links.py --check 0.6s
+  ✓ python3 scripts/report_skill_quality.py --check 2.3s
+  ✓ python -m unittest discover -s tests -p "test_*.py" -v 38.0s
+
+▶ infinity  (changes under infinity-mega-skill/)
+  ✓ node tools/check.mjs 0.1s
+  ✓ npm install --no-save --no-audit --no-fund jsdom 0.4s
+  ✓ npm test 29.1s
+  ✓ node tools/make_zip.mjs 0.1s
+
+▶ commit-identity  (repo-wide)
+  ✓ python3 scripts/check_commit_identity.py --range "origin/${BASE_REF}...HEAD" 0.0s
+  – printf '%s\n\n%s\n' "$PR_TITLE" "$PR_BODY" | python3 scripts/check_commit_identity.py --stdin "p · env PR_TITLE needs PR title
+  ✓ python3 -m unittest tests.test_commit_identity -v 0.1s
+
+✓ 17 passed · 0 failed · 1 skipped locally · 139s
+  skipped steps are not verified here; CI still runs them (use --strict to refuse them)
