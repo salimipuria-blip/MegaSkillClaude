@@ -1,0 +1,690 @@
+
+> infinity-mega-skill@3.1.1 verify
+> npm run check && npm test && npm run zip
+
+
+> infinity-mega-skill@3.1.1 check
+> node tools/check.mjs
+
+checked 65 files
+· deployable size: 758.5 KB across 65 files
+· self-test cases: 30, benchmark tasks: 10
+
+✓ static contract is clean
+
+> infinity-mega-skill@3.1.1 test
+> node --test src/tests/core.test.mjs src/tests/model.test.mjs src/tests/dom.test.mjs src/tests/ui.test.mjs src/tests/security.test.mjs src/tests/providers.test.mjs src/tests/invariants.test.mjs src/tests/lifecycle.test.mjs src/tests/engine.test.mjs src/tests/ux.test.mjs src/tests/proxy.test.mjs src/tests/deploy.test.mjs src/tests/hardening.test.mjs src/tests/supervisor.test.mjs
+
+TAP version 13
+# Subtest: توکن · برآورد توکن برای متن فارسی و لاتین مثبت و یکنواست
+ok 1 - توکن · برآورد توکن برای متن فارسی و لاتین مثبت و یکنواست
+  ---
+  duration_ms: 1.715224
+  type: 'test'
+  ...
+# Subtest: توکن · تشخیص کد و قالب‌بندی فشرده
+ok 2 - توکن · تشخیص کد و قالب‌بندی فشرده
+  ---
+  duration_ms: 0.283057
+  type: 'test'
+  ...
+# Subtest: فشرده‌سازی · اتم‌سازی، قانون و کد را جدا می‌کند
+ok 3 - فشرده‌سازی · اتم‌سازی، قانون و کد را جدا می‌کند
+  ---
+  duration_ms: 1.528764
+  type: 'test'
+  ...
+# Subtest: فشرده‌سازی · بودجه رعایت می‌شود و پیام‌های محافظت‌شده حذف نمی‌شوند
+ok 4 - فشرده‌سازی · بودجه رعایت می‌شود و پیام‌های محافظت‌شده حذف نمی‌شوند
+  ---
+  duration_ms: 15.644306
+  type: 'test'
+  ...
+# Subtest: فشرده‌سازی · تکرار نزدیک حذف می‌شود
+ok 5 - فشرده‌سازی · تکرار نزدیک حذف می‌شود
+  ---
+  duration_ms: 0.312531
+  type: 'test'
+  ...
+# Subtest: دیف · متن یکسان یا خالی دیف نمی‌سازد
+ok 6 - دیف · متن یکسان یا خالی دیف نمی‌سازد
+  ---
+  duration_ms: 0.368911
+  type: 'test'
+  ...
+# Subtest: دیف · دیف ساخته‌شده دقیقاً روی متن اصلی اعمال می‌شود (چند هانک)
+ok 7 - دیف · دیف ساخته‌شده دقیقاً روی متن اصلی اعمال می‌شود (چند هانک)
+  ---
+  duration_ms: 1.028724
+  type: 'test'
+  ...
+# Subtest: دیف · دیف ناسازگار با خطای صریح رد می‌شود
+ok 8 - دیف · دیف ناسازگار با خطای صریح رد می‌شود
+  ---
+  duration_ms: 0.250588
+  type: 'test'
+  ...
+# Subtest: فضای کاری · نوشتن، نسخه‌ها، بازگردانی و جست‌وجو
+ok 9 - فضای کاری · نوشتن، نسخه‌ها، بازگردانی و جست‌وجو
+  ---
+  duration_ms: 7.255713
+  type: 'test'
+  ...
+# Subtest: فضای کاری · مسیر ناامن و فایل خالیِ اجباری رد می‌شود
+ok 10 - فضای کاری · مسیر ناامن و فایل خالیِ اجباری رد می‌شود
+  ---
+  duration_ms: 0.658183
+  type: 'test'
+  ...
+# Subtest: زیپ · CRC32 و امضای فایل زیپ درست است
+ok 11 - زیپ · CRC32 و امضای فایل زیپ درست است
+  ---
+  duration_ms: 0.839297
+  type: 'test'
+  ...
+# Subtest: شورای سه‌گانه · وزن‌ها نرمال می‌شوند و سه استراتژی برنامه‌ریزی می‌شود
+ok 12 - شورای سه‌گانه · وزن‌ها نرمال می‌شوند و سه استراتژی برنامه‌ریزی می‌شود
+  ---
+  duration_ms: 0.316495
+  type: 'test'
+  ...
+# Subtest: شورای سه‌گانه · برای هر نامزد دقیقاً سه فرضیهٔ شکست ساخته می‌شود
+ok 13 - شورای سه‌گانه · برای هر نامزد دقیقاً سه فرضیهٔ شکست ساخته می‌شود
+  ---
+  duration_ms: 1.172947
+  type: 'test'
+  ...
+# Subtest: شورای سه‌گانه · صادرات حذف‌شده تشخیص داده می‌شود و امتیازدهی قطعی است
+ok 14 - شورای سه‌گانه · صادرات حذف‌شده تشخیص داده می‌شود و امتیازدهی قطعی است
+  ---
+  duration_ms: 1.227427
+  type: 'test'
+  ...
+# Subtest: شورای سه‌گانه · انتخاب برنده قطعی و توضیح‌پذیر است
+ok 15 - شورای سه‌گانه · انتخاب برنده قطعی و توضیح‌پذیر است
+  ---
+  duration_ms: 0.431428
+  type: 'test'
+  ...
+# Subtest: شورای سه‌گانه · نتیجهٔ پروب روی فرضیه‌ها می‌نشیند
+ok 16 - شورای سه‌گانه · نتیجهٔ پروب روی فرضیه‌ها می‌نشیند
+  ---
+  duration_ms: 0.206191
+  type: 'test'
+  ...
+# Subtest: ژنوم · ژنوم پیش‌فرض معتبر و کلمپ‌شده است
+ok 17 - ژنوم · ژنوم پیش‌فرض معتبر و کلمپ‌شده است
+  ---
+  duration_ms: 0.559364
+  type: 'test'
+  ...
+# Subtest: ژنوم · جهش دقیقاً سه نامزد متمایز و تکرارپذیر می‌سازد
+ok 18 - ژنوم · جهش دقیقاً سه نامزد متمایز و تکرارپذیر می‌سازد
+  ---
+  duration_ms: 0.850994
+  type: 'test'
+  ...
+# Subtest: ژنوم · تناسب اندام از شواهد ساخته می‌شود و انتخاب آستانه دارد
+ok 19 - ژنوم · تناسب اندام از شواهد ساخته می‌شود و انتخاب آستانه دارد
+  ---
+  duration_ms: 0.570538
+  type: 'test'
+  ...
+# Subtest: موتور بدون کلید · خانوادهٔ تسک از متن تشخیص داده می‌شود
+ok 20 - موتور بدون کلید · خانوادهٔ تسک از متن تشخیص داده می‌شود
+  ---
+  duration_ms: 1.154758
+  type: 'test'
+  ...
+# Subtest: موتور بدون کلید · هر سه نسخهٔ Reflex در سندباکس تست‌های عمومی و پنهان را پاس می‌کنند
+ok 21 - موتور بدون کلید · هر سه نسخهٔ Reflex در سندباکس تست‌های عمومی و پنهان را پاس می‌کنند
+  ---
+  duration_ms: 9.598995
+  type: 'test'
+  ...
+# Subtest: موتور بدون کلید · سندباکس حلقهٔ بی‌پایان را می‌کشد و شبکه را می‌بندد
+ok 22 - موتور بدون کلید · سندباکس حلقهٔ بی‌پایان را می‌کشد و شبکه را می‌بندد
+  ---
+  duration_ms: 253.952663
+  type: 'test'
+  ...
+# Subtest: ایجنت · JSON مدل از متن و بلوک کد استخراج می‌شود
+ok 23 - ایجنت · JSON مدل از متن و بلوک کد استخراج می‌شود
+  ---
+  duration_ms: 1.218654
+  type: 'test'
+  ...
+# Subtest: ایجنت · ابزارها روی فضای کاری کار می‌کنند و خطا را می‌بلعند نه پنهان
+ok 24 - ایجنت · ابزارها روی فضای کاری کار می‌کنند و خطا را می‌بلعند نه پنهان
+  ---
+  duration_ms: 0.798514
+  type: 'test'
+  ...
+# Subtest: ایجنت · چرخهٔ کامل Reflex روی یک تسک واقعی سبز می‌شود
+ok 25 - ایجنت · چرخهٔ کامل Reflex روی یک تسک واقعی سبز می‌شود
+  ---
+  duration_ms: 12.353449
+  type: 'test'
+  ...
+# Subtest: تکامل · بنچمارک دو تسک را واقعاً اجرا و امتیازدهی می‌کند
+ok 26 - تکامل · بنچمارک دو تسک را واقعاً اجرا و امتیازدهی می‌کند
+  ---
+  duration_ms: 36.596869
+  type: 'test'
+  ...
+# Subtest: حافظه · قوانین قفل‌اند، یادداشت تکراری ثبت نمی‌شود و جست‌وجو کار می‌کند
+ok 27 - حافظه · قوانین قفل‌اند، یادداشت تکراری ثبت نمی‌شود و جست‌وجو کار می‌کند
+  ---
+  duration_ms: 0.695249
+  type: 'test'
+  ...
+# Subtest: ارائه‌دهنده‌ها · درخواست هر سه پروتکل درست ساخته می‌شود و کلید در بدنه نیست
+ok 28 - ارائه‌دهنده‌ها · درخواست هر سه پروتکل درست ساخته می‌شود و کلید در بدنه نیست
+  ---
+  duration_ms: 0.891352
+  type: 'test'
+  ...
+# Subtest: ارائه‌دهنده‌ها · پاسخ هر پروتکل و SSE تکه‌تکه درست خوانده می‌شود
+ok 29 - ارائه‌دهنده‌ها · پاسخ هر پروتکل و SSE تکه‌تکه درست خوانده می‌شود
+  ---
+  duration_ms: 2.230589
+  type: 'test'
+  ...
+# Subtest: ارائه‌دهنده‌ها · امتیاز تسک از تست‌های عمومی و پنهان ساخته می‌شود
+ok 30 - ارائه‌دهنده‌ها · امتیاز تسک از تست‌های عمومی و پنهان ساخته می‌شود
+  ---
+  duration_ms: 0.24451
+  type: 'test'
+  ...
+# Subtest: both hosts serve the same CSP and the same hard headers
+ok 31 - both hosts serve the same CSP and the same hard headers
+  ---
+  duration_ms: 1.315751
+  type: 'test'
+  ...
+# Subtest: the proxy exists on both platforms and is one implementation
+ok 32 - the proxy exists on both platforms and is one implementation
+  ---
+  duration_ms: 1.619208
+  type: 'test'
+  ...
+# Subtest: the page references nothing outside itself
+ok 33 - the page references nothing outside itself
+  ---
+  duration_ms: 1.594572
+  type: 'test'
+  ...
+# Subtest: the page boots with no error overlay
+ok 34 - the page boots with no error overlay
+  ---
+  duration_ms: 459.098437
+  type: 'test'
+  ...
+# Subtest: a Reflex run builds three candidates, proves one and writes it
+ok 35 - a Reflex run builds three candidates, proves one and writes it
+  ---
+  duration_ms: 275.88475
+  type: 'test'
+  ...
+# Subtest: the benchmark solves every task and the self-test panel is green
+ok 36 - the benchmark solves every task and the self-test panel is green
+  ---
+  duration_ms: 660.612649
+  type: 'test'
+  ...
+# Subtest: the connection test reaches a real endpoint and reports what came back
+ok 37 - the connection test reaches a real endpoint and reports what came back
+  ---
+  duration_ms: 211.320732
+  type: 'test'
+  ...
+# Subtest: self-audit reads the app's own source into the workspace
+ok 38 - self-audit reads the app's own source into the workspace
+  ---
+  duration_ms: 201.579611
+  type: 'test'
+  ...
+# Subtest: a manual edit is versioned and the zip has real content
+ok 39 - a manual edit is versioned and the zip has real content
+  ---
+  duration_ms: 129.565407
+  type: 'test'
+  ...
+# Subtest: tools do what they say, and refuse what they cannot do
+ok 40 - tools do what they say, and refuse what they cannot do
+  ---
+  duration_ms: 3.114213
+  type: 'test'
+  ...
+# Subtest: the sandbox runs code, reports failures, and kills a spinner
+ok 41 - the sandbox runs code, reports failures, and kills a spinner
+  ---
+  duration_ms: 215.535556
+  type: 'test'
+  ...
+# Subtest: the offline brain only claims success when the tests are green
+ok 42 - the offline brain only claims success when the tests are green
+  ---
+  duration_ms: 21.588308
+  type: 'test'
+  ...
+# Subtest: a model that fails its own tests never ends the run with a success
+ok 43 - a model that fails its own tests never ends the run with a success
+  ---
+  duration_ms: 31.894124
+  type: 'test'
+  ...
+# Subtest: a good model answer is applied, verified and reported
+ok 44 - a good model answer is applied, verified and reported
+  ---
+  duration_ms: 14.033245
+  type: 'test'
+  ...
+# Subtest: the tool loop writes a file through a tool call and stops on finish
+ok 45 - the tool loop writes a file through a tool call and stops on finish
+  ---
+  duration_ms: 3.816383
+  type: 'test'
+  ...
+# Subtest: memory keeps laws, dedupes notes and stays bounded
+ok 46 - memory keeps laws, dedupes notes and stays bounded
+  ---
+  duration_ms: 5.959591
+  type: 'test'
+  ...
+# Subtest: extractJson survives fences, prose and garbage
+ok 47 - extractJson survives fences, prose and garbage
+  ---
+  duration_ms: 0.591021
+  type: 'test'
+  ...
+# Subtest: a bad import never destroys the workspace it was meant to restore
+ok 48 - a bad import never destroys the workspace it was meant to restore
+  ---
+  duration_ms: 408.692579
+  type: 'test'
+  ...
+# Subtest: a hostile bundle cannot pollute Object.prototype
+ok 49 - a hostile bundle cannot pollute Object.prototype
+  ---
+  duration_ms: 189.540445
+  type: 'test'
+  ...
+# Subtest: the in-page dialog is usable with Enter, Escape and Tab alone
+ok 50 - the in-page dialog is usable with Enter, Escape and Tab alone
+  ---
+  duration_ms: 222.896685
+  type: 'test'
+  ...
+# Subtest: formatting refuses to print NaN, Infinity or a broken date
+ok 51 - formatting refuses to print NaN, Infinity or a broken date
+  ---
+  duration_ms: 149.879762
+  type: 'test'
+  ...
+# Subtest: the offline brain is deterministic: the same goal gives the same code twice
+ok 52 - the offline brain is deterministic: the same goal gives the same code twice
+  ---
+  duration_ms: 141.072464
+  type: 'test'
+  ...
+# Subtest: an imported bundle is applied field by field, and cannot inject settings
+ok 53 - an imported bundle is applied field by field, and cannot inject settings
+  ---
+  duration_ms: 77.122731
+  type: 'test'
+  ...
+# Subtest: efficiency ignores timing noise but still prefers clearly faster code
+ok 54 - efficiency ignores timing noise but still prefers clearly faster code
+  ---
+  duration_ms: 1.904148
+  type: 'test'
+  ...
+# Subtest: the winner is timing-independent: wall-clock jitter never flips selectWinner
+ok 55 - the winner is timing-independent: wall-clock jitter never flips selectWinner
+  ---
+  duration_ms: 1.020402
+  type: 'test'
+  ...
+# Subtest: a junk genome or settings blob is repaired, not trusted
+ok 56 - a junk genome or settings blob is repaired, not trusted
+  ---
+  duration_ms: 70.619237
+  type: 'test'
+  ...
+# Subtest: sandbox worker script never needs eval, and never assigns over a global accessor
+ok 57 - sandbox worker script never needs eval, and never assigns over a global accessor
+  ---
+  duration_ms: 1.815768
+  type: 'test'
+  ...
+# Subtest: the worker prefix still closes the network and keeps a private postMessage handle
+ok 58 - the worker prefix still closes the network and keeps a private postMessage handle
+  ---
+  duration_ms: 0.415649
+  type: 'test'
+  ...
+# Subtest: the compressor never drops a protected message and always lands under budget
+ok 59 - the compressor never drops a protected message and always lands under budget
+  ---
+  duration_ms: 158.93838
+  type: 'test'
+  ...
+# Subtest: atomize/dedupe/pack behave on degenerate input
+ok 60 - atomize/dedupe/pack behave on degenerate input
+  ---
+  duration_ms: 1.328476
+  type: 'test'
+  ...
+# Subtest: a patch applies exactly or refuses — never half
+ok 61 - a patch applies exactly or refuses — never half
+  ---
+  duration_ms: 5.850689
+  type: 'test'
+  ...
+# Subtest: the zip is byte-stable and its CRCs are real
+ok 62 - the zip is byte-stable and its CRCs are real
+  ---
+  duration_ms: 1.420537
+  type: 'test'
+  ...
+# Subtest: the filesystem versions, restores and exports symmetrically
+ok 63 - the filesystem versions, restores and exports symmetrically
+  ---
+  duration_ms: 0.802838
+  type: 'test'
+  ...
+# Subtest: the genome mutates within limits, deterministically, and never accepts a regression
+ok 64 - the genome mutates within limits, deterministically, and never accepts a regression
+  ---
+  duration_ms: 1.696242
+  type: 'test'
+  ...
+# Subtest: every benchmark task is complete and the hidden half never leaks
+ok 65 - every benchmark task is complete and the hidden half never leaks
+  ---
+  duration_ms: 0.289514
+  type: 'test'
+  ...
+# Subtest: boot and teardown can repeat without leaking a second copy of the app
+ok 66 - boot and teardown can repeat without leaking a second copy of the app
+  ---
+  duration_ms: 1140.242028
+  type: 'test'
+  ...
+# Subtest: state survives a reload, and a full browser is reported instead of losing work
+ok 67 - state survives a reload, and a full browser is reported instead of losing work
+  ---
+  duration_ms: 98.552193
+  type: 'test'
+  ...
+# Subtest: the export carries the work and never the key
+ok 68 - the export carries the work and never the key
+  ---
+  duration_ms: 99.62131
+  type: 'test'
+  ...
+# Subtest: a dead network gives a readable Persian error and leaves the app usable
+ok 69 - a dead network gives a readable Persian error and leaves the app usable
+  ---
+  duration_ms: 197.88129
+  type: 'test'
+  ...
+# Subtest: a pre-rename workspace migrates, and a legacy apex-metacode backup still imports
+ok 70 - a pre-rename workspace migrates, and a legacy apex-metacode backup still imports
+  ---
+  duration_ms: 2.162477
+  type: 'test'
+  ...
+# Subtest: the model path: one request in, three verified candidates out
+ok 71 - the model path: one request in, three verified candidates out
+  ---
+  duration_ms: 75.078053
+  type: 'test'
+  ...
+# Subtest: the stream path reassembles the reply from server-sent events
+ok 72 - the stream path reassembles the reply from server-sent events
+  ---
+  duration_ms: 86.269221
+  type: 'test'
+  ...
+# Subtest: a 401 surfaces a readable error instead of a fake green
+ok 73 - a 401 surfaces a readable error instead of a fake green
+  ---
+  duration_ms: 15.50191
+  type: 'test'
+  ...
+# Subtest: a 429 is retried once before giving up
+ok 74 - a 429 is retried once before giving up
+  ---
+  duration_ms: 731.286428
+  type: 'test'
+  ...
+# Subtest: an unparseable reply falls back to the local trio instead of crashing
+ok 75 - an unparseable reply falls back to the local trio instead of crashing
+  ---
+  duration_ms: 18.853009
+  type: 'test'
+  ...
+# Subtest: every provider is complete, unique and honest about what it can do
+ok 76 - every provider is complete, unique and honest about what it can do
+  ---
+  duration_ms: 2.645359
+  type: 'test'
+  ...
+# Subtest: a key never appears in a request body, for any provider
+ok 77 - a key never appears in a request body, for any provider
+  ---
+  duration_ms: 0.964443
+  type: 'test'
+  ...
+# Subtest: openrouter keeps its attribution headers
+ok 78 - openrouter keeps its attribution headers
+  ---
+  duration_ms: 0.149054
+  type: 'test'
+  ...
+# Subtest: a custom base URL is normalised to exactly one /chat/completions
+ok 79 - a custom base URL is normalised to exactly one /chat/completions
+  ---
+  duration_ms: 0.178309
+  type: 'test'
+  ...
+# Subtest: every provider has a usable default URL, and a missing base URL is an error
+ok 80 - every provider has a usable default URL, and a missing base URL is an error
+  ---
+  duration_ms: 0.621028
+  type: 'test'
+  ...
+# Subtest: responses are read correctly for all four wire formats
+ok 81 - responses are read correctly for all four wire formats
+  ---
+  duration_ms: 0.925669
+  type: 'test'
+  ...
+# Subtest: stream events are normalised per format
+ok 82 - stream events are normalised per format
+  ---
+  duration_ms: 0.373848
+  type: 'test'
+  ...
+# Subtest: http errors explain themselves and never echo the key
+ok 83 - http errors explain themselves and never echo the key
+  ---
+  duration_ms: 0.849995
+  type: 'test'
+  ...
+# Subtest: the proxy refuses to act as an open relay
+ok 84 - the proxy refuses to act as an open relay
+  ---
+  duration_ms: 37.404897
+  type: 'test'
+  ...
+# Subtest: a valid request is forwarded with the server key and without leaking it
+ok 85 - a valid request is forwarded with the server key and without leaking it
+  ---
+  duration_ms: 3.766868
+  type: 'test'
+  ...
+# Subtest: an upstream failure is explained, and a key is never echoed back
+ok 86 - an upstream failure is explained, and a key is never echoed back
+  ---
+  duration_ms: 2.106436
+  type: 'test'
+  ...
+# Subtest: a hostile goal is shown as text and never becomes markup
+ok 87 - a hostile goal is shown as text and never becomes markup
+  ---
+  duration_ms: 562.712669
+  type: 'test'
+  ...
+# Subtest: hostile file names, laws and journal lines stay inert
+ok 88 - hostile file names, laws and journal lines stay inert
+  ---
+  duration_ms: 245.59825
+  type: 'test'
+  ...
+# Subtest: h() escapes by default and keeps nested markup raw
+ok 89 - h() escapes by default and keeps nested markup raw
+  ---
+  duration_ms: 0.699512
+  type: 'test'
+  ...
+# Subtest: a model reply full of markup is rendered as data, not HTML
+ok 90 - a model reply full of markup is rendered as data, not HTML
+  ---
+  duration_ms: 158.679129
+  type: 'test'
+  ...
+# Subtest: a plateau converges and stops; the champion is untouched
+ok 91 - a plateau converges and stops; the champion is untouched
+  ---
+  duration_ms: 3.152617
+  type: 'test'
+  ...
+# Subtest: it climbs while there is gain, then converges
+ok 92 - it climbs while there is gain, then converges
+  ---
+  duration_ms: 0.559453
+  type: 'test'
+  ...
+# Subtest: non-regression: an "accepted" generation that lowers the score is refused and rolled back
+ok 93 - non-regression: an "accepted" generation that lowers the score is refused and rolled back
+  ---
+  duration_ms: 0.338662
+  type: 'test'
+  ...
+# Subtest: the wall-clock budget halts the loop
+ok 94 - the wall-clock budget halts the loop
+  ---
+  duration_ms: 0.411293
+  type: 'test'
+  ...
+# Subtest: the generation cap halts the loop
+ok 95 - the generation cap halts the loop
+  ---
+  duration_ms: 0.259329
+  type: 'test'
+  ...
+# Subtest: the token budget halts the loop
+ok 96 - the token budget halts the loop
+  ---
+  duration_ms: 0.26459
+  type: 'test'
+  ...
+# Subtest: an external abort stops cleanly at the next boundary
+ok 97 - an external abort stops cleanly at the next boundary
+  ---
+  duration_ms: 0.350136
+  type: 'test'
+  ...
+# Subtest: a throwing generation is contained; the error budget eventually halts it; the champion survives
+ok 98 - a throwing generation is contained; the error budget eventually halts it; the champion survives
+  ---
+  duration_ms: 0.343736
+  type: 'test'
+  ...
+# Subtest: every tick is written to the ledger and streamed to onTick
+ok 99 - every tick is written to the ledger and streamed to onTick
+  ---
+  duration_ms: 0.505246
+  type: 'test'
+  ...
+# Subtest: defaults are bounded in time even when nothing else is set
+ok 100 - defaults are bounded in time even when nothing else is set
+  ---
+  duration_ms: 0.486393
+  type: 'test'
+  ...
+# Subtest: every view opens, and only one panel is visible at a time
+ok 101 - every view opens, and only one panel is visible at a time
+  ---
+  duration_ms: 490.444187
+  type: 'test'
+  ...
+# Subtest: the command palette opens by button and by keyboard, and closes on Escape
+ok 102 - the command palette opens by button and by keyboard, and closes on Escape
+  ---
+  duration_ms: 183.607299
+  type: 'test'
+  ...
+# Subtest: a run can be started, stopped, and leaves a verified result
+ok 103 - a run can be started, stopped, and leaves a verified result
+  ---
+  duration_ms: 260.810605
+  type: 'test'
+  ...
+# Subtest: the workspace buttons edit, version, diff and export without raising
+ok 104 - the workspace buttons edit, version, diff and export without raising
+  ---
+  duration_ms: 294.38395
+  type: 'test'
+  ...
+# Subtest: memory, forge, evolution and settings all respond
+ok 105 - memory, forge, evolution and settings all respond
+  ---
+  duration_ms: 766.458382
+  type: 'test'
+  ...
+# Subtest: the palette is usable from the keyboard alone, and says what it selected
+ok 106 - the palette is usable from the keyboard alone, and says what it selected
+  ---
+  duration_ms: 542.180349
+  type: 'test'
+  ...
+# Subtest: Ctrl+Enter runs from the goal box and Ctrl+S saves the open file
+ok 107 - Ctrl+Enter runs from the goal box and Ctrl+S saves the open file
+  ---
+  duration_ms: 319.830711
+  type: 'test'
+  ...
+# Subtest: every control has a name and every ARIA pointer resolves, in every view
+ok 108 - every control has a name and every ARIA pointer resolves, in every view
+  ---
+  duration_ms: 883.290725
+  type: 'test'
+  ...
+# Subtest: a large workspace still renders quickly and without duplicate ids
+ok 109 - a large workspace still renders quickly and without duplicate ids
+  ---
+  duration_ms: 211.430766
+  type: 'test'
+  ...
+1..109
+# tests 109
+# suites 0
+# pass 109
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 32203.96298
+
+> infinity-mega-skill@3.1.1 zip
+> node tools/make_zip.mjs
+
+zip: release/infinity-mega-skill-netlify.zip
+files: 65
+size: 765.6 KB
+sha256: b7095200b5dd9ddabbed0c9600f9649ed84439baf69870ee79583d8c63890fc7
+verified: python zipfile listed 66 entries

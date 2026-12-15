@@ -1,0 +1,48 @@
+{
+  "task": "RERUN_AUDIT",
+  "generated_at_utc": "2026-12-15T00:00:00Z",
+  "branch": "arena/2859f4a6-megaskillclaude",
+  "head_sha": "3abbce8088a6ebb5c28445c56f73f9c8c2bf313d",
+  "pre_audit": {
+    "git_status": "clean (only untracked infinity-mega-skill/release/ build output, intentionally not committed)",
+    "identity_check": "clean: 9 messages, no model attribution",
+    "tree_vs_main_extra_files": ["brands/puria-salimi-portfolio/index.html", "integrations/open-design/README.md", "integrations/open-design/install.sh", "integrations/open-design/integration.json"],
+    "artifacts_count": 49,
+    "json_files_validated": 9,
+    "json_invalid": 0
+  },
+  "fresh_install": [
+    {"step": "wipe", "detail": "rm -rf infinity-mega-skill/node_modules hermes/node_modules /home/user/ims-venv", "verified_empty": true},
+    {"step": "npm ci infinity-mega-skill", "packages": 39, "exit": 0},
+    {"step": "npm ci hermes --ignore-scripts", "packages": 43, "exit": 0},
+    {"step": "venv + pytest pyyaml", "pytest": "9.2.0", "exit": 0}
+  ],
+  "rerun_steps": [
+    {"n": 1, "step": "root unittest", "exit": 0, "result": "206/206 OK", "log": "artifacts/quality/rerun-root-unittest.log"},
+    {"n": 2, "step": "IMS npm run check", "exit": 0, "result": "static contract clean", "log": "artifacts/quality/rerun-ims-check.log"},
+    {"n": 3, "step": "IMS npm test", "exit": 0, "result": "109/109", "log": "artifacts/quality/rerun-ims-test.log"},
+    {"n": 4, "step": "psk check+test+golden", "exit": 0, "result": "66/66 + golden 108 match", "log": "artifacts/quality/rerun-psk-*.log"},
+    {"n": 5, "step": "orchestrator pytest (fresh venv)", "exit": 0, "result": "21 passed, 3 designed skips", "log": "artifacts/quality/rerun-orchestrator-pytest.log"},
+    {"n": 6, "step": "infinity-loop node --test", "exit": 0, "result": "12/12", "log": "artifacts/quality/rerun-infinity-loop-test.log"},
+    {"n": 7, "step": "hermes npm run check", "exit": 0, "result": "41 files syntax OK", "log": "artifacts/quality/rerun-hermes-check.log"},
+    {"n": 8, "step": "hermes npm test", "exit": 0, "result": "271/271", "log": "artifacts/quality/rerun-hermes-test.log"},
+    {"n": 9, "step": "gateway mocked tests", "exit": 0, "result": "7/7", "log": "artifacts/quality/rerun-gateway-test.log"},
+    {"n": 10, "step": "viking python unittest", "exit": 0, "result": "15/15 OK", "log": "artifacts/quality/rerun-viking-unittest.log"},
+    {"n": 11, "step": "IMS security tests", "exit": 0, "result": "4/4", "log": "artifacts/quality/rerun-security-tests.log"},
+    {"n": 12, "step": "IMS hardening tests", "exit": 0, "result": "11/11", "log": "artifacts/quality/rerun-hardening-tests.log"},
+    {"n": 13, "step": "IMS proxy/redaction tests", "exit": 0, "result": "3/3", "log": "artifacts/quality/rerun-proxy-tests.log"},
+    {"n": 14, "step": "official verify gate", "exit": 0, "result": "17 passed / 0 failed / 1 skipped (PR-title env) / 141s", "log": "artifacts/quality/rerun-verify-gate.log"},
+    {"n": 15, "step": "IMS npm run verify (clean rebuild)", "exit": 0, "result": "109/109 + zip 783992 B / 66 entries verified", "log": "artifacts/quality/rerun-ims-verify.log"},
+    {"n": 16, "step": "mission driver", "exit": 0, "result": "12/12 PASS", "log": "artifacts/verification/rerun-mission-run.log"},
+    {"n": 17, "step": "selfcorrection driver", "exit": 0, "result": "8/8 PASS", "log": "artifacts/quality/rerun-selfcorrection-run.log"},
+    {"n": 18, "step": "e2e session 1", "exit": 0, "result": "state persisted", "log": "artifacts/verification/rerun-e2e-session1.log"},
+    {"n": 19, "step": "e2e session 2 (restart, fresh process)", "exit": 0, "result": "8/8 PASS, DONE_VERIFIED", "log": "artifacts/verification/rerun-e2e-session2.log"},
+    {"n": 20, "step": "supervised evolution", "exit": 0, "result": "2 gens, champion 0.908, plateau stop, ledger 2", "log": "artifacts/quality/rerun-evolution-run.log"},
+    {"n": 21, "step": "local serve health", "exit": 0, "result": "HTTP 200, 28005 bytes", "log": "/tmp/ims-serve2.log"},
+    {"n": 22, "step": "npm audit", "exit": 0, "result": "IMS 0 vulns; hermes 3 high (known BLK-5, fix=PR #181)"},
+    {"n": 23, "step": "env doctor", "exit": 0, "result": "environment healthy", "log": "artifacts/audit/rerun-environment-doctor.txt"}
+  ],
+  "summary": {"steps": 23, "exit0": 23, "failures": 0, "new_failures_vs_first_run": 0},
+  "comparison_first_run": {"verify_gate": {"before": "13 passed/0 failed", "after": "17 passed/0 failed (+4 IMS folder steps)"}, "suite_counts_unchanged": true, "zip_bytes_identical": "783992", "evolution_reproducible": true, "hermes_high_vulns_unchanged": 3},
+  "verdict": "PARTIALLY OPERATIONAL (unchanged; local path re-proven from scratch, cloud blockers unchanged)"
+}

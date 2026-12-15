@@ -1,0 +1,211 @@
+{
+  "scenarios": [
+    {
+      "scenario": "A_repair_succeeds",
+      "llm_calls": 2,
+      "repairs": 1,
+      "ok": true,
+      "phases": [
+        "plan",
+        "codebreak",
+        "apply",
+        "repair",
+        "codebreak",
+        "apply"
+      ],
+      "repair_events": [
+        "تلاش ترمیم 1: 3 تست قرمز به مدل برگشت."
+      ],
+      "selection_reason": "همهٔ تست‌ها سبز · بدون فرضیهٔ تأییدشده · دیفِ کوچک (4 خط) · امتیاز 0.778/۱",
+      "failed_cases_first_apply": [],
+      "final_verification": [
+        {
+          "name": "empty list",
+          "pass": true
+        },
+        {
+          "name": "basic list",
+          "pass": true
+        },
+        {
+          "name": "negatives cancel",
+          "pass": true
+        }
+      ],
+      "final_write": {
+        "path": "src/sum.js",
+        "rev": 2
+      },
+      "reflect": {
+        "at": 1797373748251,
+        "elapsed": 47,
+        "ok": true,
+        "score": 0.778,
+        "tokensIn": 40,
+        "tokensOut": 30,
+        "compression": {
+          "before": 328,
+          "after": 328,
+          "saved": 0,
+          "savedPct": 0,
+          "budget": 24000,
+          "atoms": 0,
+          "kept": 0,
+          "dropped": 0,
+          "rejected": 0,
+          "digest": 0,
+          "pressure": false
+        },
+        "goal": "جمع"
+      },
+      "memory_journal": 1,
+      "agent_journal": 1,
+      "vfs_final": [
+        "src/sum.js"
+      ],
+      "content_head": "export function sum(numbers) {\n  return numbers.reduce((a, b) => a + b, 0);\n}\n"
+    },
+    {
+      "scenario": "B_repair_exhausted",
+      "llm_calls": 2,
+      "repairs": 1,
+      "ok": false,
+      "phases": [
+        "plan",
+        "codebreak",
+        "apply",
+        "repair",
+        "codebreak",
+        "apply"
+      ],
+      "repair_events": [
+        "تلاش ترمیم 1: 3 تست قرمز به مدل برگشت."
+      ],
+      "selection_reason": "بدون فرضیهٔ تأییدشده · دیفِ کوچک (0 خط) · امتیاز 0.498/۱",
+      "failed_cases_first_apply": [
+        "empty list",
+        "basic list",
+        "negatives cancel"
+      ],
+      "final_verification": [
+        {
+          "name": "empty list",
+          "pass": false
+        },
+        {
+          "name": "basic list",
+          "pass": false
+        },
+        {
+          "name": "negatives cancel",
+          "pass": false
+        }
+      ],
+      "final_write": {
+        "path": "src/sum.js",
+        "rev": 2
+      },
+      "reflect": {
+        "at": 1797373748281,
+        "elapsed": 30,
+        "ok": false,
+        "score": 0.498,
+        "tokensIn": 40,
+        "tokensOut": 30,
+        "compression": {
+          "before": 328,
+          "after": 328,
+          "saved": 0,
+          "savedPct": 0,
+          "budget": 24000,
+          "atoms": 0,
+          "kept": 0,
+          "dropped": 0,
+          "rejected": 0,
+          "digest": 0,
+          "pressure": false
+        },
+        "goal": "جمع"
+      },
+      "memory_journal": 1,
+      "agent_journal": 1,
+      "vfs_final": [
+        "src/sum.js"
+      ],
+      "content_head": "export function sum(n) { return n.reduce((a, b) => a + b, 1); }"
+    }
+  ],
+  "checks": [
+    {
+      "name": "A: real failure was detected (first apply red)",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "A: diagnosis emitted with failing cases",
+      "ok": true,
+      "detail": [
+        "تلاش ترمیم 1: 3 تست قرمز به مدل برگشت."
+      ]
+    },
+    {
+      "name": "A: repair happened and stayed bounded (≤ 1+retryOnFail)",
+      "ok": true,
+      "detail": {
+        "repairs": 1,
+        "calls": 2,
+        "cap": 1
+      }
+    },
+    {
+      "name": "A: ended green only after verification",
+      "ok": true,
+      "detail": [
+        {
+          "name": "empty list",
+          "pass": true
+        },
+        {
+          "name": "basic list",
+          "pass": true
+        },
+        {
+          "name": "negatives cancel",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "A: learn — journaled with score",
+      "ok": true,
+      "detail": {
+        "journal": 1,
+        "score": 0.778
+      }
+    },
+    {
+      "name": "B: never reported success with red tests",
+      "ok": true,
+      "detail": "بدون فرضیهٔ تأییدشده · دیفِ کوچک (0 خط) · امتیاز 0.498/۱"
+    },
+    {
+      "name": "B: repairs bounded by genome limit",
+      "ok": true,
+      "detail": {
+        "calls": 2,
+        "cap": 1
+      }
+    },
+    {
+      "name": "B: failure recorded with reason",
+      "ok": true,
+      "detail": "بدون فرضیهٔ تأییدشده · دیفِ کوچک (0 خط) · امتیاز 0.498/۱"
+    }
+  ],
+  "summary": {
+    "checks_total": 8,
+    "checks_passed": 8,
+    "checks_failed": 0,
+    "verdict": "PASS"
+  }
+}
