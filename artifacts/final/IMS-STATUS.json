@@ -5,6 +5,8 @@
   "architecture_id": "AREX 3.0",
   "branch": "arena/2859f4a6-megaskillclaude",
   "head_sha": "4aaef8f484f73a2235855f6ea3bfc9ce43b409de",
+  "updated_at_utc": "2026-12-16T00:05:00Z",
+  "update_note": "post-merge continuation: PR #187 (our audit) squash-merged as c9e22aa3; PR #181 (ws override) merged as 5b105d22; PR #188 (motion cross-spawn) merged as befe8d90; both Dependencies CI gates now green on main; semgrep run locally (0 findings/843 files, canary-validated); gitleaks local blocked by sandbox network (CI gitleaks green)",
   "final_verdict": "PARTIALLY OPERATIONAL",
   "verdict_rationale": "local Owner-goal→orchestrator→sandbox-worker→persistence→independent-verification→recovery path proven with executed evidence and official gate green (13 passed/0 failed); cloud Owner→Worker ledger and ims-room are BLOCKED (missing components + inaccessible named repo); live deployments and live auth unverified from sandbox",
   "commits": [
@@ -44,13 +46,16 @@
   },
   "security_findings": {
     "critical": [],
-    "high": [{"id": "SEC-H1", "desc": "hermes dev-chain ws<=8.22.2 GHSA-37g9-w4hg-h9qr (3 advisories)", "fix": "open PR #181 override ws 8.23.1, awaiting owner merge"}],
+    "high": [],
+    "resolved_findings": [
+      {"id": "SEC-H1", "desc": "hermes dev-chain ws<=8.22.2 GHSA-37g9-w4hg-h9qr (3 advisories) + motion cross-spawn 7.0.6 critical", "resolution": "PR #181 merged 5b105d22 (ws override 8.23.1), PR #188 merged befe8d90 (cross-spawn 7.1.2); Dependencies gates green on main; local npm audit --audit-level=high exit 0 in hermes+motion; remaining = semver moderate only (breaking @remotion fix not taken)"}
+    ],
     "medium": [
       {"id": "SEC-M1", "desc": "owner gateway protection mocked-only; live redeploy required before relying on it"},
       {"id": "SEC-M2", "desc": "open-design runtime unverified (Docker absent); launcher self-declared"}
     ],
     "low": [
-      {"id": "SEC-L1", "desc": "gitleaks/semgrep binaries absent (configs+baseline present)"},
+      {"id": "SEC-L1", "desc": "semgrep LOCAL DONE 2026-12-15 (1.189.0, .semgrep/rules.yml, 843 files, 0 findings, canary eval caught 1/1 -> artifacts/quality/local-semgrep-scan.json); gitleaks local BLOCKED (release-assets.githubusercontent.com unreachable, 3 attempts, no Go) — compensating: CI Secrets (gitleaks, full history) success on main"},
       {"id": "SEC-L2", "desc": "no typecheck in JS monorepo (node --check used, 0 syntax errors)"}
     ],
     "verified_secure": ["sandbox network deny", "prototype pollution blocked", "XSS/markup inert", "path traversal throws", "secret redaction tests 3/3", "bounded retries proven", "no fake-green proven"]
@@ -66,6 +71,6 @@
     "merges": 0,
     "github_actions_runs": 0
   },
-  "blockers": ["BLK-1 named repo 403", "BLK-2 claude/p0-core-slice unauditable", "BLK-3 ims-cloud missing", "BLK-4 ims-room missing", "BLK-5 hermes ws high vulns (PR #181)", "BLK-6 open-design docker runtime", "BLK-7 live gateway secrets+deno", "BLK-8 live deployments network", "BLK-9 CI not run (forbidden)", "BLK-10 live cross-model reviewer", "BLK-11 gitleaks/semgrep binaries", "BLK-12 orchestrator materialization artifacts"],
+  "blockers": ["BLK-1 named repo 403", "BLK-2 claude/p0-core-slice unauditable", "BLK-3 ims-cloud missing", "BLK-4 ims-room missing", "BLK-5 RESOLVED (PR #181+#188 merged; Dependencies gates green on main befe8d90)", "BLK-6 open-design docker runtime", "BLK-7 live gateway secrets+deno", "BLK-8 live deployments network", "BLK-9 CI not run by agent (external confirmation observed via gh api after owner-authorized pushes)", "BLK-10 live cross-model reviewer", "BLK-11 PARTIAL (semgrep local done 0 findings; gitleaks local network-blocked, CI gitleaks green)", "BLK-12 orchestrator materialization artifacts"],
   "recovery": {"repair_attempts_used": "2 of max 3 (B-1)", "rollback": "git checkout f0914f8f -- . (pre-repair snapshot)", "restart_recovery": "proven: e2e session2 8/8 in fresh process"}
 }
