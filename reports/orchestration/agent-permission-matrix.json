@@ -1,0 +1,59 @@
+{
+  "task": "TASK_05",
+  "generated_at_utc": "2026-12-16T11:40:00Z",
+  "scope": "infinity-mega-skill/src/core (running orchestrator); orchestrator/ folder = legacy per README",
+  "actors": [
+    {
+      "actor": "local-agent (agent.js run)",
+      "permissions": {
+        "read_vfs": "allowed (in-memory VirtualFS)",
+        "write_vfs": "allowed (in-memory only; dies with process)",
+        "shell": "DENIED (no shell tool exists)",
+        "network_fetch": "DENIED (sandbox kills fetch/XHR/WebSocket/importScripts; host CSP no unsafe-eval)",
+        "model_calls": "allowed via providers.js with bounded retries (429/5xx only, retries<=1 default)",
+        "repo_write": "DENIED (run confined to VFS; applyAndVerify writes only inside run state)",
+        "authorize_completion": "DENIED (DONE_VERIFIED only from independent verifier assertions)"
+      },
+      "limits": {"maxSteps": "[2,24]", "retryOnFail": "[0,3]", "contextBudget": "[4000,200000]", "maxTokens": "[256,8000]", "wall_clock": "supervisor maxMs default 60000"},
+      "evidence": "E1 genome.js LIMITS, sandbox.js:3-28, agent.js:263/326/500; E2 drivers"
+    },
+    {
+      "actor": "triad candidates (A/B/C)",
+      "permissions": {"role_allowlist": ["minimal", "defensive", "structural"], "arbitrary_role": "IMPOSSIBLE (no free-form role input)", "evidence": "E1 triad.js STRATEGY_ORDER"}
+    },
+    {
+      "actor": "supervisor (supervisor.js)",
+      "permissions": {"stop_loop": "createController().abort()", "budgets": {"maxGenerations": "config", "maxMs": 60000, "patience": 3, "maxErrors": 2, "maxTokens": "config"}, "ledger": "every decision recorded; champion monotonic", "evidence": "E1 supervisor.js:13-46; E2 evolve run"}
+    },
+    {
+      "actor": "providers (providers.js)",
+      "permissions": {"retry_on": [429, "5xx"], "retry_cap": "retries (default 1), backoff linear", "uncertain_no_status": "FAIL FAST, never retried (offline explained error)", "abort": "AbortError rethrown, never retried", "evidence": "E1 providers.js:445-517"}
+    },
+    {
+      "actor": "independent verifier (ims-e2e-verifier.mjs)",
+      "permissions": {"execution": "separate node process, fresh sandbox+vfs", "reads": "e2e-state.json checkpoint + artifacts", "writes": "verdict only", "model_independence": "NONE - same model authored it (see disclosure)", "evidence": "E2 R7 pid 18768, R8 DONE_VERIFIED"}
+    },
+    {
+      "actor": "cloud task-orchestrator/claim protocol",
+      "permissions": {"status": "MISSING in this checkout (CF-2/BLK-3)", "not_claimed": true}
+    },
+    {
+      "actor": "owner gateway (github-admin-gateway)",
+      "permissions": {"auth": "Bearer validated against Supabase /auth/v1/user; never from JWT claims/user_metadata", "tests": "7/7 local fixtures (mocked, not live)", "status": "PARTIAL (live matrix blocked BLK-7)", "evidence": "E1 handler.mjs:26-43; E2 mocked tests"}
+    }
+  ],
+  "model_output_boundary": {
+    "can_authorize_shell": false,
+    "can_modify_repo_permissions": false,
+    "can_mark_done": false,
+    "gates_run_by": "auditor-invoked deterministic scripts (verify.mjs, drivers), never model text",
+    "evals_entry": "code string not path (R6 guard, verified in e2e suite)"
+  },
+  "auditor_disclosure": {
+    "same_provider_as_workers": true,
+    "same_model_as_workers": true,
+    "independence_level": "E2 process-independence only; E5 model-independence NOT available locally",
+    "e5_requires": "owner-side second reviewer (blueprint phase; CF-1)"
+  },
+  "summary": {"PASS": 9, "PARTIAL": 4, "N/A_by_absence": 1, "MISSING_cloud": 1, "BLOCKED": 0}
+}

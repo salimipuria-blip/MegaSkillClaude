@@ -1,0 +1,66 @@
+{
+  "task": "TASK_05",
+  "generated_at_utc": "2026-12-16T11:40:00Z",
+  "fresh_runs_this_session": [
+    {
+      "id": "mission-driver",
+      "cmd": "node scripts/ims-mission-driver.mjs",
+      "exit": 0,
+      "checks": "12/12",
+      "verdict": "PASS",
+      "governance_relevant_checks": [
+        "M2: unknown goal NOT reported as success (detail: no-family)",
+        "M2: honest scaffold or reason present (src/solve.js)",
+        "detected task 'sum', winner selection from triad, apply+verify, journal"
+      ],
+      "class": "E2-local"
+    },
+    {
+      "id": "selfcorrection-driver",
+      "cmd": "node scripts/ims-selfcorrection-driver.mjs",
+      "exit": 0,
+      "checks": "8/8",
+      "verdict": "PASS",
+      "governance_relevant_checks": [
+        "B: failure recorded with reason (not converted to success)",
+        "bounded repair passes exercised"
+      ],
+      "class": "E2-local"
+    },
+    {
+      "id": "e2e-session1",
+      "cmd": "node scripts/ims-e2e-driver.mjs",
+      "exit": 0,
+      "note": "writes durable checkpoint artifacts/verification/e2e-state.json",
+      "class": "E2-local"
+    },
+    {
+      "id": "e2e-verifier-session2",
+      "cmd": "node scripts/ims-e2e-verifier.mjs",
+      "exit": 0,
+      "checks": {"R7_verifier_independent": {"pass": true, "detail": {"pid": 18768, "runtime": "node", "note": "fresh process, fresh sandbox, fresh vfs"}}, "R8_final_state": {"pass": true, "detail": "DONE_VERIFIED"}},
+      "class": "E2-local"
+    }
+  ],
+  "restart_recovery": {
+    "scenario": "kill process after session1, restart in fresh process, verifier re-derives verdict from checkpoint",
+    "result": "PASS (R7/R8 above)",
+    "irreversible_replay": "none - verifier reads persisted state, does not re-execute worker steps",
+    "class": "E2-local"
+  },
+  "code_semantics_verified": {
+    "bounded_repair": {"where": "agent.js:500 + genome.js retryOnFail [0,3]", "e1": true},
+    "bounded_provider_retries": {"where": "providers.js:445-517 (429/5xx only, default retries=1, linear backoff)", "e1": true},
+    "uncertain_dispatch_no_replay": {"where": "providers.js:507-512 (no HTTP status => fail fast, never retried; AbortError never retried)", "e1": true},
+    "emergency_stop": {"where": "agent.js:326-328 AbortError; supervisor.js createController().abort + stopReason taxonomy", "e1": true},
+    "watchdog_budgets": {"where": "supervisor.js maxMs 60000, patience 3, maxErrors 2, monotonic champion + decision ledger", "e1": true, "e2": "evolve run champion 0.908 ledger 2 (artifacts/quality/evolution-run.log)"},
+    "checkpoint_durability": {"where": "e2e-state.json + memory journal append-only cap 300", "e1": true, "e2": "consumed by fresh-process verifier"}
+  },
+  "not_verified_disclosed": [
+    "cross-process per-run lock (no lock exists; single-runner design)",
+    "cloud claim/lease reconciliation (component absent - CF-2)",
+    "in-place pause/resume (only restart recovery exists)",
+    "E5 model-independent acceptance (same model as worker - see agent-permission-matrix.json auditor_disclosure)"
+  ],
+  "overall": {"status": "PASS_LOCAL_WITH_DISCLOSED_GAPS", "failures": 0, "attempts_used": "drivers green on first run this session"}
+}
