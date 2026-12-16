@@ -1,0 +1,30 @@
+{
+  "task": "TASK_09",
+  "generated_at_utc": "2026-12-16T13:40:00Z",
+  "evidence_ladder": {"E0": "doc claim", "E1": "source inspection", "E2": "local fresh execution", "E3": "integrated flow", "E4": "deployed/staging", "E5": "independent reviewer identity"},
+  "tasks": [
+    {"task": "01", "verdict": "PARTIALLY_VERIFIED", "max_e": "E2-partial"},
+    {"task": "02", "verdict": "VERIFIED_COMPLETE", "max_e": "E2"},
+    {"task": "03", "verdict": "VERIFIED_COMPLETE", "max_e": "E2"},
+    {"task": "04", "verdict": "VERIFIED_COMPLETE", "max_e": "E3", "receipts": ["gate 17/0/1sk", "--all 44/2env/5sk", "pytest 21/3", "identity clean"]},
+    {"task": "05", "verdict": "VERIFIED_LOCAL_GAPS_DISCLOSED", "max_e": "E3", "receipts": ["mission 12/12", "selfcorrection 8/8", "e2e R7 pid18768 + R8 DONE_VERIFIED"]},
+    {"task": "06", "verdict": "COMPLETED_LOCAL_CLOUD_BLOCKED", "max_e": "E2", "receipts": ["gateway 7/7", "llm-verifier 7/7", "mission 12/12"]},
+    {"task": "07", "verdict": "BLOCKED_CONFIRMED", "max_e": "E2-negative", "receipts": ["ims-room grep 0", "hermes workspaces 8/8 analogue"]},
+    {"task": "08", "verdict": "PASS_LOCAL", "max_e": "E2", "receipts": ["psk 66/66", "golden 108/108", "sync 0 diffs", "repo-contract 4/4", "IMS 109/109", "event stream 12 typed"]},
+    {"task": "09", "verdict": "RELEASE_VERIFIED_LOCAL", "max_e": "E2", "receipts": ["zip rebuild sha256 b7095200 identical", "unzip -t OK", "secrets scan 0"]}
+  ],
+  "release_artifact": {
+    "path": "infinity-mega-skill/release/infinity-mega-skill-netlify.zip",
+    "builder": "infinity-mega-skill/tools/make_zip.mjs",
+    "files": 65, "size_kb": 766,
+    "sha256": "b7095200b5dd9ddabbed0c9600f9649ed84439baf69870ee79583d8c63890fc7",
+    "reproducible": true, "byte_identical_rebuild": true,
+    "integrity": "unzip -t clean; python zipfile 66 entries",
+    "secrets_scan": "0 hits; no .env in tree",
+    "index_at_root": true,
+    "git_tracked": false, "git_ignored": false,
+    "live_deploy_verified": false, "deploy_blocked_reason": "E4 requires owner authorization + external infra (V2.0 no paid infra)"
+  },
+  "totals": {"E5": 0, "E4": 0, "E3": 2, "E2": 9, "E0_only_claims": 0, "github_actions_runs": 0, "force_pushes": 0, "secrets_exposed": 0, "repair_passes_used": {"max_allowed": 3, "used": 1}},
+  "overall": "EVIDENCE_LEDGER_COMPLETE"
+}
