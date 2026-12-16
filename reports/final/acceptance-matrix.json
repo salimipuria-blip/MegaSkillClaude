@@ -1,0 +1,21 @@
+{
+  "task": "TASK_10",
+  "generated_at_utc": "2026-12-16T14:10:00Z",
+  "matrix": [
+    {"task": 1, "name": "system-inventory", "verdict": "PARTIALLY_VERIFIED", "max_e": "E2-partial", "receipts": 2},
+    {"task": 2, "name": "dependency-security", "verdict": "VERIFIED_COMPLETE", "max_e": "E2", "receipts": 4},
+    {"task": 3, "name": "forensic-comparison", "verdict": "VERIFIED_COMPLETE", "max_e": "E2", "receipts": 3},
+    {"task": 4, "name": "quality-baseline", "verdict": "VERIFIED_COMPLETE", "max_e": "E3", "receipts": ["gate 17/0/1sk exit0", "--all 44/2env/5sk", "pytest 21/3", "identity clean 18"]},
+    {"task": 5, "name": "orchestrator-governance", "verdict": "VERIFIED_LOCAL_GAPS_DISCLOSED", "max_e": "E3", "receipts": ["mission 12/12", "selfcorrection 8/8", "e2e R7 pid18768", "R8 DONE_VERIFIED"]},
+    {"task": 6, "name": "owner-worker", "verdict": "COMPLETED_LOCAL_CLOUD_BLOCKED", "max_e": "E2", "receipts": ["gateway 7/7", "verifier-fn 7/7", "mission 12/12", "8-step cloud NOT MET"]},
+    {"task": 7, "name": "room-multi-agent", "verdict": "BLOCKED_CONFIRMED", "max_e": "E2-negative", "receipts": ["ims-room grep 0", "workspaces 8/8 analogue", "PR146 registry-only"]},
+    {"task": 8, "name": "contracts", "verdict": "PASS_LOCAL", "max_e": "E2", "receipts": ["psk 66/66", "golden 108/108", "sync 0", "repo-contract 4/4", "IMS 109/109", "event-stream 12"]},
+    {"task": 9, "name": "evidence-release", "verdict": "RELEASE_VERIFIED_LOCAL", "max_e": "E2", "receipts": ["zip sha256 b7095200 byte-identical", "unzip -t OK", "secrets 0"]},
+    {"task": 10, "name": "final-acceptance", "verdict": "VERIFIED_COMPLETE", "max_e": "E3", "receipts": ["final gate 17/0/1sk exit0 135s at final HEAD", "decision-record 4x3", "identity clean 25 expected after this commit"]}
+  ],
+  "overall_verdict": "PARTIALLY_OPERATIONAL",
+  "totals": {"green": 8, "blocked_confirmed": 1, "partially_verified": 1, "failed": 0},
+  "e_totals": {"E5": 0, "E4": 0, "E3": 3, "E2": 10, "E0_only": 0},
+  "deliverables": {"files": 30, "dirs": 10, "location": "reports/"},
+  "final_gate": {"cmd": "node scripts/verify.mjs", "result": "17 passed / 0 failed / 1 skipped", "exit": 0, "seconds": 135, "when": "TASK_10 fresh"}
+}

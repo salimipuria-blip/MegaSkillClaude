@@ -1,0 +1,44 @@
+{
+  "task": "TASK_10",
+  "generated_at_utc": "2026-12-16T14:10:00Z",
+  "decisions": [
+    {
+      "id": "D1",
+      "decision": "Reconcile divergent history with the single authorized reset_cherry (hard reset to remote tip + cherry-pick TASK 03 + commit report files + normal FF push)",
+      "authorization": "one-time explicit user grant this session; executed exactly once; no force-push",
+      "consequences": [
+        "linear, reviewable history: 8adc797e -> dcc17767 -> 4c2d5e54 -> 0ef785f3 -> ... -> final HEAD, every commit FF-pushed",
+        "pre-reconciliation commits (2695928f, 7b6e228d) survive only in reflog; content-equivalent to their replacements",
+        "any FURTHER history operation requires fresh authorization — none was requested or performed"
+      ]
+    },
+    {
+      "id": "D2",
+      "decision": "Fix the red identity gate by unshallowing the clone (git fetch --unshallow), never by editing the test",
+      "consequences": [
+        "gate went 13/4/1sk -> 17/0/1sk legitimately; identity range resolved to 17 real commits (187 inherited Claude trailers eliminated)",
+        "full history now available for every later range check (clean: 24 at TASK 09)",
+        "the identity test itself remains untouched — zero test tampering across the run"
+      ]
+    },
+    {
+      "id": "D3",
+      "decision": "Classify the 2 remaining --all failures (PEP-668 pip at ci.yml:298, deno missing at ci.yml:302) as ENVIRONMENT_LIMITATION with executed compensation instead of editing ci.yml/verify.mjs",
+      "consequences": [
+        "source changes stayed inside each task's declared scope; CI config remains accurate for its GitHub-runner target",
+        "compensation executed and green: venv pytest 21 passed/3 skipped (the PEP-668 step's real intent)",
+        "deno-dependent steps honestly remain unverified locally (documented skips, never counted as pass)"
+      ]
+    },
+    {
+      "id": "D4",
+      "decision": "Report cloud components (Owner->Worker ledger, IMS Room) as BLOCKED with positive absence evidence, and label local substitutes 'by-construction analogues', rather than building look-alike systems",
+      "consequences": [
+        "final verdict stays truthfully PARTIALLY OPERATIONAL — no capability is claimed that has no executed evidence",
+        "no redundant divergent code was created that would conflict with the real IMS design when access lands",
+        "bounded delta-audit checklists are ready (room-readiness.md 7.1-7.10, owner-worker 8-step table) — access turns them into a single session's work"
+      ]
+    }
+  ],
+  "invariants_held": {"github_actions": 0, "force_pushes": 0, "secrets_exposed": 0, "paid_infra": 0, "unbounded_retries": 0, "repair_passes_max": 3, "repair_passes_used": 1, "completion_without_evidence": 0}
+}
