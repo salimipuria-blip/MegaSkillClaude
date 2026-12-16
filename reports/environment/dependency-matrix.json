@@ -1,0 +1,64 @@
+{
+  "task": "TASK_02",
+  "generated_at_utc": "2026-12-16T00:15:00Z",
+  "environment": "E2B sandbox (NOT the declared devcontainer; E2B_* vars present)",
+  "evidence_class": "E2-executed (versions probed with --version; hosts probed with curl -I)",
+  "devcontainer_declared": {
+    "path": ".devcontainer/devcontainer.json",
+    "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
+    "features": ["python:3.12", "github-cli", "claude-code"],
+    "post_create": ".devcontainer/post-create.sh",
+    "runs_here": false
+  },
+  "runtimes": {
+    "git": {"status": "available", "version": "2.39.5"},
+    "node": {"status": "available", "version": "22.22.3"},
+    "npm": {"status": "available", "version": "10.9.8"},
+    "python3": {"status": "available", "version": "3.11.2", "note": "declared 3.12 in devcontainer; actual 3.11.2 here"},
+    "pip3": {"status": "available", "version": "23.0.1"},
+    "gh": {"status": "available", "version": "2.23.0", "auth": "logged-in-as salimipuria-blip via GH_TOKEN (value never printed)"},
+    "yarn": {"status": "available", "version": "1.22.22"},
+    "curl": {"status": "available", "version": "7.88.1"},
+    "jq": {"status": "available", "version": "1.6"},
+    "make": {"status": "available", "version": "4.3"},
+    "gcc": {"status": "available", "version": "12.2.0"}
+  },
+  "missing": {
+    "blocked_by_owner_or_policy": {
+      "docker": "needed by integrations/open-design (BLK-6); no root installs without approval",
+      "deno": "needed by orchestrator gateway live path (BLK-7); installer host unreachable + approval",
+      "gitleaks": "binary host release-assets.githubusercontent.com unreachable (3 attempts) (BLK-11)"
+    },
+    "not_required_by_discovered_scripts": ["pnpm", "bun", "go", "rustc", "java", "ruby", "tsc", "opencode", "codex", "claude-cli"]
+  },
+  "python_tooling": {
+    "/home/user/ims-venv": {"pytest": "9.2.0", "pyyaml": "installed", "proven": "root 206/206 + orchestrator 21 pass"},
+    "/home/user/semgrep-venv": {"semgrep": "1.189.0", "proven": "843 files, 0 findings, canary 1/1"}
+  },
+  "env_vars_names_only": [
+    "E2B_EVENTS_ADDRESS", "E2B_SANDBOX", "E2B_SANDBOX_ID", "E2B_TEMPLATE_ID",
+    "GH_TOKEN", "GITHUB_TOKEN", "GIT_TERMINAL_PROMPT", "HOME", "LOGNAME", "PATH",
+    "PS1", "PWD", "SHELL", "SHLVL", "USER", "_"
+  ],
+  "env_vars_absent_referenced_by_docs": [
+    "SUPABASE_URL", "SUPABASE_KEY", "OPENAI_API_KEY", "ANTHROPIC_API_KEY",
+    "CLOUDFLARE_API_TOKEN", "VERCEL_TOKEN", "HERMES_URL", "HEALTH_KEY"
+  ],
+  "network_allowlist_probed": {
+    "reachable": ["github.com:200", "registry.npmjs.org:200", "pypi.org:200"],
+    "blocked": ["vercel.app:000", "workers.dev:000", "release-assets.githubusercontent.com:000"]
+  },
+  "install_procedure": {
+    "npm_lockfile_projects": "npm ci --prefix <p> --no-audit --no-fund",
+    "psk_no_lockfile": "npm install --prefix psk --no-audit --no-fund",
+    "python": "python3 -m venv <v> && <v>/bin/pip install pytest pyyaml semgrep",
+    "proven_by": "artifacts/final/IMS-RERUN-RESULTS.json (23/23 after wipe)"
+  },
+  "durable_state": {
+    "sandbox": "disposable (E2B_SANDBOX_ID set; 21G disk)",
+    "persistence_channel": "git commits on arena/2859f4a6-megaskillclaude + GitHub",
+    "hosting": "none in sandbox; live services are owner-side (Vercel/Supabase)"
+  },
+  "cost": "no paid resource created or enabled in TASK 02",
+  "github_actions": "not used (editor extension github.vscode-github-actions is declared in devcontainer but no workflow was run)"
+}
