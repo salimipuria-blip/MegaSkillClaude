@@ -1,0 +1,74 @@
+{
+  "task": "TASK_06",
+  "generated_at_utc": "2026-12-16T12:00:00Z",
+  "receipts": [
+    {
+      "receipt_id": "GW-1",
+      "kind": "gateway-auth-suite",
+      "cmd": "node --test orchestrator/supabase/functions/github-admin-gateway/handler.test.mjs",
+      "executed_at": "2026-12-16",
+      "exit": 0,
+      "tests": 7, "pass": 7, "fail": 0,
+      "class": "E2-local-fixtures",
+      "covers": ["fail-closed owner config", "anon/forged session rejection", "non-owner forged-metadata rejection", "auth-outage fail-closed zero GitHub calls", "server allowlist enforcement", "POST-only + payload bounds", "UTF-8 branch-safe file update"],
+      "not_covered": "live Supabase/GitHub (BLK-7)"
+    },
+    {
+      "receipt_id": "GW-2",
+      "kind": "free-llm-verifier-suite",
+      "cmd": "node --test orchestrator/supabase/functions/github-llm-verifier/*.test.mjs",
+      "executed_at": "2026-12-16",
+      "exit": 0,
+      "tests": 7, "pass": 7, "fail": 0,
+      "class": "E2-local-fixtures",
+      "covers": ["SSRF/DNS-rebinding guard regressions"]
+    },
+    {
+      "receipt_id": "LW-1",
+      "kind": "local-owner-to-worker-analog",
+      "cmd": "node scripts/ims-mission-driver.mjs",
+      "executed_at": "2026-12-16",
+      "exit": 0,
+      "checks": "12/12",
+      "verdict": "PASS",
+      "class": "E2-local",
+      "steps_mapped": {"owner_request": "operator goal", "task_record": "run record + journal (M1)", "execution": "sandboxed triad", "receipt": "evidence JSON with journal counts", "honesty": "unknown-goal not success (M2)"}
+    },
+    {
+      "receipt_id": "LW-2",
+      "kind": "independent-confirmation",
+      "cmd": "node scripts/ims-e2e-verifier.mjs",
+      "executed_at": "2026-12-16 (TASK 05 run, same session)",
+      "exit": 0,
+      "checks": {"R1_persisted_files_reload": true, "R2_task_record_readable": true, "R3_journal_reflect_readable": true, "R7_verifier_fresh_process": {"pass": true, "pid": 18768}, "R8_final_state": {"pass": true, "detail": "DONE_VERIFIED"}},
+      "class": "E2-local",
+      "note": "verifier reads persisted state only; worker stdout not trusted"
+    },
+    {
+      "receipt_id": "CL-1",
+      "kind": "cloud-owner-worker-contract",
+      "status": "BLOCKED",
+      "reason": "ims-cloud worker + claim/lease/heartbeat absent from checkout (CF-2/BLK-3); gateway has no task endpoints; D1 task_executions schema exists but has no claim columns and no writer",
+      "evidence": ["grep claim/lease/heartbeat -> 0 real hits", "handler.mjs actions = github-admin only", "migrations/20260912_live_snapshot.sql:145-154"]
+    },
+    {
+      "receipt_id": "CL-2",
+      "kind": "gateway-live-matrix",
+      "status": "BLOCKED",
+      "reason": "Deno + SUPABASE_* + GITHUB_ADMIN_TOKEN absent (names only); no deployment performed",
+      "ready_probe": "SUPABASE_URL=… SUPABASE_PUBLISHABLE_KEY=… node scripts/check-supabase.mjs --json (read-only, key never printed)"
+    }
+  ],
+  "acceptance_contract_8_steps": {
+    "1_authenticated_request": "LOCAL analog PASS (fixtures) / CLOUD BLOCKED",
+    "2_persisted_task_record": "LOCAL PASS (e2e-state R2) / CLOUD schema-only",
+    "3_worker_registration": "LOCAL substitute-by-construction / CLOUD MISSING",
+    "4_task_claim": "LOCAL substitute-by-construction / CLOUD MISSING",
+    "5_authorized_execution": "LOCAL PASS (sandbox) / CLOUD n/a",
+    "6_result_submission": "LOCAL PASS (run record) / CLOUD MISSING",
+    "7_persisted_receipt": "LOCAL PASS (journal+state) / CLOUD schema-only",
+    "8_independent_confirmation": "LOCAL PASS (fresh-process verifier R1-R8) / CLOUD MISSING",
+    "overall": "NOT MET for the real cloud contract (components absent); local analog complete with labelled substitutes"
+  },
+  "summary": {"local_receipts_green": 4, "blocked": 2, "fabricated": 0, "http_200_used_as_proof": false}
+}
