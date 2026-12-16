@@ -1,0 +1,31 @@
+{
+  "task": "TASK_08",
+  "generated_at_utc": "2026-12-16T13:00:00Z",
+  "contract_matrix": {
+    "source": "12-field Standard Agent Contract, re-verified fresh at HEAD",
+    "fields": [
+      {"id": 1, "field": "ID", "status": "PASS", "mechanism": "candidate ids A/B/C, task ids, journal sequence", "fresh_evidence": "mission driver 12/12 (same session)"},
+      {"id": 2, "field": "Role", "status": "PASS", "mechanism": "strategy role in {minimal,defensive,structural}", "fresh_evidence": "triad.js STRATEGY_ORDER (E1)"},
+      {"id": 3, "field": "Capabilities", "status": "PASS", "mechanism": "declared entry fn + public/hidden cases", "fresh_evidence": "evals TASKS (E1); mission M-series"},
+      {"id": 4, "field": "Inputs", "status": "PASS", "mechanism": "goal + workspace listing + genome prompt + cases", "fresh_evidence": "agent.js systemPrompt (E1)"},
+      {"id": 5, "field": "Outputs", "status": "PASS", "mechanism": "written VFS file + per-case results + weighted score", "fresh_evidence": "mission applied src/solve.js (E2)"},
+      {"id": 6, "field": "Permissions", "status": "PASS", "mechanism": "sandbox denies fetch/XHR/WS/importScripts/IDB/caches; no network", "fresh_evidence": "security+hardening in 109/109 suite (E2)"},
+      {"id": 7, "field": "Resource limits", "status": "PASS", "mechanism": "contextBudget, maxSteps, retryOnFail[0,3], 1500ms sandbox", "fresh_evidence": "genome LIMITS (E1) + supervisor tests in 109/109 (E2)"},
+      {"id": 8, "field": "Execution status", "status": "PASS", "fresh_evidence": "live event capture this session: start->phase->generate->candidate->selection->...->done (12 typed events, terminal always emitted)"},
+      {"id": 9, "field": "Evidence", "status": "PASS", "mechanism": "per-candidate runs, selection reason text, vfs revisions, journal, reflect", "fresh_evidence": "mission 12/12 + selfcorrection 8/8 (same session)"},
+      {"id": 10, "field": "Permissions per agent ID", "status": "FAIL_ABSENT", "mechanism": null, "note": "single-agent system; agent bank only in unmerged PR #146"},
+      {"id": 11, "field": "Owner/worker identity on tasks", "status": "FAIL_ABSENT", "mechanism": null, "note": "no task ledger/owner/claim - TASK 06 BLOCKED"},
+      {"id": 12, "field": "Independent evidence channel", "status": "PARTIAL", "mechanism": "post-apply re-verification (deterministic); cross-model review needs local LLM endpoint", "fresh_evidence": "e2e verifier fresh-process R1-R8 (E2); model-independent review BLOCKED CF-1"}
+    ],
+    "summary": {"PASS": 9, "PARTIAL": 1, "FAIL_ABSENT": 2}
+  },
+  "governance_wrappers": [
+    {"mechanism": "verify.mjs pre-push gate", "fresh": "17/0/1sk exit 0 (TASK 04, this session)"},
+    {"mechanism": "check_commit_identity.py", "fresh": "clean 22/22 after TASK 07 commit"},
+    {"mechanism": "sync_skill_library.py --check", "fresh": "exit 0, 0 differing files"},
+    {"mechanism": "orchestrator check_repository_contract.py", "fresh": "4 passed (pytest, this session)"}
+  ],
+  "skill_side_fresh": {"psk_suite": "66/66", "psk_golden": "108/108 match", "ims_core": "109/109", "event_stream_capture": "OK 12 events terminal done"},
+  "not_claimed": ["live Supabase install flow (BLK-7)", "on-demand install (disabled by design - verified disabled)", "edge-fn self-tests (absent; source-audit only)"],
+  "overall": "PASS_LOCAL"
+}
