@@ -1,0 +1,31 @@
+{
+  "task": "TASK_07",
+  "generated_at_utc": "2026-12-16T12:30:00Z",
+  "fresh_runs": [
+    {
+      "id": "hermes-workspaces",
+      "cmd": "node --test hermes/workspaces.test.mjs",
+      "executed_at": "2026-12-16",
+      "exit": 0,
+      "tests": 8, "pass": 8, "fail": 0,
+      "verdict": "PASS",
+      "class": "E2-local",
+      "covers": ["owner/member/stranger role separation", "one-use join codes", "per-workspace memory isolation", "admin-only profile edits", "quota and pause", "stranger blocked"],
+      "analogue_only": "human roles around ONE bot with stubbed transport — NOT two independent agents"
+    }
+  ],
+  "fresh_probes": [
+    {"id": "ims-room-grep", "probe": "grep -r ims-room across code extensions", "result": "0 code hits", "verdict": "BLOCKED_confirmed"},
+    {"id": "room-path-find", "probe": "find -iname *room* excl node_modules/.git", "result": "only this report + skill docs", "verdict": "BLOCKED_confirmed"},
+    {"id": "pr146-files", "probe": "gh pr view 146 files (10)", "result": "registry/{agents,models,providers}.json + blueprint; NO Room files; state OPEN; registry/ absent from tree", "verdict": "agent-bank_unmerged_room_absent"},
+    {"id": "room-pr-search", "probe": "gh pr list --search room --state all", "result": "only #187 unrelated (merged)", "verdict": "no_room_PR"},
+    {"id": "task-orchestrator-source", "probe": "read supabase/functions/task-orchestrator/index.ts", "result": "POST-only 405; authorization header mandatory 401 BEFORE routing; health action; skill match fail-closed 503 'on-demand installation is disabled'; chains skill-router->prompt-compiler->global-free-llm-mesh; errors surfaced as ok:false", "verdict": "pipeline_router_not_agent_channel"}
+  ],
+  "acceptance_criterion": {
+    "requirement": "two independent agents exchange messages with authentication, durable storage, access control",
+    "met": false,
+    "missing": ["independent agent runtimes", "message transport", "shared durable conversation state", "channel authz", "executed round-trip evidence"],
+    "status": "BLOCKED (component positively absent behind CF-1)"
+  },
+  "summary": {"green": 1, "blocked_confirmations": 4, "fabricated": 0}
+}
