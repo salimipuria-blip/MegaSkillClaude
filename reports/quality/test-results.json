@@ -1,0 +1,78 @@
+{
+  "task": "TASK_04",
+  "generated_at_utc": "2026-12-16T11:15:00Z",
+  "head_sha": "0ef785f31a5e0739a4b7f8099b7e3981f587e4d3",
+  "branch": "arena/2859f4a6-megaskillclaude",
+  "source_modified": false,
+  "runs": [
+    {
+      "id": "baseline-attempt-1",
+      "cmd": "node scripts/verify.mjs",
+      "exit": 1,
+      "passed": 13, "failed": 4, "skipped": 1,
+      "failures": [
+        {"step": "node --test tests/doctor.test.mjs", "cause": "cascade: runs root python suite which failed identity", "class": "ENVIRONMENT_LIMITATION"},
+        {"step": "python -m unittest discover tests (root)", "cause": "test_the_work_under_review_is_clean", "class": "ENVIRONMENT_LIMITATION"},
+        {"step": "check_commit_identity.py --range origin/main...HEAD", "cause": "shallow clone: range resolved to 303 inherited commits, 187 inherited Claude trailers", "class": "ENVIRONMENT_LIMITATION"},
+        {"step": "python -m unittest tests.test_commit_identity", "cause": "same range", "class": "ENVIRONMENT_LIMITATION"}
+      ],
+      "repair": {"attempt": 1, "action": "git fetch --unshallow origin", "effect": "main..HEAD 303->17; identity clean:17", "verified_by": "rerun"}
+    },
+    {
+      "id": "baseline-default-gate",
+      "cmd": "node scripts/verify.mjs",
+      "exit": 0,
+      "passed": 17, "failed": 0, "skipped": 1,
+      "duration_s": 130,
+      "skip_detail": ["PR-title step (needs --pr-title)"]
+    },
+    {
+      "id": "baseline-full-gate",
+      "cmd": "node scripts/verify.mjs --all",
+      "exit": 1,
+      "passed": 44, "failed": 2, "skipped": 5,
+      "duration_s": 202,
+      "log": "reports/quality/baseline-verify-all.log",
+      "failures": [
+        {"step": "python -m pip install --upgrade pip pytest", "location": ".github/workflows/ci.yml:298", "error": "PEP 668 externally-managed-environment", "class": "ENVIRONMENT_LIMITATION", "compensation": "venv pytest orchestrator 21 passed/3 skipped exit 0"},
+        {"step": "Deno deployability checks (set -euo pipefail)", "location": ".github/workflows/ci.yml:302", "error": "deno: command not found (exit 127)", "class": "ENVIRONMENT_LIMITATION", "compensation": "deno absent in TASK 02 matrix (BLK-7); sibling 'deno check' step visibly skipped by gate"}
+      ],
+      "skips": [
+        {"step": "deno check --no-remote gateway", "reason": "deno not installed"},
+        {"job": "fjcod-e2e", "steps": 4, "reason": "heavy real-browser; run with --full; CI runs it"}
+      ]
+    },
+    {
+      "id": "orchestrator-pytest-venv",
+      "cmd": "cd orchestrator && /home/user/ims-venv/bin/python -m pytest -q -ra tests",
+      "exit": 0,
+      "passed": 21, "skipped": 3,
+      "skip_detail": "test_mega_skills_installation (BLK-12 materialization, by design)"
+    }
+  ],
+  "npm_audit_audit_level_high": {
+    "hermes": {"exit": 0, "note": "below-high residue only"},
+    "infinity-mega-skill": {"exit": 0, "vulnerabilities": 0},
+    "lithos": {"exit": 0, "vulnerabilities": 0},
+    "bison-brand-book": {"exit": 0, "vulnerabilities": 0},
+    "fjcod": {"exit": 0, "note": "below-high residue"},
+    "viking-team/motion": {"exit": 0, "note": "5 moderate semver; breaking fix declined (CF-7)"},
+    "psk": {"exit": "n/a", "note": "no lockfile; npm audit errors (CF-8)"}
+  },
+  "suite_anchors_e2": {
+    "root_unittest": 206, "hermes": 271, "psk": 66, "psk_golden": 108,
+    "ims": 109, "infinity_loop": 12, "motion": 6, "gateway_mocked": 7,
+    "orchestrator_pytest": 21, "security_secrets": 4, "hardening": 11, "proxy": 3,
+    "mission_driver": "12/12", "selfcorrection_driver": "8/8", "e2e_driver": "8/8"
+  },
+  "flakiness": {"observed": 0, "green_default_gate_runs": ">=5 this session", "note": "shallow failure reproduced deterministically twice"},
+  "mock_vs_real": {
+    "mock_fixture": ["github-admin-gateway handler tests", "github-llm-verifier node tests", "hermes unit transport"],
+    "real_local": ["root suite", "psk+golden", "IMS suite+zip", "drivers", "security suites", "orchestrator pytest"],
+    "not_verified": ["live Supabase gateway matrix", "live model routes", "Vercel/Netlify deploys", "Room/worker cloud"]
+  },
+  "typecheck_lint_build": {"typecheck": "fjcod only (tsc -b, green)", "root_typecheck": "absent (SEC-L2)", "lint": "hermes lint:shell only", "builds": "lithos/fjcod/bison vite green; IMS zip green"},
+  "coverage_gates": {"root": "none", "psk": "optional test:coverage", "uncovered_critical": ["live gateway auth", "deploy verification", "claim protocol (absent)", "cloud edge fns live", "live model routes"]},
+  "doctor_decision": "no new tools/doctor/ — scripts/doctor.mjs + scripts/verify.mjs are the existing reliable equivalent (executed)",
+  "overall_baseline": {"status": "PASS_WITH_CLASSIFIED_ENV_LIMITS", "default_gate": "17/0/1sk exit 0", "full_gate": "44/2env/5sk", "verdict_note": "0 code failures; 2 environment-limited steps with documented compensations"}
+}
